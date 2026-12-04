@@ -137,7 +137,6 @@
   .buy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
   .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--surface); color: var(--text-muted); border-color: var(--border); }
 
-  /* ==== CASES PAGE ==== */
   .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; padding-top: 24px; }
   .case-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: all 0.3s; cursor: pointer; }
   .case-card:hover { transform: translateY(-8px); border-color: var(--orange); box-shadow: 0 10px 30px rgba(255,107,0,0.1); }
@@ -148,7 +147,6 @@
   .case-btn:hover:not(:disabled) { background: var(--orange-hover); }
   .case-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  /* ==== CASE PREVIEW MODAL ==== */
   .case-preview-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); z-index: 2500; display: none; align-items: center; justify-content: center; flex-direction: column; }
   .case-preview-modal.active { display: flex; }
   .case-preview-content { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; max-width: 900px; width: 95%; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
@@ -156,14 +154,12 @@
   .case-preview-header .icon { font-size: 60px; margin-bottom: 8px; }
   .case-preview-header h2 { font-size: 28px; font-weight: 900; color: var(--orange); }
   .case-preview-header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
-  
   .case-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; width: 100%; margin-bottom: 32px; }
   .case-item-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
   .case-item-card .img { font-size: 48px; margin-bottom: 12px; }
   .case-item-card .name { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
   .case-item-card .price { font-size: 12px; color: var(--orange); font-weight: 700; margin-bottom: 8px; }
   .case-item-card .chance { background: var(--surface-hover); color: var(--text); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; width: 100%; }
-  
   .case-preview-actions { display: flex; gap: 16px; width: 100%; max-width: 400px; }
   .case-preview-actions button { flex: 1; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; border: none; text-transform: uppercase; }
   .btn-cancel { background: var(--surface-hover); color: var(--text); border: 1px solid var(--border); }
@@ -172,7 +168,6 @@
   .btn-open-case:hover:not(:disabled) { background: var(--orange-hover); }
   .btn-open-case:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  /* ==== CASE ANIMATION OVERLAY ==== */
   .case-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; }
   .case-overlay.active { display: flex; }
   .roulette-container { width: 100%; max-width: 800px; height: 200px; position: relative; overflow: hidden; margin-bottom: 40px; background: var(--surface); border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); display: flex; align-items: center; }
@@ -309,7 +304,7 @@
         <div class="live-drops-panel">
           <div class="live-drops-header"><span class="dot"></span> Live Победы</div>
           <div class="live-drops-list" id="liveDropsList">
-            <div style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">Пока нет побед...</div>
+            <div style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">Загрузка ленты...</div>
           </div>
         </div>
       </div>
@@ -338,7 +333,6 @@
     </div>
   </div>
 
-  <!-- ПРЕВЬЮ КЕЙСА -->
   <div class="case-preview-modal" id="casePreviewModal">
     <div class="case-preview-content">
       <div class="case-preview-header">
@@ -354,7 +348,6 @@
     </div>
   </div>
 
-  <!-- АНИМАЦИЯ КЕЙСА -->
   <div class="case-overlay" id="caseOverlay">
     <div class="roulette-container" id="rouletteContainer">
       <div class="roulette-arrow"></div>
@@ -384,6 +377,39 @@
   <div class="toast" id="toast">Готово</div>
 </div>
 
+<!-- Подключение Firebase SDK -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  // Ваш конфиг Firebase (из скриншота)
+  const firebaseConfig = {
+    apiKey: "AIzaSyCmQaoGJR7pzEcvnA2AertBsTiPaoEL0NA",
+    authDomain: "henry-27ca1.firebaseapp.com",
+    projectId: "henry-27ca1",
+    storageBucket: "henry-27ca1.firebasestorage.app",
+    messagingSenderId: "260028626206",
+    appId: "1:260028626206:web:7553bd8e125f20477ec50f",
+    measurementId: "G-WP7T8VGQ1D"
+  };
+
+  // Инициализация Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Делаем функции доступными глобально, чтобы HTML мог их вызывать
+  window.db = db;
+  window.collection = collection;
+  window.addDoc = addDoc;
+  window.onSnapshot = onSnapshot;
+  window.query = query;
+  window.orderBy = orderBy;
+  window.limit = limit;
+
+  // Запускаем инициализацию игры после загрузки Firebase
+  window.dispatchEvent(new Event('firebaseReady'));
+</script>
+
 <script>
 /* ===== БАЗА ДАННЫХ СКИНОВ ===== */
 const DB_SKINS = [
@@ -403,47 +429,13 @@ const DB_SKINS = [
   { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
 ];
 
-// Кейсы с шансами (сумма шансов = 100%)
 const CASES = [
-  { 
-    id: 1, name: 'Базовый кейс', price: 500, img: '📦', 
-    items: [
-      { id: 1, chance: 40 }, // Clown
-      { id: 2, chance: 30 }, // Red
-      { id: 3, chance: 20 }, // Beast
-      { id: 105, chance: 10 } // Scary
-    ] 
-  },
-  { 
-    id: 2, name: 'Кейс с ножами', price: 2500, img: '🎁', 
-    items: [
-      { id: 102, chance: 40 }, // Dragon Fire
-      { id: 106, chance: 30 }, // Dragon
-      { id: 101, chance: 20 }, // Blue Blood
-      { id: 4, chance: 10 }    // Danger
-    ] 
-  },
-  { 
-    id: 3, name: 'Премиум кейс', price: 15000, img: '💎', 
-    items: [
-      { id: 5, chance: 40 }, // Space
-      { id: 6, chance: 30 }, // Fade
-      { id: 7, chance: 20 }, // Slaughter
-      { id: 103, chance: 10 } // White and Black
-    ] 
-  },
-  { 
-    id: 4, name: 'Кейс Богов', price: 50000, img: '👑', 
-    items: [
-      { id: 104, chance: 40 }, // Gold
-      { id: 107, chance: 30 }, // THE GOD
-      { id: 6, chance: 20 }, // Fade
-      { id: 103, chance: 10 } // White and Black
-    ] 
-  },
+  { id: 1, name: 'Базовый кейс', price: 500, img: '📦', items: [ { id: 1, chance: 40 }, { id: 2, chance: 30 }, { id: 3, chance: 20 }, { id: 105, chance: 10 } ] },
+  { id: 2, name: 'Кейс с ножами', price: 2500, img: '🎁', items: [ { id: 102, chance: 40 }, { id: 106, chance: 30 }, { id: 101, chance: 20 }, { id: 4, chance: 10 } ] },
+  { id: 3, name: 'Премиум кейс', price: 15000, img: '💎', items: [ { id: 5, chance: 40 }, { id: 6, chance: 30 }, { id: 7, chance: 20 }, { id: 103, chance: 10 } ] },
+  { id: 4, name: 'Кейс Богов', price: 50000, img: '👑', items: [ { id: 104, chance: 40 }, { id: 107, chance: 30 }, { id: 6, chance: 20 }, { id: 103, chance: 10 } ] },
 ];
 
-/* ===== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ===== */
 let currentUser = null;
 let usersDB = {}; 
 let coins = 1000;
@@ -453,6 +445,43 @@ let selectedTargetId = null;
 let isUpgrading = false;
 let isOpeningCase = false;
 let currentCaseToOpen = null;
+
+/* ===== ИНИЦИАЛИЗАЦИЯ FIREBASE ===== */
+window.addEventListener('firebaseReady', () => {
+  console.log("Firebase подключен!");
+  startLiveFeed();
+});
+
+function startLiveFeed() {
+  const dropsRef = collection(window.db, "live_drops");
+  // Берем последние 20 записей, сортируем по времени
+  const q = query(dropsRef, orderBy("timestamp", "desc"), limit(20));
+
+  onSnapshot(q, (snapshot) => {
+    const list = document.getElementById('liveDropsList');
+    list.innerHTML = ''; // Очищаем текущий список
+    
+    if (snapshot.empty) {
+      list.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">Пока нет побед...</div>';
+      return;
+    }
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const item = document.createElement('div');
+      item.className = 'drop-item';
+      // Сокращаем имя скина
+      const skinName = data.skinName.length > 12 ? data.skinName.substring(0, 10) + '...' : data.skinName;
+      
+      item.innerHTML = `
+        <div class="drop-avatar">👤</div>
+        <div class="drop-user">${data.username}</div>
+        <div class="drop-skin"><span class="drop-img">${data.skinImg}</span>${skinName}</div>
+      `;
+      list.appendChild(item);
+    });
+  });
+}
 
 /* ===== АВТОРИЗАЦИЯ ===== */
 let isRegisterMode = false;
@@ -547,24 +576,19 @@ function switchPage(pageId) {
   if (pageId === 'cases') renderCases();
 }
 
-/* ===== ЛЕНТА (Только реальные) ===== */
-function addDropToFeed(user, skinItem) {
-  const list = document.getElementById('liveDropsList');
-  
-  if (list.innerText.includes('Пока нет побед')) {
-    list.innerHTML = '';
+/* ===== ЛЕНТА (Firebase) ===== */
+async function addDropToFeed(skinItem) {
+  if (!currentUser) return;
+  try {
+    await window.addDoc(window.collection(window.db, "live_drops"), {
+      username: currentUser,
+      skinName: skinItem.skin,
+      skinImg: skinItem.img,
+      timestamp: Date.now()
+    });
+  } catch (e) {
+    console.error("Ошибка отправки в Firebase:", e);
   }
-
-  const item = document.createElement('div');
-  item.className = 'drop-item';
-  const skinName = skinItem.skin.length > 12 ? skinItem.skin.substring(0, 10) + '...' : skinItem.skin;
-  item.innerHTML = `
-    <div class="drop-avatar">👤</div>
-    <div class="drop-user">${user}</div>
-    <div class="drop-skin"><span class="drop-img">${skinItem.img}</span>${skinName}</div>
-  `;
-  list.prepend(item);
-  if (list.children.length > 15) list.lastElementChild.remove();
 }
 
 /* ===== МОНЕТЫ ===== */
@@ -711,7 +735,7 @@ function drawGreenZone(chance) {
   greenZone.style.strokeDasharray = `${dashLength} ${circumference}`;
 }
 
-/* ===== МАГАЗИН (Бесконечная покупка) ===== */
+/* ===== МАГАЗИН ===== */
 function renderShop() {
   const grid = document.getElementById('shopGrid');
   grid.innerHTML = '';
@@ -754,7 +778,6 @@ function renderCases() {
   CASES.forEach(c => {
     const card = document.createElement('div');
     card.className = 'case-card';
-    // Клик по всей карточке открывает превью
     card.onclick = () => openCasePreview(c.id);
     
     const canAfford = coins >= c.price;
@@ -774,7 +797,6 @@ function openCasePreview(caseId) {
   const caseData = CASES.find(c => c.id === caseId);
   if (!caseData) return;
 
-  // Заполняем превью
   document.getElementById('previewIcon').textContent = caseData.img;
   document.getElementById('previewName').textContent = caseData.name;
   document.getElementById('previewPrice').textContent = `Цена: ${caseData.price.toLocaleString('ru-RU')} 🪙`;
@@ -802,10 +824,7 @@ function openCasePreview(caseId) {
   btnOpen.disabled = !canAfford;
   btnOpen.textContent = canAfford ? 'Открыть' : 'Не хватает монет';
 
-  // Сохраняем кейс для открытия
   currentCaseToOpen = caseData;
-  
-  // Показываем окно
   document.getElementById('casePreviewModal').classList.add('active');
 }
 
@@ -820,15 +839,10 @@ function confirmOpenCase() {
   
   if (coins < caseData.price) return showToast('Недостаточно монет!', true);
 
-  // Списываем монеты
   coins -= caseData.price;
   updateCoinsUI();
   saveGame();
-
-  // Закрываем превью
   closeCasePreview();
-  
-  // Запускаем анимацию
   runCaseAnimation(caseData);
 }
 
@@ -844,43 +858,30 @@ function runCaseAnimation(caseData) {
   track.style.transform = 'translateX(0)';
 
   const itemsToWin = [];
-  
-  // Функция выбора предмета на основе шансов
   const getRandomItem = () => {
     const rand = Math.random() * 100;
     let cumulative = 0;
     for (let item of caseData.items) {
       cumulative += item.chance;
-      if (rand <= cumulative) {
-        return DB_SKINS.find(s => s.id === item.id);
-      }
+      if (rand <= cumulative) return DB_SKINS.find(s => s.id === item.id);
     }
-    // На случай погрешности
     return DB_SKINS.find(s => s.id === caseData.items[0].id);
   };
 
-  // Генерируем 50 элементов для рулетки
-  for (let i = 0; i < 50; i++) {
-    itemsToWin.push(getRandomItem());
-  }
+  for (let i = 0; i < 50; i++) itemsToWin.push(getRandomItem());
 
   const winIndex = 45;
   const winSkin = getRandomItem();
-  itemsToWin[winIndex] = winSkin; // Гарантируем выигрыш
+  itemsToWin[winIndex] = winSkin;
 
-  // Рендерим элементы
   itemsToWin.forEach((skin, idx) => {
     const el = document.createElement('div');
     el.className = 'roulette-item';
     if (idx === winIndex) el.classList.add('win');
-    el.innerHTML = `
-      <div class="img">${skin.img}</div>
-      <div class="name">${skin.skin}</div>
-    `;
+    el.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.skin}</div>`;
     track.appendChild(el);
   });
 
-  // Запускаем анимацию
   const itemWidth = 152; 
   const containerWidth = document.getElementById('rouletteContainer').offsetWidth;
   const centerOffset = containerWidth / 2 - (itemWidth / 2);
@@ -891,7 +892,6 @@ function runCaseAnimation(caseData) {
     track.style.transform = `translateX(-${scrollDistance}px)`;
   }, 50);
 
-  // Через 6.5 секунд показываем результат
   setTimeout(() => {
     document.getElementById('rouletteContainer').style.display = 'none';
     document.getElementById('caseResult').classList.add('active');
@@ -900,13 +900,11 @@ function runCaseAnimation(caseData) {
     document.getElementById('crName').textContent = `${winSkin.weapon} | ${winSkin.skin}`;
     document.getElementById('crPrice').textContent = winSkin.price.toLocaleString('ru-RU') + ' 🪙';
 
-    // Добавляем в инвентарь
     inventory.push({ ...winSkin, id: Date.now() });
     renderInventory();
     saveGame();
     
-    // Добавляем в Live ленту РЕАЛЬНОГО игрока
-    addDropToFeed(currentUser, winSkin);
+    addDropToFeed(winSkin);
 
     isOpeningCase = false;
   }, 6500);
@@ -978,8 +976,8 @@ function showResult(isWin, invItem, targetItem) {
     inventory = inventory.filter(i => i.id !== invItem.id);
     inventory.push({ ...targetItem, id: Date.now() });
     
-    // Добавляем в Live ленту РЕАЛЬНОГО игрока
-    addDropToFeed(currentUser, targetItem);
+    // Отправляем в Firebase
+    addDropToFeed(targetItem);
   } else {
     card.className = 'result-card lose';
     icon.textContent = '💀';
