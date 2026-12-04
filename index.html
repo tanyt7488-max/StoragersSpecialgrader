@@ -6,33 +6,45 @@
 <title>Storagers Special Upgrader</title>
 <style>
   :root {
-    --bg: #0a0a0c;
-    --surface: #121216;
-    --surface-hover: #1a1a20;
-    --border: #26262e;
-    --text: #ffffff;
-    --text-muted: #8b8b99;
-    --orange: #ff6b00;
-    --orange-hover: #ff8526;
-    --green: #22c55e;
-    --purple: #8b5cf6;
-    --card-bg: #16161c;
-    --slot-bg: #0f0f13;
+    --bg: #0a0a0c; --surface: #121216; --surface-hover: #1a1a20; --border: #26262e;
+    --text: #ffffff; --text-muted: #8b8b99; --orange: #ff6b00; --orange-hover: #ff8526;
+    --green: #22c55e; --purple: #8b5cf6; --card-bg: #16161c; --slot-bg: #0f0f13;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
+  /* ==== AUTH SCREEN ==== */
+  #authScreen {
+    position: fixed; inset: 0; background: var(--bg); z-index: 5000;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+  }
+  .auth-box {
+    background: var(--surface); border: 1px solid var(--border); padding: 40px;
+    border-radius: 16px; width: 90%; max-width: 400px; text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .auth-box h2 { color: var(--orange); font-size: 28px; margin-bottom: 8px; font-weight: 900; font-style: italic; }
+  .auth-box p { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
+  .auth-input {
+    width: 100%; padding: 12px 16px; margin-bottom: 12px; border-radius: 8px;
+    background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 15px;
+  }
+  .auth-input:focus { outline: none; border-color: var(--orange); }
+  .auth-btn {
+    width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 16px;
+    cursor: pointer; border: none; background: var(--orange); color: #fff; transition: 0.2s;
+    margin-bottom: 12px;
+  }
+  .auth-btn:hover { background: var(--orange-hover); }
+  .auth-switch { color: var(--text-muted); font-size: 13px; cursor: pointer; }
+  .auth-switch:hover { color: var(--orange); text-decoration: underline; }
+
+  /* ==== MAIN APP ==== */
+  #mainApp { display: none; }
   header {
-    background: #0a0a0c;
-    border-bottom: 1px solid var(--border);
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 24px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
+    position: sticky; top: 0; z-index: 100;
   }
   .header-left { display: flex; align-items: center; gap: 32px; }
   .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; }
@@ -44,20 +56,28 @@
   }
   .nav-tabs button.active { color: var(--text); }
   .nav-tabs button.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--orange); }
+  .nav-tabs button:hover { color: var(--text); }
   .header-right { display: flex; align-items: center; gap: 20px; }
-  .online-badge { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--orange); font-weight: 900; font-size: 16px; }
+  .user-info { display: flex; align-items: center; gap: 12px; }
+  .user-name { font-weight: 700; font-size: 14px; color: var(--text-muted); }
+  .logout-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--text-muted);
+    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700;
+    transition: 0.2s;
+  }
+  .logout-btn:hover { border-color: #ef4444; color: #ef4444; }
+  .online-badge { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--orange); font-weight: 900; }
   
   .page { display: none; min-height: calc(100vh - 64px); }
   .page.active { display: block; }
 
+  /* --- Остальной CSS (без изменений) --- */
   .main-container { max-width: 1400px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1fr 400px 1fr; gap: 24px; }
   @media (max-width: 1100px) { .main-container { grid-template-columns: 1fr; } .center-panel { order: -1; } }
-
   .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .panel-title { font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 12px; }
   .panel-title .icon { color: var(--orange); font-size: 20px; }
   .panel-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 600; }
-
   .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .inv-slot { aspect-ratio: 1 / 1; background: var(--slot-bg); border: 1px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; transition: all 0.2s; }
   .inv-slot:hover { border-color: var(--orange); background: var(--surface-hover); }
@@ -67,7 +87,6 @@
   .inv-slot .plus-icon { color: var(--orange); font-size: 32px; font-weight: 300; }
   .inv-item-info { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.85); padding: 6px 4px; border-radius: 0 0 8px 8px; font-size: 10px; text-align: center; }
   .inv-img { font-size: 44px; margin-bottom: 15px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
-
   .inv-actions { margin-top: 16px; }
   .balance-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
   .balance-slider { height: 4px; background: var(--border); border-radius: 2px; margin-top: 8px; position: relative; }
@@ -75,7 +94,6 @@
   .balance-slider-knob { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); left: 30%; border: 2px solid #fff; }
   .inv-total { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; }
   .inv-total .val { color: var(--text); font-size: 18px; }
-
   .center-panel { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
   .upgrade-title { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 24px; color: #fff; }
   .circle-container { position: relative; width: 320px; height: 320px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
@@ -91,11 +109,11 @@
   .upgrade-btn { width: 100%; max-width: 320px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; cursor: not-allowed; transition: all 0.3s; }
   .upgrade-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); cursor: pointer; box-shadow: 0 0 20px rgba(255,107,0,0.4); }
   .upgrade-btn.active:hover { background: var(--orange-hover); transform: translateY(-2px); }
-
+  .right-sidebar { display: flex; flex-direction: column; gap: 24px; }
   .target-controls { display: flex; gap: 8px; margin-bottom: 16px; }
   .target-controls input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 10px 14px; border-radius: 6px; outline: none; font-size: 13px; }
   .target-controls input:focus { border-color: var(--orange); }
-  .target-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
+  .target-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-height: 350px; overflow-y: auto; padding-right: 4px; }
   .target-grid::-webkit-scrollbar { width: 4px; }
   .target-grid::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
   .target-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; }
@@ -112,7 +130,17 @@
   .qt-buttons { display: flex; gap: 6px; }
   .qt-btn { flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
   .qt-btn:hover { border-color: var(--orange); color: var(--text); }
-
+  .live-drops-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; height: 250px; display: flex; flex-direction: column; }
+  .live-drops-header { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .live-drops-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .live-drops-list::-webkit-scrollbar { width: 4px; }
+  .live-drops-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  .drop-item { display: flex; align-items: center; gap: 12px; background: var(--surface-hover); padding: 8px 12px; border-radius: 8px; font-size: 13px; animation: slideIn 0.3s ease-out; }
+  @keyframes slideIn { from { transform: translateX(20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  .drop-avatar { width: 24px; height: 24px; background: var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+  .drop-user { color: var(--text-muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drop-skin { font-weight: 700; color: var(--orange); display: flex; align-items: center; gap: 4px; }
+  .drop-img { font-size: 20px; }
   .clicker-container { max-width: 600px; margin: 60px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
   .clicker-balance { font-size: 48px; font-weight: 900; color: var(--orange); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; }
   .clicker-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 40px; }
@@ -120,7 +148,6 @@
   .coin-btn:active { transform: scale(0.95); }
   .floating-coin { position: fixed; pointer-events: none; font-size: 28px; font-weight: 900; color: var(--orange); animation: floatUp 0.8s ease-out forwards; z-index: 1000; text-shadow: 0 2px 4px #000; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
-
   .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto; }
   .shop-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; transition: transform 0.2s; }
   .shop-card:hover { transform: translateY(-4px); border-color: var(--orange); }
@@ -130,7 +157,6 @@
   .buy-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; width: 100%; }
   .buy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
   .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--surface); color: var(--text-muted); border-color: var(--border); }
-
   .result-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column; }
   .result-overlay.active { display: flex; }
   .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; text-align: center; max-width: 400px; width: 90%; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -145,7 +171,6 @@
   .result-price { font-size: 20px; font-weight: 800; color: var(--orange); margin-bottom: 32px; }
   .result-btn { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; transition: all 0.2s; }
   .result-btn:hover { background: var(--border); }
-
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface); border: 1px solid var(--border); padding: 12px 24px; border-radius: 8px; font-weight: 700; transition: transform 0.3s; z-index: 2000; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { border-color: #ef4444; color: #ef4444; }
@@ -153,118 +178,153 @@
 </head>
 <body>
 
-<header>
-  <div class="header-left">
-    <div class="logo">Storagers Special Upgrader</div>
-    <div class="nav-tabs">
-      <button class="nav-btn active" data-page="upgrader" onclick="switchPage('upgrader')">Апгрейд</button>
-      <button class="nav-btn" data-page="clicker" onclick="switchPage('clicker')">Кликер</button>
-      <button class="nav-btn" data-page="shop" onclick="switchPage('shop')">Магазин</button>
-    </div>
+<!-- ЭКРАН АВТОРИЗАЦИИ -->
+<div id="authScreen">
+  <div class="auth-box">
+    <h2>STORAGERS UPDATER</h2>
+    <p>Войдите или создайте аккаунт</p>
+    
+    <!-- Поля ввода -->
+    <input type="text" id="authLogin" class="auth-input" placeholder="Никнейм">
+    <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
+    
+    <!-- Кнопка Войти/Создать -->
+    <button class="auth-btn" id="authBtn" onclick="handleAuth()">Войти</button>
+    
+    <!-- Переключатель -->
+    <div class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
   </div>
-  <div class="header-right">
-    <div class="online-badge">🪙 <span id="headerCoins">1000</span></div>
-  </div>
-</header>
+</div>
 
-<div class="page active" id="page-upgrader">
-  <div class="main-container">
-    <div class="panel">
-      <div class="panel-header">
-        <div class="panel-title"><span class="icon">🔫</span> Инвентарь</div>
-        <div class="panel-subtitle" id="invCount">Скинов: 3</div>
-      </div>
-      <div class="inv-grid" id="invGrid"></div>
-      <div class="inv-actions">
-        <div class="balance-bar"><span>Добавить с баланса</span><span>до —</span></div>
-        <div class="balance-slider"><div class="balance-slider-fill"></div><div class="balance-slider-knob"></div></div>
-        <div class="inv-total"><span>Итого</span><span class="val" id="invTotal">0</span></div>
+<!-- ОСНОВНОЙ САЙТ -->
+<div id="mainApp">
+  <header>
+    <div class="header-left">
+      <div class="logo">Storagers Special Upgrader</div>
+      <div class="nav-tabs">
+        <button class="nav-btn active" data-page="upgrader" onclick="switchPage('upgrader')">Апгрейд</button>
+        <button class="nav-btn" data-page="clicker" onclick="switchPage('clicker')">Кликер</button>
+        <button class="nav-btn" data-page="shop" onclick="switchPage('shop')">Магазин</button>
       </div>
     </div>
+    <div class="header-right">
+      <div class="user-info">
+        <div class="online-badge">🪙 <span id="headerCoins">0</span></div>
+        <div class="user-name" id="displayUsername">User</div>
+        <button class="logout-btn" onclick="logout()">Выйти</button>
+      </div>
+    </div>
+  </header>
 
-    <div class="center-panel">
-      <div class="upgrade-title">UPGRADER</div>
-      <div class="circle-container">
-        <svg class="circle-svg" viewBox="0 0 200 200">
-          <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
-          <circle class="green-zone" id="greenZone" cx="100" cy="100" r="85"></circle>
-        </svg>
-        <div class="pointer-wrapper" id="pointerWrapper" style="transform: rotate(0deg);">
-          <div class="pointer-arrow"></div>
+  <div class="page active" id="page-upgrader">
+    <div class="main-container">
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="icon">🔫</span> Инвентарь</div>
+          <div class="panel-subtitle" id="invCount">Скинов: 0</div>
         </div>
-        <div class="center-content">
-          <svg class="center-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        <div class="inv-grid" id="invGrid"></div>
+        <div class="inv-actions">
+          <div class="balance-bar"><span>Добавить с баланса</span><span>до —</span></div>
+          <div class="balance-slider"><div class="balance-slider-fill"></div><div class="balance-slider-knob"></div></div>
+          <div class="inv-total"><span>Итого</span><span class="val" id="invTotal">0</span></div>
+        </div>
+      </div>
+
+      <div class="center-panel">
+        <div class="upgrade-title">UPGRADER</div>
+        <div class="circle-container">
+          <svg class="circle-svg" viewBox="0 0 200 200">
+            <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
+            <circle class="green-zone" id="greenZone" cx="100" cy="100" r="85"></circle>
           </svg>
-          <div class="center-chance" id="chanceText">0.0%</div>
-          <div class="center-label">ШАНС УСПЕХА</div>
-        </div>
-      </div>
-      <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Улучшить</button>
-    </div>
-
-    <div class="panel">
-      <div class="panel-header"><div class="panel-title"><span class="icon">🎯</span> Выбери цель</div></div>
-      <div class="target-controls">
-        <input type="text" placeholder="от" id="priceFrom">
-        <input type="text" placeholder="до" id="priceTo">
-      </div>
-      <div class="target-grid" id="targetGrid"></div>
-      <div class="quick-targets">
-        <div class="qt-group">
-          <div class="qt-label">Цель дороже</div>
-          <div class="qt-buttons">
-            <button class="qt-btn" onclick="quickTarget(1.5)">x1.5</button>
-            <button class="qt-btn" onclick="quickTarget(2)">x2</button>
-            <button class="qt-btn" onclick="quickTarget(5)">x5</button>
+          <div class="pointer-wrapper" id="pointerWrapper" style="transform: rotate(0deg);">
+            <div class="pointer-arrow"></div>
+          </div>
+          <div class="center-content">
+            <svg class="center-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <div class="center-chance" id="chanceText">0.0%</div>
+            <div class="center-label">ШАНС УСПЕХА</div>
           </div>
         </div>
-        <div class="qt-group">
-          <div class="qt-label">Шанс</div>
-          <div class="qt-buttons">
-            <button class="qt-btn" onclick="quickChance(40)">40%</button>
-            <button class="qt-btn" onclick="quickChance(60)">60%</button>
-            <button class="qt-btn" onclick="quickChance(75)">75%</button>
+        <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Улучшить</button>
+      </div>
+
+      <div class="right-sidebar">
+        <div class="panel">
+          <div class="panel-header"><div class="panel-title"><span class="icon">🎯</span> Выбери цель</div></div>
+          <div class="target-controls">
+            <input type="text" placeholder="от" id="priceFrom">
+            <input type="text" placeholder="до" id="priceTo">
           </div>
+          <div class="target-grid" id="targetGrid"></div>
+          <div class="quick-targets">
+            <div class="qt-group">
+              <div class="qt-label">Цель дороже</div>
+              <div class="qt-buttons">
+                <button class="qt-btn" onclick="quickTarget(1.5)">x1.5</button>
+                <button class="qt-btn" onclick="quickTarget(2)">x2</button>
+                <button class="qt-btn" onclick="quickTarget(5)">x5</button>
+              </div>
+            </div>
+            <div class="qt-group">
+              <div class="qt-label">Шанс</div>
+              <div class="qt-buttons">
+                <button class="qt-btn" onclick="quickChance(40)">40%</button>
+                <button class="qt-btn" onclick="quickChance(60)">60%</button>
+                <button class="qt-btn" onclick="quickChance(75)">75%</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="live-drops-panel">
+          <div class="live-drops-header">🔥 Последние победы</div>
+          <div class="live-drops-list" id="liveDropsList"></div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="page" id="page-clicker">
-  <div class="clicker-container">
-    <div class="clicker-balance">🪙 <span id="clickerBalance">1000</span></div>
-    <div class="clicker-label">Твой баланс монет</div>
-    <div class="coin-btn" id="coinBtn" onclick="clickCoin(event)">🪙</div>
+  <div class="page" id="page-clicker">
+    <div class="clicker-container">
+      <div class="clicker-balance">🪙 <span id="clickerBalance">0</span></div>
+      <div class="clicker-label">Твой баланс монет</div>
+      <div class="coin-btn" id="coinBtn" onclick="clickCoin(event)">🪙</div>
+    </div>
   </div>
-</div>
 
-<div class="page" id="page-shop">
-  <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
-    <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
-    <div class="shop-grid" id="shopGrid"></div>
+  <div class="page" id="page-shop">
+    <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
+      <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
   </div>
-</div>
 
-<div class="result-overlay" id="resultOverlay">
-  <div class="result-card" id="resultCard">
-    <div class="result-icon" id="resIcon">🎉</div>
-    <div class="result-title" id="resTitle">Успех!</div>
-    <div class="result-skin" id="resSkin"></div>
-    <div class="result-price" id="resPrice"></div>
-    <button class="result-btn" onclick="closeResult()">Забрать</button>
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card" id="resultCard">
+      <div class="result-icon" id="resIcon">🎉</div>
+      <div class="result-title" id="resTitle">Успех!</div>
+      <div class="result-skin" id="resSkin"></div>
+      <div class="result-price" id="resPrice"></div>
+      <button class="result-btn" onclick="closeResult()">Забрать</button>
+    </div>
   </div>
-</div>
 
-<div class="toast" id="toast">Готово</div>
+  <div class="toast" id="toast">Готово</div>
+</div>
 
 <script>
-/* ===== БАЗА ДАННЫХ ===== */
+/* ===== БАЗА ДАННЫХ СКИНОВ ===== */
 const DB_SKINS = [
   { id: 1, weapon: 'Isolator', skin: 'Clown', price: 13, category: 'Isolator', img: '🤡' },
   { id: 2, weapon: 'Isolator', skin: 'Red', price: 5, category: 'Isolator', img: '🟥' },
   { id: 3, weapon: 'Isolator', skin: 'Beast', price: 230, category: 'Isolator', img: '👹' },
+  { id: 4, weapon: 'Isolator', skin: 'Danger', price: 450, category: 'Isolator', img: '⚠️' },
+  { id: 5, weapon: 'Isolator', skin: 'Space', price: 8900, category: 'Isolator', img: '🚀' },
+  { id: 6, weapon: 'Karambit', skin: 'Fade', price: 14500, category: 'Ножи', img: '🔪' },
+  { id: 7, weapon: 'Karambit', skin: 'Slaughter', price: 21000, category: 'Ножи', img: '🔪' },
   { id: 101, weapon: 'Isolator', skin: 'Blue Blood', price: 1300, category: 'Isolator', img: '🩸' },
   { id: 102, weapon: 'Karambit', skin: 'Dragon Fire', price: 1400, category: 'Ножи', img: '🐉' },
   { id: 103, weapon: 'Karambit', skin: 'White and Black', price: 53000, category: 'Ножи', img: '🔪' },
@@ -274,35 +334,117 @@ const DB_SKINS = [
   { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
 ];
 
-/* ===== ПЕРЕМЕННЫЕ СОСТОЯНИЯ ===== */
+/* ===== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ===== */
+let currentUser = null;
+let usersDB = {}; // { "Henry": { password: "1978", coins: 100, inventory: [] } }
+let coins = 1000;
 let inventory = [];
 let selectedInvId = null;
 let selectedTargetId = null;
 let isUpgrading = false;
-let coins = 1000;
 
-/* ===== ФУНКЦИИ СОХРАНЕНИЯ ===== */
-function saveGame() {
-    localStorage.setItem('storagers_save', JSON.stringify({ coins: coins, inventory: inventory }));
+const FAKE_USERS = ['xX_Sn1per_Xx', 'NoobMaster', 'CS2_Pro', 'LuckyBoy', 'DropHunter', 'ToxicPlayer', 'ShadowNinja', 'KarambitKing', 'RushB_228', 'GlobalElite'];
+
+/* ===== АВТОРИЗАЦИЯ ===== */
+let isRegisterMode = false;
+
+function toggleAuthMode() {
+  isRegisterMode = !isRegisterMode;
+  document.getElementById('authBtn').textContent = isRegisterMode ? 'Зарегистрироваться' : 'Войти';
+  document.getElementById('authSwitch').textContent = isRegisterMode ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
 }
 
-function loadGame() {
-    const saved = localStorage.getItem('storagers_save');
-    if (saved) {
-        try {
-            const data = JSON.parse(saved);
-            coins = data.coins;
-            inventory = data.inventory;
-        } catch (e) {
-            console.error("Ошибка загрузки", e);
-        }
-    } else {
-        // Если сохранения нет, выдаем стартовый набор
-        inventory = DB_SKINS.filter(s => s.id <= 3);
+function handleAuth() {
+  const login = document.getElementById('authLogin').value.trim();
+  const pass = document.getElementById('authPass').value.trim();
+
+  if (!login || !pass) return alert('Введите никнейм и пароль');
+
+  // Загружаем базу пользователей
+  const savedUsers = localStorage.getItem('storagers_users_db');
+  if (savedUsers) usersDB = JSON.parse(savedUsers);
+
+  if (isRegisterMode) {
+    // РЕГИСТРАЦИЯ
+    if (usersDB[login]) return alert('Этот никнейм уже занят');
+    
+    // Создаем нового юзера
+    usersDB[login] = {
+      password: pass,
+      coins: 1000,
+      inventory: DB_SKINS.filter(s => s.id <= 3) // Стартовый набор
+    };
+    localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
+    alert('Аккаунт создан! Теперь войдите.');
+    toggleAuthMode(); // Переключаем обратно на вход
+  } else {
+    // ВХОД
+    if (!usersDB[login]) return alert('Пользователь не найден');
+    if (usersDB[login].password !== pass) return alert('Неверный пароль');
+
+    // Успешный вход
+    currentUser = login;
+    localStorage.setItem('storagers_current_user', login);
+    
+    // Загружаем данные ЭТОГО пользователя
+    coins = usersDB[login].coins;
+    inventory = usersDB[login].inventory;
+
+    // Показываем сайт
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+    document.getElementById('displayUsername').textContent = login;
+
+    initGame();
+  }
+}
+
+function logout() {
+  // Сохраняем текущие данные перед выходом
+  saveGame();
+  localStorage.removeItem('storagers_current_user');
+  location.reload(); // Перезагружаем страницу для сброса
+}
+
+// Проверка, если уже вошли (авто-вход)
+window.onload = () => {
+  const savedUser = localStorage.getItem('storagers_current_user');
+  if (savedUser) {
+    const savedUsers = localStorage.getItem('storagers_users_db');
+    if (savedUsers) {
+      usersDB = JSON.parse(savedUsers);
+      if (usersDB[savedUser]) {
+        currentUser = savedUser;
+        coins = usersDB[savedUser].coins;
+        inventory = usersDB[savedUser].inventory;
+        
+        document.getElementById('authScreen').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+        document.getElementById('displayUsername').textContent = currentUser;
+        initGame();
+      }
     }
+  }
+};
+
+/* ===== СОХРАНЕНИЕ (Привязано к юзеру) ===== */
+function saveGame() {
+  if (!currentUser) return;
+  usersDB[currentUser].coins = coins;
+  usersDB[currentUser].inventory = inventory;
+  localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
 }
 
-/* ===== НАВИГАЦИЯ ===== */
+/* ===== ЛОГИКА ИГРЫ ===== */
+function initGame() {
+  renderInventory();
+  renderTargets();
+  updateChance();
+  updateCoinsUI();
+  startFakeDrops();
+  switchPage('upgrader');
+}
+
 function switchPage(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + pageId).classList.add('active');
@@ -312,40 +454,28 @@ function switchPage(pageId) {
   if (pageId === 'shop') renderShop();
 }
 
-/* ===== ИНИЦИАЛИЗАЦИЯ ===== */
-function init() {
-  loadGame(); // Сначала грузим данные
-  renderInventory(); // Потом рисуем
-  renderTargets();
-  updateChance();
-  updateCoinsUI();
-}
-
-/* ===== МОНЕТЫ ===== */
 function updateCoinsUI() {
   document.getElementById('headerCoins').textContent = coins;
   document.getElementById('clickerBalance').textContent = coins;
 }
 
 function clickCoin(event) {
-  coins += 10;
+  coins += 1;
   updateCoinsUI();
-  saveGame(); // СОХРАНЯЕМ СРАЗУ
+  saveGame(); 
   
   const floatingCoin = document.createElement('div');
   floatingCoin.className = 'floating-coin';
-  floatingCoin.textContent = '+10';
+  floatingCoin.textContent = '+1';
   floatingCoin.style.left = (event.clientX - 20) + 'px';
   floatingCoin.style.top = (event.clientY - 20) + 'px';
   document.body.appendChild(floatingCoin);
   setTimeout(() => floatingCoin.remove(), 800);
 }
 
-/* ===== ИНВЕНТАРЬ ===== */
 function renderInventory() {
   const grid = document.getElementById('invGrid');
   grid.innerHTML = '';
-  
   for (let i = 0; i < 6; i++) {
     if (i < inventory.length) {
       const item = inventory[i];
@@ -367,7 +497,6 @@ function renderInventory() {
       grid.appendChild(slot);
     }
   }
-  
   const total = inventory.reduce((sum, item) => sum + item.price, 0);
   document.getElementById('invTotal').textContent = total.toLocaleString('ru-RU') + ' 🪙';
   document.getElementById('invCount').textContent = `Скинов: ${inventory.length}`;
@@ -380,21 +509,16 @@ function selectInv(id) {
   updateChance();
 }
 
-/* ===== ЦЕЛИ ===== */
 function renderTargets() {
   const grid = document.getElementById('targetGrid');
   grid.innerHTML = '';
-  
-  // Исключаем скины, которые уже есть в инвентаре
   const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
   
   targets.forEach(item => {
     const card = document.createElement('div');
     card.className = `target-card ${selectedTargetId === item.id ? 'selected' : ''}`;
     card.onclick = () => selectTarget(item.id);
-    
     const priceStr = item.price >= 1000 ? (item.price / 1000).toFixed(1) + 'K' : item.price;
-    
     card.innerHTML = `
       <div class="tc-header">${item.weapon}</div>
       <div class="tc-img">${item.img}</div>
@@ -412,7 +536,6 @@ function selectTarget(id) {
   updateChance();
 }
 
-/* ===== БЫСТРЫЕ КНОПКИ ===== */
 function quickTarget(mult) {
   if (!selectedInvId) return showToast('Выберите скин из инвентаря', true);
   const invItem = inventory.find(i => i.id === selectedInvId);
@@ -439,7 +562,6 @@ function quickChance(percent) {
   if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); }
 }
 
-/* ===== ШАНС ===== */
 function updateChance() {
   const btn = document.getElementById('upgradeBtn');
   const chanceText = document.getElementById('chanceText');
@@ -458,7 +580,6 @@ function updateChance() {
   chance = Math.max(1, Math.min(95, chance));
   
   chanceText.textContent = chance.toFixed(1) + '%';
-  
   if (chance < 20) chanceText.style.color = '#ef4444';
   else if (chance < 50) chanceText.style.color = '#f59e0b';
   else chanceText.style.color = '#22c55e';
@@ -474,20 +595,16 @@ function drawGreenZone(chance) {
   greenZone.style.strokeDasharray = `${dashLength} ${circumference}`;
 }
 
-/* ===== МАГАЗИН ===== */
 function renderShop() {
   const grid = document.getElementById('shopGrid');
   grid.innerHTML = '';
-  
   const available = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
   
   available.forEach(item => {
     const card = document.createElement('div');
     card.className = 'shop-card';
-    
     const priceStr = item.price.toLocaleString('ru-RU');
     const canAfford = coins >= item.price;
-    
     card.innerHTML = `
       <div class="shop-img">${item.img}</div>
       <div class="shop-name">${item.weapon} | ${item.skin}</div>
@@ -507,18 +624,15 @@ function buySkin(id) {
   
   coins -= item.price;
   updateCoinsUI();
-  
   inventory.push({ ...item, id: Date.now() });
-  
   showToast(`Куплен ${item.weapon} | ${item.skin}!`);
   
   renderInventory();
   renderTargets();
   renderShop();
-  saveGame(); // СОХРАНЯЕМ
+  saveGame();
 }
 
-/* ===== АПГРЕЙД ===== */
 function startUpgrade() {
   if (!selectedInvId || !selectedTargetId || isUpgrading) return;
   
@@ -527,7 +641,6 @@ function startUpgrade() {
   
   let chance = (invItem.price / targetItem.price) * 80;
   chance = Math.max(1, Math.min(95, chance));
-  
   const isWin = Math.random() * 100 < chance;
   
   isUpgrading = true;
@@ -549,7 +662,6 @@ function startUpgrade() {
     const loseAngle = (chance / 100) * 360 + Math.random() * ((100 - chance) / 100) * 360;
     targetAngle = (360 * 5) + loseAngle;
   }
-  
   pointer.style.transform = `rotate(${targetAngle}deg)`;
   
   setTimeout(() => {
@@ -557,14 +669,12 @@ function startUpgrade() {
     isUpgrading = false;
     btn.classList.add('active');
     btn.textContent = 'УЛУЧШИТЬ';
-    
     pointer.style.transition = 'none';
     pointer.style.transform = 'rotate(0deg)';
     void pointer.offsetWidth;
   }, 4000);
 }
 
-/* ===== РЕЗУЛЬТАТ ===== */
 function showResult(isWin, invItem, targetItem) {
   const overlay = document.getElementById('resultOverlay');
   const card = document.getElementById('resultCard');
@@ -579,34 +689,60 @@ function showResult(isWin, invItem, targetItem) {
     title.textContent = 'ПОБЕДА!';
     skin.textContent = `${targetItem.weapon} | ${targetItem.skin}`;
     price.textContent = targetItem.price.toLocaleString('ru-RU') + ' 🪙';
-    
     inventory = inventory.filter(i => i.id !== invItem.id);
     inventory.push({ ...targetItem, id: Date.now() });
+    
+    // Добавляем в ленту побед (свой ник)
+    addDropToFeed(currentUser, targetItem);
   } else {
     card.className = 'result-card lose';
     icon.textContent = '💀';
     title.textContent = 'ПРОВАЛ...';
     skin.textContent = `${invItem.weapon} | ${invItem.skin} сгорел`;
     price.textContent = 'Предмет потерян';
-    
     inventory = inventory.filter(i => i.id !== invItem.id);
   }
   
   overlay.classList.add('active');
-  
   selectedInvId = null;
   selectedTargetId = null;
   renderInventory();
   renderTargets();
   updateChance();
-  saveGame(); // СОХРАНЯЕМ
+  saveGame();
 }
 
 function closeResult() {
   document.getElementById('resultOverlay').classList.remove('active');
 }
 
-/* ===== УТИЛИТЫ ===== */
+function addDropToFeed(user, skinItem) {
+  const list = document.getElementById('liveDropsList');
+  const item = document.createElement('div');
+  item.className = 'drop-item';
+  const skinName = skinItem.skin.length > 12 ? skinItem.skin.substring(0, 10) + '...' : skinItem.skin;
+  item.innerHTML = `
+    <div class="drop-avatar">👤</div>
+    <div class="drop-user">${user}</div>
+    <div class="drop-skin"><span class="drop-img">${skinItem.img}</span>${skinName}</div>
+  `;
+  list.prepend(item);
+  if (list.children.length > 10) list.lastElementChild.remove();
+}
+
+function startFakeDrops() {
+  for(let i=0; i<3; i++) {
+    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
+    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
+    addDropToFeed(randomUser, randomSkin);
+  }
+  setInterval(() => {
+    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
+    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
+    addDropToFeed(randomUser, randomSkin);
+  }, 4000);
+}
+
 let toastTimer;
 function showToast(msg, isError = false) {
   const t = document.getElementById('toast');
@@ -615,9 +751,6 @@ function showToast(msg, isError = false) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.className = 'toast', 3000);
 }
-
-// Запуск
-init();
 </script>
 </body>
 </html>
