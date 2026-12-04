@@ -252,29 +252,29 @@
     <p>Войдите или создайте аккаунт</p>
     <input type="text" id="authLogin" class="auth-input" placeholder="Никнейм">
     <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
-    <button class="auth-btn" id="authBtn" onclick="handleAuth()">Войти</button>
-    <div class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
+    <button class="auth-btn" id="authBtn" onclick="window.handleAuth()">Войти</button>
+    <div class="auth-switch" id="authSwitch" onclick="window.toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
   </div>
 </div>
 
 <div id="mainApp">
   <header>
     <div class="header-left">
-      <div class="logo" onclick="switchPage('upgrader')">Storagers Special Upgrader</div>
+      <div class="logo" onclick="window.switchPage('upgrader')">Storagers Special Upgrader</div>
       <div class="nav-tabs">
-        <button class="nav-btn active" data-page="upgrader" onclick="switchPage('upgrader')">Апгрейд</button>
-        <button class="nav-btn" data-page="cases" onclick="switchPage('cases')">Кейсы</button>
-        <button class="nav-btn" data-page="clicker" onclick="switchPage('clicker')">Кликер</button>
-        <button class="nav-btn" data-page="shop" onclick="switchPage('shop')">Магазин</button>
-        <button class="nav-btn" data-page="chat" onclick="switchPage('chat')">Чат</button>
-        <button class="nav-btn" data-page="trades" onclick="switchPage('trades')">Трейды</button>
+        <button class="nav-btn active" data-page="upgrader" onclick="window.switchPage('upgrader')">Апгрейд</button>
+        <button class="nav-btn" data-page="cases" onclick="window.switchPage('cases')">Кейсы</button>
+        <button class="nav-btn" data-page="clicker" onclick="window.switchPage('clicker')">Кликер</button>
+        <button class="nav-btn" data-page="shop" onclick="window.switchPage('shop')">Магазин</button>
+        <button class="nav-btn" data-page="chat" onclick="window.switchPage('chat')">Чат</button>
+        <button class="nav-btn" data-page="trades" onclick="window.switchPage('trades')">Трейды</button>
       </div>
     </div>
     <div class="header-right">
       <div class="user-info">
         <div class="online-badge">🪙 <span id="headerCoins">0</span></div>
         <div class="user-name" id="displayUsername">User</div>
-        <button class="logout-btn" onclick="logout()">Выйти</button>
+        <button class="logout-btn" onclick="window.logout()">Выйти</button>
       </div>
     </div>
   </header>
@@ -311,7 +311,7 @@
             <div class="center-label">ШАНС УСПЕХА</div>
           </div>
         </div>
-        <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Улучшить</button>
+        <button class="upgrade-btn" id="upgradeBtn" onclick="window.startUpgrade()">Улучшить</button>
       </div>
 
       <div class="right-sidebar">
@@ -326,17 +326,17 @@
             <div class="qt-group">
               <div class="qt-label">Цель дороже</div>
               <div class="qt-buttons">
-                <button class="qt-btn" onclick="quickTarget(1.5)">x1.5</button>
-                <button class="qt-btn" onclick="quickTarget(2)">x2</button>
-                <button class="qt-btn" onclick="quickTarget(5)">x5</button>
+                <button class="qt-btn" onclick="window.quickTarget(1.5)">x1.5</button>
+                <button class="qt-btn" onclick="window.quickTarget(2)">x2</button>
+                <button class="qt-btn" onclick="window.quickTarget(5)">x5</button>
               </div>
             </div>
             <div class="qt-group">
               <div class="qt-label">Шанс</div>
               <div class="qt-buttons">
-                <button class="qt-btn" onclick="quickChance(40)">40%</button>
-                <button class="qt-btn" onclick="quickChance(60)">60%</button>
-                <button class="qt-btn" onclick="quickChance(75)">75%</button>
+                <button class="qt-btn" onclick="window.quickChance(40)">40%</button>
+                <button class="qt-btn" onclick="window.quickChance(60)">60%</button>
+                <button class="qt-btn" onclick="window.quickChance(75)">75%</button>
               </div>
             </div>
           </div>
@@ -362,7 +362,7 @@
     <div class="clicker-container">
       <div class="clicker-balance">🪙 <span id="clickerBalance">0</span></div>
       <div class="clicker-label">Твой баланс монет</div>
-      <div class="coin-btn" id="coinBtn" onclick="clickCoin(event)">🪙</div>
+      <div class="coin-btn" id="coinBtn" onclick="window.clickCoin(event)">🪙</div>
     </div>
   </div>
 
@@ -380,8 +380,8 @@
         <div style="text-align:center; color:var(--text-muted); margin-top:20px;">Загрузка сообщений...</div>
       </div>
       <div class="chat-input-area">
-        <input type="text" id="chatInput" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') sendMessage()">
-        <button onclick="sendMessage()">Отправить</button>
+        <input type="text" id="chatInput" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') window.sendMessage()">
+        <button onclick="window.sendMessage()">Отправить</button>
       </div>
     </div>
   </div>
@@ -405,8 +405,8 @@
       </div>
       <div class="case-items-grid" id="caseItemsGrid"></div>
       <div class="case-preview-actions">
-        <button class="btn-cancel" onclick="closeCasePreview()">Отмена</button>
-        <button class="btn-open-case" id="btnOpenCase" onclick="confirmOpenCase()">Открыть</button>
+        <button class="btn-cancel" onclick="window.closeCasePreview()">Отмена</button>
+        <button class="btn-open-case" id="btnOpenCase" onclick="window.confirmOpenCase()">Открыть</button>
       </div>
     </div>
   </div>
@@ -423,7 +423,7 @@
         <div class="name" id="crName"></div>
         <div class="price" id="crPrice"></div>
       </div>
-      <button class="result-btn" onclick="closeCase()">Забрать</button>
+      <button class="result-btn" onclick="window.closeCase()">Забрать</button>
     </div>
   </div>
 
@@ -433,15 +433,15 @@
       <div class="result-title" id="resTitle">Успех!</div>
       <div class="result-skin" id="resSkin"></div>
       <div class="result-price" id="resPrice"></div>
-      <button class="result-btn" onclick="closeResult()">Забрать</button>
+      <button class="result-btn" onclick="window.closeResult()">Забрать</button>
     </div>
   </div>
 
   <div class="trade-notification" id="tradeNotification">
     <p id="notifText">Вам предложили трейд!</p>
     <div class="trade-notif-actions">
-      <button style="background:var(--green); color:#fff;" onclick="acceptTradeRequest()">Принять</button>
-      <button style="background:#ef4444; color:#fff;" onclick="declineTradeRequest()">Отклонить</button>
+      <button style="background:var(--green); color:#fff;" onclick="window.acceptTradeRequest()">Принять</button>
+      <button style="background:#ef4444; color:#fff;" onclick="window.declineTradeRequest()">Отклонить</button>
     </div>
   </div>
 
@@ -461,8 +461,8 @@
         </div>
       </div>
       <div class="trade-actions">
-        <button class="btn-decline" onclick="closeTradeModal()">Отклонить</button>
-        <button class="btn-accept" onclick="executeTrade()">Принять</button>
+        <button class="btn-decline" onclick="window.closeTradeModal()">Отклонить</button>
+        <button class="btn-accept" onclick="window.executeTrade()">Принять</button>
       </div>
     </div>
   </div>
@@ -487,6 +487,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
+  // Глобальные ссылки для работы функций
   window.db = db;
   window.collection = collection;
   window.addDoc = addDoc;
@@ -500,10 +501,12 @@
   window.getDoc = getDoc;
   window.updateDoc = updateDoc;
 
+  // Вызываем событие, когда Firebase готов
   window.dispatchEvent(new Event('firebaseReady'));
 </script>
 
 <script>
+// ==== БАЗА ДАННЫХ СКИНОВ ====
 const DB_SKINS = [
   { id: 1, weapon: 'Isolator', skin: 'Clown', price: 13, category: 'Isolator', img: '🤡' },
   { id: 2, weapon: 'Isolator', skin: 'Red', price: 5, category: 'Isolator', img: '🟥' },
@@ -538,9 +541,15 @@ let isUpgrading = false;
 let isOpeningCase = false;
 let currentCaseToOpen = null;
 
+let currentTradeId = null;
+let activeTrade = null;
+let mySelectedItems = [];
+let theirSelectedItems = [];
+
+// Ждем загрузки Firebase
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
-  if(currentUser) {
+  if (currentUser) {
     startLiveFeed();
     startChat();
     startPresence();
@@ -584,12 +593,14 @@ function handleAuth() {
     document.getElementById('mainApp').style.display = 'block';
     document.getElementById('displayUsername').textContent = login;
     
-    // Инициализация модулей после входа
     initGame();
-    startLiveFeed();
-    startChat();
-    startPresence();
-    startTradeListener();
+    
+    if (window.db) {
+      startLiveFeed();
+      startChat();
+      startPresence();
+      startTradeListener();
+    }
   }
 }
 
@@ -648,6 +659,7 @@ function switchPage(pageId) {
 
 /* ===== FIREBASE МОДУЛИ ===== */
 function startLiveFeed() {
+  if (!window.db) return;
   const dropsRef = window.collection(window.db, "live_drops");
   const q = window.query(dropsRef, window.orderBy("timestamp", "desc"), window.limit(20));
   window.onSnapshot(q, (snapshot) => {
@@ -669,7 +681,7 @@ function startLiveFeed() {
 }
 
 async function addDropToFeed(skinItem) {
-  if (!currentUser) return;
+  if (!currentUser || !window.db) return;
   try {
     await window.addDoc(window.collection(window.db, "live_drops"), {
       username: currentUser, skinName: skinItem.skin, skinImg: skinItem.img, timestamp: Date.now()
@@ -678,6 +690,7 @@ async function addDropToFeed(skinItem) {
 }
 
 function startChat() {
+  if (!window.db) return;
   const chatRef = window.collection(window.db, "global_chat");
   const q = window.query(chatRef, window.orderBy("timestamp", "asc"), window.limit(50));
   window.onSnapshot(q, (snapshot) => {
@@ -701,7 +714,7 @@ function startChat() {
 async function sendMessage() {
   const input = document.getElementById('chatInput');
   const text = input.value.trim();
-  if (!text || !currentUser) return;
+  if (!text || !currentUser || !window.db) return;
   input.value = '';
   try {
     await window.addDoc(window.collection(window.db, "global_chat"), {
@@ -711,6 +724,7 @@ async function sendMessage() {
 }
 
 function startPresence() {
+  if (!window.db) return;
   const onlineRef = window.collection(window.db, "online_users");
   if (currentUser) window.setDoc(window.doc(onlineRef, currentUser), { lastSeen: Date.now() });
   setInterval(() => { if (currentUser) window.setDoc(window.doc(onlineRef, currentUser), { lastSeen: Date.now() }); }, 30000);
@@ -727,7 +741,7 @@ function startPresence() {
         count++;
         const card = document.createElement('div');
         card.className = 'player-card';
-        card.innerHTML = `<div class="player-name">${doc.id}</div><button class="trade-btn" onclick="sendTradeRequest('${doc.id}')">Трейд</button>`;
+        card.innerHTML = `<div class="player-name">${doc.id}</div><button class="trade-btn" onclick="window.sendTradeRequest('${doc.id}')">Трейд</button>`;
         grid.appendChild(card);
       }
     });
@@ -735,12 +749,8 @@ function startPresence() {
   });
 }
 
-let currentTradeId = null;
-let activeTrade = null;
-let mySelectedItems = [];
-let theirSelectedItems = [];
-
 function startTradeListener() {
+  if (!window.db) return;
   const tradesRef = window.collection(window.db, "trades");
   window.onSnapshot(tradesRef, (snapshot) => {
     snapshot.forEach((doc) => {
@@ -768,7 +778,7 @@ function startTradeListener() {
 }
 
 async function sendTradeRequest(targetName) {
-  if (!targetName || !currentUser) return;
+  if (!targetName || !currentUser || !window.db) return;
   try {
     await window.addDoc(window.collection(window.db, "trades"), {
       sender: currentUser, receiver: targetName, status: 'pending', senderItems: [], receiverItems: [], timestamp: Date.now()
@@ -778,13 +788,13 @@ async function sendTradeRequest(targetName) {
 }
 
 function acceptTradeRequest() {
-  if (!currentTradeId) return;
+  if (!currentTradeId || !window.db) return;
   window.updateDoc(window.doc(window.db, "trades", currentTradeId), { status: 'accepted' });
   document.getElementById('tradeNotification').classList.remove('active');
 }
 
 function declineTradeRequest() {
-  if (!currentTradeId) return;
+  if (!currentTradeId || !window.db) return;
   window.deleteDoc(window.doc(window.db, "trades", currentTradeId));
   document.getElementById('tradeNotification').classList.remove('active');
 }
@@ -820,14 +830,13 @@ function closeTradeModal() {
 }
 
 function executeTrade() {
-  if (!activeTrade) return;
-  // Упрощенное выполнение
+  if (!activeTrade || !window.db) return;
   window.updateDoc(window.doc(window.db, "trades", activeTrade.id), { status: 'completed' });
   closeTradeModal();
   showToast("Трейд выполнен (упрощенно)");
 }
 
-/* ===== ОСТАЛЬНЫЕ ФУНКЦИИ ИГРЫ (МОНЕТЫ, ИНВЕНТАРЬ, АПГРЕЙД, КЕЙСЫ, МАГАЗИН) ===== */
+/* ===== ОСТАЛЬНЫЕ ФУНКЦИИ ИГРЫ ===== */
 function updateCoinsUI() { document.getElementById('headerCoins').textContent = coins; document.getElementById('clickerBalance').textContent = coins; }
 function clickCoin(event) { coins += 1; updateCoinsUI(); saveGame(); const f = document.createElement('div'); f.className = 'floating-coin'; f.textContent = '+1'; f.style.left = (event.clientX - 20) + 'px'; f.style.top = (event.clientY - 20) + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 800); }
 function renderInventory() { const grid = document.getElementById('invGrid'); grid.innerHTML = ''; for (let i = 0; i < 6; i++) { if (i < inventory.length) { const item = inventory[i]; const slot = document.createElement('div'); slot.className = `inv-slot filled ${selectedInvId === item.id ? 'selected' : ''}`; slot.onclick = () => selectInv(item.id); slot.innerHTML = `<div class="inv-img">${item.img}</div><div class="inv-item-info"><div style="color:var(--orange);font-weight:800;">${item.weapon}</div><div style="color:#fff; font-size: 9px;">${item.skin}</div></div>`; grid.appendChild(slot); } else { const slot = document.createElement('div'); slot.className = 'inv-slot'; slot.innerHTML = '<div class="plus-icon">+</div>'; grid.appendChild(slot); } } const total = inventory.reduce((sum, item) => sum + item.price, 0); document.getElementById('invTotal').textContent = total.toLocaleString('ru-RU') + ' 🪙'; document.getElementById('invCount').textContent = `Скинов: ${inventory.length}`; }
@@ -838,7 +847,7 @@ function quickTarget(mult) { if (!selectedInvId) return showToast('Выбери�
 function quickChance(percent) { if (!selectedInvId) return showToast('Выберите скин из инвентаря', true); const invItem = inventory.find(i => i.id === selectedInvId); const desiredPrice = (invItem.price * 80) / percent; let closest = null, minDiff = Infinity; DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => { const diff = Math.abs(t.price - desiredPrice); if (diff < minDiff) { minDiff = diff; closest = t; } }); if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); } }
 function updateChance() { const btn = document.getElementById('upgradeBtn'); const chanceText = document.getElementById('chanceText'); if (!selectedInvId || !selectedTargetId) { chanceText.textContent = '0.0%'; btn.classList.remove('active'); drawGreenZone(0); return; } const invItem = inventory.find(i => i.id === selectedInvId); const targetItem = DB_SKINS.find(t => t.id === selectedTargetId); let chance = (invItem.price / targetItem.price) * 80; chance = Math.max(1, Math.min(95, chance)); chanceText.textContent = chance.toFixed(1) + '%'; if (chance < 20) chanceText.style.color = '#ef4444'; else if (chance < 50) chanceText.style.color = '#f59e0b'; else chanceText.style.color = '#22c55e'; btn.classList.add('active'); drawGreenZone(chance); }
 function drawGreenZone(chance) { const greenZone = document.getElementById('greenZone'); const circumference = 534.07; const dashLength = (chance / 100) * circumference; greenZone.style.strokeDasharray = `${dashLength} ${circumference}`; }
-function renderShop() { const grid = document.getElementById('shopGrid'); grid.innerHTML = ''; DB_SKINS.forEach(item => { const card = document.createElement('div'); card.className = 'shop-card'; const priceStr = item.price.toLocaleString('ru-RU'); const canAfford = coins >= item.price; card.innerHTML = `<div class="shop-img">${item.img}</div><div class="shop-name">${item.weapon} | ${item.skin}</div><div class="shop-price">🪙 ${priceStr}</div><button class="buy-btn" onclick="buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Купить' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
+function renderShop() { const grid = document.getElementById('shopGrid'); grid.innerHTML = ''; DB_SKINS.forEach(item => { const card = document.createElement('div'); card.className = 'shop-card'; const priceStr = item.price.toLocaleString('ru-RU'); const canAfford = coins >= item.price; card.innerHTML = `<div class="shop-img">${item.img}</div><div class="shop-name">${item.weapon} | ${item.skin}</div><div class="shop-price">🪙 ${priceStr}</div><button class="buy-btn" onclick="window.buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Купить' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
 function buySkin(id) { const item = DB_SKINS.find(s => s.id === id); if (!item) return; if (coins < item.price) return showToast('Недостаточно монет!', true); coins -= item.price; updateCoinsUI(); inventory.push({ ...item, id: Date.now() + Math.random() }); showToast(`Куплен ${item.weapon} | ${item.skin}!`); renderInventory(); renderShop(); saveGame(); }
 function renderCases() { const grid = document.getElementById('casesGrid'); grid.innerHTML = ''; CASES.forEach(c => { const card = document.createElement('div'); card.className = 'case-card'; card.onclick = () => openCasePreview(c.id); const canAfford = coins >= c.price; card.innerHTML = `<div class="case-icon">${c.img}</div><div class="case-name">${c.name}</div><div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div><button class="case-btn" onclick="event.stopPropagation(); openCasePreview(${c.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Выбрать' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
 function openCasePreview(caseId) { const caseData = CASES.find(c => c.id === caseId); if (!caseData) return; document.getElementById('previewIcon').textContent = caseData.img; document.getElementById('previewName').textContent = caseData.name; document.getElementById('previewPrice').textContent = `Цена: ${caseData.price.toLocaleString('ru-RU')} 🪙`; const itemsGrid = document.getElementById('caseItemsGrid'); itemsGrid.innerHTML = ''; caseData.items.forEach(itemData => { const skin = DB_SKINS.find(s => s.id === itemData.id); if (!skin) return; const card = document.createElement('div'); card.className = 'case-item-card'; card.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.weapon} | ${skin.skin}</div><div class="price">${skin.price.toLocaleString('ru-RU')} 🪙</div><div class="chance">Шанс: ${itemData.chance}%</div>`; itemsGrid.appendChild(card); }); const btnOpen = document.getElementById('btnOpenCase'); const canAfford = coins >= caseData.price; btnOpen.disabled = !canAfford; btnOpen.textContent = canAfford ? 'Открыть' : 'Не хватает монет'; currentCaseToOpen = caseData; document.getElementById('casePreviewModal').classList.add('active'); }
@@ -851,7 +860,7 @@ function showResult(isWin, invItem, targetItem) { const overlay = document.getEl
 function closeResult() { document.getElementById('resultOverlay').classList.remove('active'); }
 let toastTimer; function showToast(msg, isError = false) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + (isError ? 'error' : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = 'toast', 3000); }
 
-// Делаем функции глобальными для вызова из HTML
+// Экспорт функций для HTML
 window.handleAuth = handleAuth;
 window.toggleAuthMode = toggleAuthMode;
 window.logout = logout;
