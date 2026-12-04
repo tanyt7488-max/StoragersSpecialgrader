@@ -22,7 +22,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-  /* ==== HEADER ==== */
   header {
     background: #0a0a0c;
     border-bottom: 1px solid var(--border);
@@ -44,60 +43,23 @@
     transition: color 0.2s; height: 100%; display: flex; align-items: center;
   }
   .nav-tabs button.active { color: var(--text); }
-  .nav-tabs button.active::after {
-    content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--orange);
-  }
-  .nav-tabs button:hover { color: var(--text); }
+  .nav-tabs button.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--orange); }
   .header-right { display: flex; align-items: center; gap: 20px; }
-  .online-badge { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
+  .online-badge { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--orange); font-weight: 900; font-size: 16px; }
   
-  /* ==== PAGES ==== */
   .page { display: none; min-height: calc(100vh - 64px); }
   .page.active { display: block; }
 
-  /* ==== MAIN LAYOUT ==== */
-  .main-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 24px;
-    display: grid;
-    grid-template-columns: 1fr 400px 1fr;
-    gap: 24px;
-  }
-  @media (max-width: 1100px) {
-    .main-container { grid-template-columns: 1fr; }
-    .center-panel { order: -1; }
-  }
+  .main-container { max-width: 1400px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1fr 400px 1fr; gap: 24px; }
+  @media (max-width: 1100px) { .main-container { grid-template-columns: 1fr; } .center-panel { order: -1; } }
 
-  /* ==== PANEL COMMON ==== */
-  .panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-  }
+  .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .panel-title { font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 12px; }
   .panel-title .icon { color: var(--orange); font-size: 20px; }
   .panel-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 600; }
 
-  /* ==== LEFT: INVENTORY ==== */
-  .inv-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-  .inv-slot {
-    aspect-ratio: 1 / 1;
-    background: var(--slot-bg);
-    border: 1px dashed var(--border);
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
+  .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .inv-slot { aspect-ratio: 1 / 1; background: var(--slot-bg); border: 1px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; transition: all 0.2s; }
   .inv-slot:hover { border-color: var(--orange); background: var(--surface-hover); }
   .inv-slot.filled { border-style: solid; border-color: var(--border); background: var(--card-bg); }
   .inv-slot.filled:hover { border-color: var(--orange); }
@@ -111,120 +73,39 @@
   .balance-slider { height: 4px; background: var(--border); border-radius: 2px; margin-top: 8px; position: relative; }
   .balance-slider-fill { height: 100%; width: 30%; background: var(--orange); border-radius: 2px; position: absolute; left: 0; top: 0; }
   .balance-slider-knob { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); left: 30%; border: 2px solid #fff; }
-
   .inv-total { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; }
   .inv-total .val { color: var(--text); font-size: 18px; }
 
-  /* ==== CENTER: UPGRADE CIRCLE ==== */
-  .center-panel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding-top: 20px;
-  }
+  .center-panel { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
   .upgrade-title { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 24px; color: #fff; }
-  
-  .circle-container {
-    position: relative;
-    width: 320px;
-    height: 320px;
-    margin-bottom: 30px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .circle-svg { 
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%; 
-    transform: rotate(-90deg);
-  }
+  .circle-container { position: relative; width: 320px; height: 320px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
+  .circle-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
   .circle-bg { fill: none; stroke: var(--border); stroke-width: 8; }
   .green-zone { fill: none; stroke: var(--green); stroke-width: 8; stroke-dasharray: 0 1000; transition: stroke-dasharray 0.4s ease; opacity: 0.6; }
-  
-  .pointer-wrapper {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-  }
-  .pointer-arrow {
-    position: absolute;
-    top: -6px; left: 50%;
-    transform: translateX(-50%);
-    width: 0; height: 0;
-    border-left: 10px solid transparent;
-    border-right: 10px solid transparent;
-    border-top: 16px solid var(--orange);
-    filter: drop-shadow(0 0 8px rgba(255,107,0,0.8));
-    z-index: 10;
-  }
-  
-  .center-content {
-    position: relative;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    z-index: 5;
-  }
+  .pointer-wrapper { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; }
+  .pointer-arrow { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 16px solid var(--orange); filter: drop-shadow(0 0 8px rgba(255,107,0,0.8)); z-index: 10; }
+  .center-content { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; z-index: 5; }
   .center-icon { width: 50px; height: 50px; margin-bottom: 8px; color: var(--orange); opacity: 0.8; }
   .center-chance { font-size: 40px; font-weight: 900; line-height: 1; margin-bottom: 4px; color: #fff; transition: color 0.3s; }
   .center-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); font-weight: 700; }
-
-  .upgrade-btn {
-    width: 100%;
-    max-width: 320px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    padding: 18px;
-    border-radius: 8px;
-    font-size: 18px;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    cursor: not-allowed;
-    transition: all 0.3s;
-  }
+  .upgrade-btn { width: 100%; max-width: 320px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; cursor: not-allowed; transition: all 0.3s; }
   .upgrade-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); cursor: pointer; box-shadow: 0 0 20px rgba(255,107,0,0.4); }
   .upgrade-btn.active:hover { background: var(--orange-hover); transform: translateY(-2px); }
 
-  /* ==== RIGHT: TARGETS ==== */
   .target-controls { display: flex; gap: 8px; margin-bottom: 16px; }
   .target-controls input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 10px 14px; border-radius: 6px; outline: none; font-size: 13px; }
   .target-controls input:focus { border-color: var(--orange); }
-
-  .target-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    max-height: 480px;
-    overflow-y: auto;
-    padding-right: 4px;
-  }
+  .target-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-height: 480px; overflow-y: auto; padding-right: 4px; }
   .target-grid::-webkit-scrollbar { width: 4px; }
   .target-grid::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-  .target-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-  }
+  .target-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; cursor: pointer; transition: all 0.2s; display: flex; flex-direction: column; }
   .target-card:hover { border-color: var(--orange); background: var(--surface-hover); transform: translateY(-2px); }
   .target-card.selected { border-color: var(--purple); box-shadow: 0 0 15px rgba(139, 92, 246, 0.3); }
-  
   .tc-header { font-size: 10px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tc-img { height: 60px; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 12px; }
   .tc-name { font-size: 12px; font-weight: 800; margin-bottom: 6px; line-height: 1.2; }
   .tc-price { font-size: 14px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 4px; margin-top: auto; }
   .tc-price .coin { color: var(--orange); font-size: 12px; }
-
   .quick-targets { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .qt-group { display: flex; flex-direction: column; gap: 6px; }
   .qt-label { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
@@ -232,81 +113,30 @@
   .qt-btn { flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
   .qt-btn:hover { border-color: var(--orange); color: var(--text); }
 
-  /* ==== CLICKER PAGE ==== */
-  .clicker-container {
-    max-width: 600px; margin: 60px auto; text-align: center;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px;
-  }
+  .clicker-container { max-width: 600px; margin: 60px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
   .clicker-balance { font-size: 48px; font-weight: 900; color: var(--orange); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; }
   .clicker-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 40px; }
-  .coin-btn {
-    width: 220px; height: 220px; border-radius: 50%; margin: 0 auto;
-    background: radial-gradient(circle at 35% 35%, #ffb347, var(--orange) 50%, #b34700);
-    display: flex; align-items: center; justify-content: center; font-size: 100px;
-    cursor: pointer; user-select: none; transition: transform 0.1s;
-    box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4), inset 0 -10px 20px rgba(0,0,0,0.3);
-    position: relative;
-  }
+  .coin-btn { width: 220px; height: 220px; border-radius: 50%; margin: 0 auto; background: radial-gradient(circle at 35% 35%, #ffb347, var(--orange) 50%, #b34700); display: flex; align-items: center; justify-content: center; font-size: 100px; cursor: pointer; user-select: none; transition: transform 0.1s; box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4), inset 0 -10px 20px rgba(0,0,0,0.3); position: relative; }
   .coin-btn:active { transform: scale(0.95); }
-  .floating-coin {
-    position: fixed; pointer-events: none; font-size: 28px; font-weight: 900; color: var(--orange);
-    animation: floatUp 0.8s ease-out forwards; z-index: 1000; text-shadow: 0 2px 4px #000;
-  }
+  .floating-coin { position: fixed; pointer-events: none; font-size: 28px; font-weight: 900; color: var(--orange); animation: floatUp 0.8s ease-out forwards; z-index: 1000; text-shadow: 0 2px 4px #000; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
 
-  /* ==== SHOP PAGE ==== */
-  .shop-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 16px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  .shop-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.2s;
-  }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto; }
+  .shop-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; transition: transform 0.2s; }
   .shop-card:hover { transform: translateY(-4px); border-color: var(--orange); }
   .shop-img { font-size: 60px; text-align: center; margin-bottom: 16px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
   .shop-name { font-size: 16px; font-weight: 800; text-align: center; margin-bottom: 4px; }
   .shop-price { color: var(--orange); font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 16px; }
-  .buy-btn {
-    background: var(--surface);
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 12px;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    width: 100%;
-  }
+  .buy-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; width: 100%; }
   .buy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
   .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--surface); color: var(--text-muted); border-color: var(--border); }
 
-  /* ==== OVERLAYS ==== */
-  .result-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
-    z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column;
-  }
+  .result-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column; }
   .result-overlay.active { display: flex; }
-  .result-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-    padding: 40px; text-align: center; max-width: 400px; width: 90%;
-    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  }
+  .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; text-align: center; max-width: 400px; width: 90%; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
   @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
-  
   .result-card.win { border-color: var(--green); box-shadow: 0 0 50px rgba(34, 197, 94, 0.2); }
   .result-card.lose { border-color: #333; box-shadow: 0 0 50px rgba(0, 0, 0, 0.5); }
-  
   .result-icon { font-size: 80px; margin-bottom: 16px; }
   .result-title { font-size: 32px; font-weight: 900; text-transform: uppercase; margin-bottom: 8px; }
   .result-card.win .result-title { color: var(--green); text-shadow: 0 0 20px rgba(34, 197, 94, 0.5); }
@@ -333,16 +163,12 @@
     </div>
   </div>
   <div class="header-right">
-    <div class="online-badge" style="color: var(--orange); font-weight: 900; font-size: 16px;">
-      🪙 <span id="headerCoins">1000</span>
-    </div>
+    <div class="online-badge">🪙 <span id="headerCoins">1000</span></div>
   </div>
 </header>
 
-<!-- UPGRADER PAGE -->
 <div class="page active" id="page-upgrader">
   <div class="main-container">
-    <!-- INVENTORY -->
     <div class="panel">
       <div class="panel-header">
         <div class="panel-title"><span class="icon">🔫</span> Инвентарь</div>
@@ -351,18 +177,11 @@
       <div class="inv-grid" id="invGrid"></div>
       <div class="inv-actions">
         <div class="balance-bar"><span>Добавить с баланса</span><span>до —</span></div>
-        <div class="balance-slider">
-          <div class="balance-slider-fill"></div>
-          <div class="balance-slider-knob"></div>
-        </div>
-        <div class="inv-total">
-          <span>Итого</span>
-          <span class="val" id="invTotal">0</span>
-        </div>
+        <div class="balance-slider"><div class="balance-slider-fill"></div><div class="balance-slider-knob"></div></div>
+        <div class="inv-total"><span>Итого</span><span class="val" id="invTotal">0</span></div>
       </div>
     </div>
 
-    <!-- CENTER UPGRADER -->
     <div class="center-panel">
       <div class="upgrade-title">UPGRADER</div>
       <div class="circle-container">
@@ -370,11 +189,9 @@
           <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
           <circle class="green-zone" id="greenZone" cx="100" cy="100" r="85"></circle>
         </svg>
-        
         <div class="pointer-wrapper" id="pointerWrapper" style="transform: rotate(0deg);">
           <div class="pointer-arrow"></div>
         </div>
-
         <div class="center-content">
           <svg class="center-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
@@ -386,11 +203,8 @@
       <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Улучшить</button>
     </div>
 
-    <!-- TARGETS -->
     <div class="panel">
-      <div class="panel-header">
-        <div class="panel-title"><span class="icon">🎯</span> Выбери цель</div>
-      </div>
+      <div class="panel-header"><div class="panel-title"><span class="icon">🎯</span> Выбери цель</div></div>
       <div class="target-controls">
         <input type="text" placeholder="от" id="priceFrom">
         <input type="text" placeholder="до" id="priceTo">
@@ -418,19 +232,14 @@
   </div>
 </div>
 
-<!-- CLICKER PAGE -->
 <div class="page" id="page-clicker">
   <div class="clicker-container">
     <div class="clicker-balance">🪙 <span id="clickerBalance">1000</span></div>
     <div class="clicker-label">Твой баланс монет</div>
     <div class="coin-btn" id="coinBtn" onclick="clickCoin(event)">🪙</div>
-    <div style="margin-top:40px; color:var(--text-muted); font-size:14px; font-weight:600;">
-      Кликай по монете, чтобы заработать монеты.<br>Они нужны для покупки скинов в магазине.
-    </div>
   </div>
 </div>
 
-<!-- SHOP PAGE -->
 <div class="page" id="page-shop">
   <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
     <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
@@ -438,7 +247,6 @@
   </div>
 </div>
 
-<!-- RESULT OVERLAY -->
 <div class="result-overlay" id="resultOverlay">
   <div class="result-card" id="resultCard">
     <div class="result-icon" id="resIcon">🎉</div>
@@ -466,8 +274,8 @@ const DB_SKINS = [
   { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
 ];
 
-/* ===== СОСТОЯНИЕ ===== */
-let inventory = DB_SKINS.filter(s => s.id <= 3);
+/* ===== ПЕРЕМЕННЫЕ СОСТОЯНИЯ ===== */
+let inventory = [];
 let selectedInvId = null;
 let selectedTargetId = null;
 let isUpgrading = false;
@@ -475,23 +283,22 @@ let coins = 1000;
 
 /* ===== ФУНКЦИИ СОХРАНЕНИЯ ===== */
 function saveGame() {
-    const gameState = {
-        coins: coins,
-        inventory: inventory
-    };
-    localStorage.setItem('storagers_save', JSON.stringify(gameState));
+    localStorage.setItem('storagers_save', JSON.stringify({ coins: coins, inventory: inventory }));
 }
 
 function loadGame() {
     const saved = localStorage.getItem('storagers_save');
     if (saved) {
         try {
-            const gameState = JSON.parse(saved);
-            coins = gameState.coins;
-            inventory = gameState.inventory;
+            const data = JSON.parse(saved);
+            coins = data.coins;
+            inventory = data.inventory;
         } catch (e) {
-            console.error("Ошибка загрузки сохранения", e);
+            console.error("Ошибка загрузки", e);
         }
+    } else {
+        // Если сохранения нет, выдаем стартовый набор
+        inventory = DB_SKINS.filter(s => s.id <= 3);
     }
 }
 
@@ -507,23 +314,24 @@ function switchPage(pageId) {
 
 /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 function init() {
-  loadGame(); // Загружаем сохранение
-  renderInventory();
+  loadGame(); // Сначала грузим данные
+  renderInventory(); // Потом рисуем
   renderTargets();
-  updateChance(0);
+  updateChance();
   updateCoinsUI();
 }
-init();
 
 /* ===== МОНЕТЫ ===== */
 function updateCoinsUI() {
   document.getElementById('headerCoins').textContent = coins;
   document.getElementById('clickerBalance').textContent = coins;
 }
+
 function clickCoin(event) {
   coins += 10;
   updateCoinsUI();
-  saveGame(); // Сохраняем при клике
+  saveGame(); // СОХРАНЯЕМ СРАЗУ
+  
   const floatingCoin = document.createElement('div');
   floatingCoin.className = 'floating-coin';
   floatingCoin.textContent = '+10';
@@ -531,50 +339,6 @@ function clickCoin(event) {
   floatingCoin.style.top = (event.clientY - 20) + 'px';
   document.body.appendChild(floatingCoin);
   setTimeout(() => floatingCoin.remove(), 800);
-}
-
-/* ===== МАГАЗИН ===== */
-function renderShop() {
-  const grid = document.getElementById('shopGrid');
-  grid.innerHTML = '';
-  
-  const available = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
-  
-  available.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'shop-card';
-    
-    const priceStr = item.price.toLocaleString('ru-RU');
-    const canAfford = coins >= item.price;
-    
-    card.innerHTML = `
-      <div class="shop-img">${item.img}</div>
-      <div class="shop-name">${item.weapon} | ${item.skin}</div>
-      <div class="shop-price">🪙 ${priceStr}</div>
-      <button class="buy-btn" onclick="buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>
-        ${canAfford ? 'Купить' : 'Не хватает монет'}
-      </button>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function buySkin(id) {
-  const item = DB_SKINS.find(s => s.id === id);
-  if (!item) return;
-  if (coins < item.price) return showToast('Недостаточно монет!', true);
-  
-  coins -= item.price;
-  updateCoinsUI();
-  
-  inventory.push({ ...item, id: Date.now() });
-  
-  showToast(`Куплен ${item.weapon} | ${item.skin}!`);
-  
-  renderInventory();
-  renderTargets();
-  renderShop();
-  saveGame(); // Сохраняем после покупки
 }
 
 /* ===== ИНВЕНТАРЬ ===== */
@@ -621,6 +385,7 @@ function renderTargets() {
   const grid = document.getElementById('targetGrid');
   grid.innerHTML = '';
   
+  // Исключаем скины, которые уже есть в инвентаре
   const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
   
   targets.forEach(item => {
@@ -647,6 +412,7 @@ function selectTarget(id) {
   updateChance();
 }
 
+/* ===== БЫСТРЫЕ КНОПКИ ===== */
 function quickTarget(mult) {
   if (!selectedInvId) return showToast('Выберите скин из инвентаря', true);
   const invItem = inventory.find(i => i.id === selectedInvId);
@@ -673,7 +439,7 @@ function quickChance(percent) {
   if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); }
 }
 
-/* ===== РАСЧЕТ ШАНСА ===== */
+/* ===== ШАНС ===== */
 function updateChance() {
   const btn = document.getElementById('upgradeBtn');
   const chanceText = document.getElementById('chanceText');
@@ -708,7 +474,51 @@ function drawGreenZone(chance) {
   greenZone.style.strokeDasharray = `${dashLength} ${circumference}`;
 }
 
-/* ===== АНИМАЦИЯ ===== */
+/* ===== МАГАЗИН ===== */
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  
+  const available = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
+  
+  available.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'shop-card';
+    
+    const priceStr = item.price.toLocaleString('ru-RU');
+    const canAfford = coins >= item.price;
+    
+    card.innerHTML = `
+      <div class="shop-img">${item.img}</div>
+      <div class="shop-name">${item.weapon} | ${item.skin}</div>
+      <div class="shop-price">🪙 ${priceStr}</div>
+      <button class="buy-btn" onclick="buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>
+        ${canAfford ? 'Купить' : 'Не хватает монет'}
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buySkin(id) {
+  const item = DB_SKINS.find(s => s.id === id);
+  if (!item) return;
+  if (coins < item.price) return showToast('Недостаточно монет!', true);
+  
+  coins -= item.price;
+  updateCoinsUI();
+  
+  inventory.push({ ...item, id: Date.now() });
+  
+  showToast(`Куплен ${item.weapon} | ${item.skin}!`);
+  
+  renderInventory();
+  renderTargets();
+  renderShop();
+  saveGame(); // СОХРАНЯЕМ
+}
+
+/* ===== АПГРЕЙД ===== */
 function startUpgrade() {
   if (!selectedInvId || !selectedTargetId || isUpgrading) return;
   
@@ -789,7 +599,7 @@ function showResult(isWin, invItem, targetItem) {
   renderInventory();
   renderTargets();
   updateChance();
-  saveGame(); // Сохраняем после апгрейда
+  saveGame(); // СОХРАНЯЕМ
 }
 
 function closeResult() {
@@ -805,6 +615,9 @@ function showToast(msg, isError = false) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => t.className = 'toast', 3000);
 }
+
+// Запуск
+init();
 </script>
 </body>
 </html>
