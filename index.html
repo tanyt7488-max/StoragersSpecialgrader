@@ -14,70 +14,45 @@
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
   /* ==== AUTH SCREEN ==== */
-  #authScreen {
-    position: fixed; inset: 0; background: var(--bg); z-index: 5000;
-    display: flex; align-items: center; justify-content: center; flex-direction: column;
-  }
-  .auth-box {
-    background: var(--surface); border: 1px solid var(--border); padding: 40px;
-    border-radius: 16px; width: 90%; max-width: 400px; text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-  }
+  #authScreen { position: fixed; inset: 0; background: var(--bg); z-index: 5000; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .auth-box { background: var(--surface); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
   .auth-box h2 { color: var(--orange); font-size: 28px; margin-bottom: 8px; font-weight: 900; font-style: italic; }
   .auth-box p { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
-  .auth-input {
-    width: 100%; padding: 12px 16px; margin-bottom: 12px; border-radius: 8px;
-    background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 15px;
-  }
+  .auth-input { width: 100%; padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 15px; }
   .auth-input:focus { outline: none; border-color: var(--orange); }
-  .auth-btn {
-    width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 16px;
-    cursor: pointer; border: none; background: var(--orange); color: #fff; transition: 0.2s;
-    margin-bottom: 12px;
-  }
+  .auth-btn { width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 16px; cursor: pointer; border: none; background: var(--orange); color: #fff; transition: 0.2s; margin-bottom: 12px; }
   .auth-btn:hover { background: var(--orange-hover); }
   .auth-switch { color: var(--text-muted); font-size: 13px; cursor: pointer; }
   .auth-switch:hover { color: var(--orange); text-decoration: underline; }
 
   /* ==== MAIN APP ==== */
   #mainApp { display: none; }
-  header {
-    background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px;
-    display: flex; align-items: center; justify-content: space-between; padding: 0 24px;
-    position: sticky; top: 0; z-index: 100;
-  }
+  header { background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
   .header-left { display: flex; align-items: center; gap: 32px; }
-  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; }
+  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; }
   .nav-tabs { display: flex; gap: 24px; height: 100%; }
-  .nav-tabs button { 
-    background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; 
-    cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; position: relative; 
-    transition: color 0.2s; height: 100%; display: flex; align-items: center;
-  }
+  .nav-tabs button { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; position: relative; transition: color 0.2s; height: 100%; display: flex; align-items: center; }
   .nav-tabs button.active { color: var(--text); }
   .nav-tabs button.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background: var(--orange); }
   .nav-tabs button:hover { color: var(--text); }
   .header-right { display: flex; align-items: center; gap: 20px; }
   .user-info { display: flex; align-items: center; gap: 12px; }
   .user-name { font-weight: 700; font-size: 14px; color: var(--text-muted); }
-  .logout-btn {
-    background: transparent; border: 1px solid var(--border); color: var(--text-muted);
-    padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700;
-    transition: 0.2s;
-  }
+  .logout-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.2s; }
   .logout-btn:hover { border-color: #ef4444; color: #ef4444; }
   .online-badge { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--orange); font-weight: 900; }
   
   .page { display: none; min-height: calc(100vh - 64px); }
   .page.active { display: block; }
 
-  /* --- Остальной CSS (без изменений) --- */
+  /* ==== ОБЩИЕ СТИЛИ ==== */
   .main-container { max-width: 1400px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1fr 400px 1fr; gap: 24px; }
   @media (max-width: 1100px) { .main-container { grid-template-columns: 1fr; } .center-panel { order: -1; } }
   .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .panel-title { font-size: 18px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 12px; }
   .panel-title .icon { color: var(--orange); font-size: 20px; }
   .panel-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   .inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .inv-slot { aspect-ratio: 1 / 1; background: var(--slot-bg); border: 1px dashed var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; transition: all 0.2s; }
   .inv-slot:hover { border-color: var(--orange); background: var(--surface-hover); }
@@ -89,11 +64,10 @@
   .inv-img { font-size: 44px; margin-bottom: 15px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
   .inv-actions { margin-top: 16px; }
   .balance-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
-  .balance-slider { height: 4px; background: var(--border); border-radius: 2px; margin-top: 8px; position: relative; }
-  .balance-slider-fill { height: 100%; width: 30%; background: var(--orange); border-radius: 2px; position: absolute; left: 0; top: 0; }
-  .balance-slider-knob { width: 12px; height: 12px; background: var(--orange); border-radius: 50%; position: absolute; top: 50%; transform: translate(-50%, -50%); left: 30%; border: 2px solid #fff; }
   .inv-total { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; }
   .inv-total .val { color: var(--text); font-size: 18px; }
+
+  /* ==== UPGRADER PAGE ==== */
   .center-panel { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
   .upgrade-title { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 24px; color: #fff; }
   .circle-container { position: relative; width: 320px; height: 320px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
@@ -109,6 +83,7 @@
   .upgrade-btn { width: 100%; max-width: 320px; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 18px; border-radius: 8px; font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; cursor: not-allowed; transition: all 0.3s; }
   .upgrade-btn.active { background: var(--orange); color: #fff; border-color: var(--orange); cursor: pointer; box-shadow: 0 0 20px rgba(255,107,0,0.4); }
   .upgrade-btn.active:hover { background: var(--orange-hover); transform: translateY(-2px); }
+
   .right-sidebar { display: flex; flex-direction: column; gap: 24px; }
   .target-controls { display: flex; gap: 8px; margin-bottom: 16px; }
   .target-controls input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 10px 14px; border-radius: 6px; outline: none; font-size: 13px; }
@@ -130,8 +105,12 @@
   .qt-buttons { display: flex; gap: 6px; }
   .qt-btn { flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
   .qt-btn:hover { border-color: var(--orange); color: var(--text); }
+
+  /* ==== LIVE FEED ==== */
   .live-drops-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; height: 250px; display: flex; flex-direction: column; }
   .live-drops-header { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .live-drops-header .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 8px var(--green); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
   .live-drops-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
   .live-drops-list::-webkit-scrollbar { width: 4px; }
   .live-drops-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
@@ -141,6 +120,8 @@
   .drop-user { color: var(--text-muted); flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .drop-skin { font-weight: 700; color: var(--orange); display: flex; align-items: center; gap: 4px; }
   .drop-img { font-size: 20px; }
+
+  /* ==== CLICKER PAGE ==== */
   .clicker-container { max-width: 600px; margin: 60px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
   .clicker-balance { font-size: 48px; font-weight: 900; color: var(--orange); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; }
   .clicker-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 40px; }
@@ -148,6 +129,8 @@
   .coin-btn:active { transform: scale(0.95); }
   .floating-coin { position: fixed; pointer-events: none; font-size: 28px; font-weight: 900; color: var(--orange); animation: floatUp 0.8s ease-out forwards; z-index: 1000; text-shadow: 0 2px 4px #000; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
+
+  /* ==== SHOP PAGE ==== */
   .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto; }
   .shop-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; transition: transform 0.2s; }
   .shop-card:hover { transform: translateY(-4px); border-color: var(--orange); }
@@ -157,6 +140,37 @@
   .buy-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; width: 100%; }
   .buy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
   .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--surface); color: var(--text-muted); border-color: var(--border); }
+
+  /* ==== CASES PAGE ==== */
+  .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; padding-top: 24px; }
+  .case-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: all 0.3s; }
+  .case-card:hover { transform: translateY(-8px); border-color: var(--orange); box-shadow: 0 10px 30px rgba(255,107,0,0.1); }
+  .case-icon { font-size: 80px; margin-bottom: 16px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5)); }
+  .case-name { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
+  .case-price { font-size: 18px; font-weight: 800; color: var(--orange); margin-bottom: 24px; }
+  .case-btn { background: var(--orange); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; width: 100%; text-transform: uppercase; transition: 0.2s; }
+  .case-btn:hover:not(:disabled) { background: var(--orange-hover); }
+  .case-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ==== CASE OPENING ANIMATION ==== */
+  .case-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+  .case-overlay.active { display: flex; }
+  .roulette-container { width: 100%; max-width: 800px; height: 200px; position: relative; overflow: hidden; margin-bottom: 40px; background: var(--surface); border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); display: flex; align-items: center; }
+  .roulette-arrow { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--orange); transform: translateX(-50%); z-index: 10; box-shadow: 0 0 15px var(--orange); }
+  .roulette-arrow::before { content: '▼'; position: absolute; top: -24px; left: 50%; transform: translateX(-50%); color: var(--orange); font-size: 20px; }
+  .roulette-track { display: flex; gap: 12px; padding: 0 24px; transition: transform 6s cubic-bezier(0.1, 0.8, 0.2, 1); will-change: transform; }
+  .roulette-item { width: 140px; height: 140px; flex-shrink: 0; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .roulette-item .img { font-size: 50px; margin-bottom: 8px; }
+  .roulette-item .name { font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: center; }
+  .roulette-item.win { border-color: var(--green); box-shadow: 0 0 20px rgba(34,197,94,0.4); }
+  .case-result { display: none; flex-direction: column; align-items: center; animation: popIn 0.5s ease; }
+  .case-result.active { display: flex; }
+  .case-result h2 { font-size: 32px; color: var(--orange); margin-bottom: 16px; }
+  .case-result .skin-box { background: var(--card-bg); border: 2px solid var(--green); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
+  .case-result .skin-box .img { font-size: 100px; margin-bottom: 16px; }
+  .case-result .skin-box .name { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+  .case-result .skin-box .price { font-size: 18px; color: var(--orange); font-weight: 800; }
+
   .result-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column; }
   .result-overlay.active { display: flex; }
   .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; text-align: center; max-width: 400px; width: 90%; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -171,6 +185,7 @@
   .result-price { font-size: 20px; font-weight: 800; color: var(--orange); margin-bottom: 32px; }
   .result-btn { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; transition: all 0.2s; }
   .result-btn:hover { background: var(--border); }
+
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface); border: 1px solid var(--border); padding: 12px 24px; border-radius: 8px; font-weight: 700; transition: transform 0.3s; z-index: 2000; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { border-color: #ef4444; color: #ef4444; }
@@ -183,15 +198,9 @@
   <div class="auth-box">
     <h2>STORAGERS UPDATER</h2>
     <p>Войдите или создайте аккаунт</p>
-    
-    <!-- Поля ввода -->
     <input type="text" id="authLogin" class="auth-input" placeholder="Никнейм">
     <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
-    
-    <!-- Кнопка Войти/Создать -->
     <button class="auth-btn" id="authBtn" onclick="handleAuth()">Войти</button>
-    
-    <!-- Переключатель -->
     <div class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
   </div>
 </div>
@@ -200,9 +209,10 @@
 <div id="mainApp">
   <header>
     <div class="header-left">
-      <div class="logo">Storagers Special Upgrader</div>
+      <div class="logo" onclick="switchPage('upgrader')">Storagers Special Upgrader</div>
       <div class="nav-tabs">
         <button class="nav-btn active" data-page="upgrader" onclick="switchPage('upgrader')">Апгрейд</button>
+        <button class="nav-btn" data-page="cases" onclick="switchPage('cases')">Кейсы</button>
         <button class="nav-btn" data-page="clicker" onclick="switchPage('clicker')">Кликер</button>
         <button class="nav-btn" data-page="shop" onclick="switchPage('shop')">Магазин</button>
       </div>
@@ -216,6 +226,7 @@
     </div>
   </header>
 
+  <!-- СТРАНИЦА АПГРЕЙДА -->
   <div class="page active" id="page-upgrader">
     <div class="main-container">
       <div class="panel">
@@ -226,7 +237,6 @@
         <div class="inv-grid" id="invGrid"></div>
         <div class="inv-actions">
           <div class="balance-bar"><span>Добавить с баланса</span><span>до —</span></div>
-          <div class="balance-slider"><div class="balance-slider-fill"></div><div class="balance-slider-knob"></div></div>
           <div class="inv-total"><span>Итого</span><span class="val" id="invTotal">0</span></div>
         </div>
       </div>
@@ -280,13 +290,22 @@
           </div>
         </div>
         <div class="live-drops-panel">
-          <div class="live-drops-header">🔥 Последние победы</div>
+          <div class="live-drops-header"><span class="dot"></span> Live Победы</div>
           <div class="live-drops-list" id="liveDropsList"></div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- СТРАНИЦА КЕЙСОВ -->
+  <div class="page" id="page-cases">
+    <div class="main-container" style="display:block;">
+      <h2 style="font-size:32px; margin-bottom:24px; text-align:center;">Кейсы</h2>
+      <div class="cases-grid" id="casesGrid"></div>
+    </div>
+  </div>
+
+  <!-- СТРАНИЦА КЛИКЕРА -->
   <div class="page" id="page-clicker">
     <div class="clicker-container">
       <div class="clicker-balance">🪙 <span id="clickerBalance">0</span></div>
@@ -295,6 +314,7 @@
     </div>
   </div>
 
+  <!-- СТРАНИЦА МАГАЗИНА -->
   <div class="page" id="page-shop">
     <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
       <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
@@ -302,6 +322,7 @@
     </div>
   </div>
 
+  <!-- ОВЕРЛЕЙ АПГРЕЙДА -->
   <div class="result-overlay" id="resultOverlay">
     <div class="result-card" id="resultCard">
       <div class="result-icon" id="resIcon">🎉</div>
@@ -309,6 +330,23 @@
       <div class="result-skin" id="resSkin"></div>
       <div class="result-price" id="resPrice"></div>
       <button class="result-btn" onclick="closeResult()">Забрать</button>
+    </div>
+  </div>
+
+  <!-- ОВЕРЛЕЙ КЕЙСА (РУЛЕТКА) -->
+  <div class="case-overlay" id="caseOverlay">
+    <div class="roulette-container" id="rouletteContainer">
+      <div class="roulette-arrow"></div>
+      <div class="roulette-track" id="rouletteTrack"></div>
+    </div>
+    <div class="case-result" id="caseResult">
+      <h2>Вы выбили:</h2>
+      <div class="skin-box" id="caseResultBox">
+        <div class="img" id="crImg"></div>
+        <div class="name" id="crName"></div>
+        <div class="price" id="crPrice"></div>
+      </div>
+      <button class="result-btn" onclick="closeCase()">Забрать</button>
     </div>
   </div>
 
@@ -334,16 +372,25 @@ const DB_SKINS = [
   { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
 ];
 
+// Кейсы
+const CASES = [
+  { id: 1, name: 'Базовый кейс', price: 500, img: '📦', items: [1, 2, 3, 105] }, // Clown, Red, Beast, Scary
+  { id: 2, name: 'Кейс с ножами', price: 2500, img: '🎁', items: [102, 106, 101, 4] }, // Dragon Fire, Dragon, Blue Blood, Danger
+  { id: 3, name: 'Премиум кейс', price: 15000, img: '💎', items: [5, 6, 7, 103] }, // Space, Fade, Slaughter, White & Black
+  { id: 4, name: 'Кейс Богов', price: 50000, img: '👑', items: [104, 107, 6, 103] }, // Gold, THE GOD, Fade, White & Black
+];
+
 /* ===== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ===== */
 let currentUser = null;
-let usersDB = {}; // { "Henry": { password: "1978", coins: 100, inventory: [] } }
+let usersDB = {}; 
 let coins = 1000;
 let inventory = [];
 let selectedInvId = null;
 let selectedTargetId = null;
 let isUpgrading = false;
+let isOpeningCase = false;
 
-const FAKE_USERS = ['xX_Sn1per_Xx', 'NoobMaster', 'CS2_Pro', 'LuckyBoy', 'DropHunter', 'ToxicPlayer', 'ShadowNinja', 'KarambitKing', 'RushB_228', 'GlobalElite'];
+const FAKE_USERS = ['xX_Sn1per_Xx', 'NoobMaster', 'CS2_Pro', 'LuckyBoy', 'DropHunter', 'ToxicPlayer', 'ShadowNinja', 'KarambitKing', 'RushB_228', 'GlobalElite', 'Henry_1978'];
 
 /* ===== АВТОРИЗАЦИЯ ===== */
 let isRegisterMode = false;
@@ -357,56 +404,39 @@ function toggleAuthMode() {
 function handleAuth() {
   const login = document.getElementById('authLogin').value.trim();
   const pass = document.getElementById('authPass').value.trim();
-
   if (!login || !pass) return alert('Введите никнейм и пароль');
 
-  // Загружаем базу пользователей
   const savedUsers = localStorage.getItem('storagers_users_db');
   if (savedUsers) usersDB = JSON.parse(savedUsers);
 
   if (isRegisterMode) {
-    // РЕГИСТРАЦИЯ
     if (usersDB[login]) return alert('Этот никнейм уже занят');
-    
-    // Создаем нового юзера
-    usersDB[login] = {
-      password: pass,
-      coins: 1000,
-      inventory: DB_SKINS.filter(s => s.id <= 3) // Стартовый набор
-    };
+    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
     localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
     alert('Аккаунт создан! Теперь войдите.');
-    toggleAuthMode(); // Переключаем обратно на вход
+    toggleAuthMode();
   } else {
-    // ВХОД
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
-    // Успешный вход
     currentUser = login;
     localStorage.setItem('storagers_current_user', login);
-    
-    // Загружаем данные ЭТОГО пользователя
     coins = usersDB[login].coins;
     inventory = usersDB[login].inventory;
 
-    // Показываем сайт
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
     document.getElementById('displayUsername').textContent = login;
-
     initGame();
   }
 }
 
 function logout() {
-  // Сохраняем текущие данные перед выходом
   saveGame();
   localStorage.removeItem('storagers_current_user');
-  location.reload(); // Перезагружаем страницу для сброса
+  location.reload();
 }
 
-// Проверка, если уже вошли (авто-вход)
 window.onload = () => {
   const savedUser = localStorage.getItem('storagers_current_user');
   if (savedUser) {
@@ -417,7 +447,6 @@ window.onload = () => {
         currentUser = savedUser;
         coins = usersDB[savedUser].coins;
         inventory = usersDB[savedUser].inventory;
-        
         document.getElementById('authScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'block';
         document.getElementById('displayUsername').textContent = currentUser;
@@ -427,7 +456,7 @@ window.onload = () => {
   }
 };
 
-/* ===== СОХРАНЕНИЕ (Привязано к юзеру) ===== */
+/* ===== СОХРАНЕНИЕ ===== */
 function saveGame() {
   if (!currentUser) return;
   usersDB[currentUser].coins = coins;
@@ -435,10 +464,12 @@ function saveGame() {
   localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
 }
 
-/* ===== ЛОГИКА ИГРЫ ===== */
+/* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 function initGame() {
   renderInventory();
   renderTargets();
+  renderShop(); // Рендерим магазин сразу
+  renderCases(); // Рендерим кейсы
   updateChance();
   updateCoinsUI();
   startFakeDrops();
@@ -452,8 +483,38 @@ function switchPage(pageId) {
     b.classList.toggle('active', b.dataset.page === pageId);
   });
   if (pageId === 'shop') renderShop();
+  if (pageId === 'cases') renderCases();
 }
 
+/* ===== ЛЕНТА (LIVE) ===== */
+function addDropToFeed(user, skinItem) {
+  const list = document.getElementById('liveDropsList');
+  const item = document.createElement('div');
+  item.className = 'drop-item';
+  const skinName = skinItem.skin.length > 12 ? skinItem.skin.substring(0, 10) + '...' : skinItem.skin;
+  item.innerHTML = `
+    <div class="drop-avatar">👤</div>
+    <div class="drop-user">${user}</div>
+    <div class="drop-skin"><span class="drop-img">${skinItem.img}</span>${skinName}</div>
+  `;
+  list.prepend(item);
+  if (list.children.length > 10) list.lastElementChild.remove();
+}
+
+function startFakeDrops() {
+  for(let i=0; i<4; i++) {
+    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
+    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
+    addDropToFeed(randomUser, randomSkin);
+  }
+  setInterval(() => {
+    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
+    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
+    addDropToFeed(randomUser, randomSkin);
+  }, 3000);
+}
+
+/* ===== МОНЕТЫ ===== */
 function updateCoinsUI() {
   document.getElementById('headerCoins').textContent = coins;
   document.getElementById('clickerBalance').textContent = coins;
@@ -463,7 +524,6 @@ function clickCoin(event) {
   coins += 1;
   updateCoinsUI();
   saveGame(); 
-  
   const floatingCoin = document.createElement('div');
   floatingCoin.className = 'floating-coin';
   floatingCoin.textContent = '+1';
@@ -473,6 +533,7 @@ function clickCoin(event) {
   setTimeout(() => floatingCoin.remove(), 800);
 }
 
+/* ===== ИНВЕНТАРЬ ===== */
 function renderInventory() {
   const grid = document.getElementById('invGrid');
   grid.innerHTML = '';
@@ -509,6 +570,7 @@ function selectInv(id) {
   updateChance();
 }
 
+/* ===== ЦЕЛИ ===== */
 function renderTargets() {
   const grid = document.getElementById('targetGrid');
   grid.innerHTML = '';
@@ -562,6 +624,7 @@ function quickChance(percent) {
   if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); }
 }
 
+/* ===== ШАНС ===== */
 function updateChance() {
   const btn = document.getElementById('upgradeBtn');
   const chanceText = document.getElementById('chanceText');
@@ -595,12 +658,13 @@ function drawGreenZone(chance) {
   greenZone.style.strokeDasharray = `${dashLength} ${circumference}`;
 }
 
+/* ===== МАГАЗИН (Бесконечная покупка) ===== */
 function renderShop() {
   const grid = document.getElementById('shopGrid');
   grid.innerHTML = '';
-  const available = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
   
-  available.forEach(item => {
+  // Теперь показываем ВСЕ скины, даже если они есть в инвентаре
+  DB_SKINS.forEach(item => {
     const card = document.createElement('div');
     card.className = 'shop-card';
     const priceStr = item.price.toLocaleString('ru-RU');
@@ -624,15 +688,127 @@ function buySkin(id) {
   
   coins -= item.price;
   updateCoinsUI();
-  inventory.push({ ...item, id: Date.now() });
-  showToast(`Куплен ${item.weapon} | ${item.skin}!`);
   
+  // Просто добавляем копию (с уникальным id)
+  inventory.push({ ...item, id: Date.now() + Math.random() });
+  
+  showToast(`Куплен ${item.weapon} | ${item.skin}!`);
   renderInventory();
-  renderTargets();
   renderShop();
   saveGame();
 }
 
+/* ===== КЕЙСЫ ===== */
+function renderCases() {
+  const grid = document.getElementById('casesGrid');
+  grid.innerHTML = '';
+  
+  CASES.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'case-card';
+    const canAfford = coins >= c.price;
+    card.innerHTML = `
+      <div class="case-icon">${c.img}</div>
+      <div class="case-name">${c.name}</div>
+      <div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div>
+      <button class="case-btn" onclick="openCase(${c.id})" ${!canAfford ? 'disabled' : ''}>
+        ${canAfford ? 'Открыть' : 'Не хватает монет'}
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function openCase(caseId) {
+  if (isOpeningCase) return;
+  const caseData = CASES.find(c => c.id === caseId);
+  if (!caseData) return;
+  if (coins < caseData.price) return showToast('Недостаточно монет!', true);
+
+  coins -= caseData.price;
+  updateCoinsUI();
+  saveGame();
+
+  isOpeningCase = true;
+  document.getElementById('caseOverlay').classList.add('active');
+  document.getElementById('caseResult').classList.remove('active');
+  document.getElementById('rouletteContainer').style.display = 'flex';
+
+  // Генерируем 50 случайных предметов для рулетки
+  const track = document.getElementById('rouletteTrack');
+  track.innerHTML = '';
+  track.style.transition = 'none';
+  track.style.transform = 'translateX(0)';
+
+  const itemsToWin = [];
+  for (let i = 0; i < 50; i++) {
+    // Выбираем случайный скин из пула этого кейса
+    const randomSkinId = caseData.items[Math.floor(Math.random() * caseData.items.length)];
+    const skin = DB_SKINS.find(s => s.id === randomSkinId);
+    itemsToWin.push(skin);
+  }
+
+  // Выигрышный элемент (по центру, например, 45-й индекс)
+  const winIndex = 45;
+  const winSkinId = caseData.items[Math.floor(Math.random() * caseData.items.length)];
+  const winSkin = DB_SKINS.find(s => s.id === winSkinId);
+  itemsToWin[winIndex] = winSkin; // Подменяем на выигрышный
+
+  // Рендерим элементы
+  itemsToWin.forEach((skin, idx) => {
+    const el = document.createElement('div');
+    el.className = 'roulette-item';
+    if (idx === winIndex) el.classList.add('win');
+    el.innerHTML = `
+      <div class="img">${skin.img}</div>
+      <div class="name">${skin.skin}</div>
+    `;
+    track.appendChild(el);
+  });
+
+  // Запускаем анимацию
+  // Ширина одного элемента + gap = 140 + 12 = 152px
+  // Нам нужно сдвинуть так, чтобы выигрышный оказался по центру (там, где стрелка)
+  const itemWidth = 152; 
+  const containerWidth = document.getElementById('rouletteContainer').offsetWidth;
+  const centerOffset = containerWidth / 2 - (itemWidth / 2);
+  
+  // Сдвиг = (индекс * ширина) + отступ слева - центровка
+  const scrollDistance = (winIndex * itemWidth) + 24 - centerOffset;
+  
+  // Небольшая задержка, чтобы браузер отрисовал элементы
+  setTimeout(() => {
+    track.style.transition = 'transform 6s cubic-bezier(0.1, 0.8, 0.2, 1)';
+    track.style.transform = `translateX(-${scrollDistance}px)`;
+  }, 50);
+
+  // Через 6.5 секунд показываем результат
+  setTimeout(() => {
+    document.getElementById('rouletteContainer').style.display = 'none';
+    document.getElementById('caseResult').classList.add('active');
+    
+    document.getElementById('crImg').textContent = winSkin.img;
+    document.getElementById('crName').textContent = `${winSkin.weapon} | ${winSkin.skin}`;
+    document.getElementById('crPrice').textContent = winSkin.price.toLocaleString('ru-RU') + ' 🪙';
+
+    // Добавляем в инвентарь
+    inventory.push({ ...winSkin, id: Date.now() });
+    renderInventory();
+    saveGame();
+    
+    // Добавляем в Live ленту
+    addDropToFeed(currentUser, winSkin);
+
+    isOpeningCase = false;
+  }, 6500);
+}
+
+function closeCase() {
+  document.getElementById('caseOverlay').classList.remove('active');
+  renderCases(); // Обновляем кнопки (вдруг монет стало меньше)
+}
+
+/* ===== АПГРЕЙД ===== */
 function startUpgrade() {
   if (!selectedInvId || !selectedTargetId || isUpgrading) return;
   
@@ -641,6 +817,7 @@ function startUpgrade() {
   
   let chance = (invItem.price / targetItem.price) * 80;
   chance = Math.max(1, Math.min(95, chance));
+  
   const isWin = Math.random() * 100 < chance;
   
   isUpgrading = true;
@@ -692,7 +869,7 @@ function showResult(isWin, invItem, targetItem) {
     inventory = inventory.filter(i => i.id !== invItem.id);
     inventory.push({ ...targetItem, id: Date.now() });
     
-    // Добавляем в ленту побед (свой ник)
+    // Добавляем в Live ленту
     addDropToFeed(currentUser, targetItem);
   } else {
     card.className = 'result-card lose';
@@ -716,33 +893,7 @@ function closeResult() {
   document.getElementById('resultOverlay').classList.remove('active');
 }
 
-function addDropToFeed(user, skinItem) {
-  const list = document.getElementById('liveDropsList');
-  const item = document.createElement('div');
-  item.className = 'drop-item';
-  const skinName = skinItem.skin.length > 12 ? skinItem.skin.substring(0, 10) + '...' : skinItem.skin;
-  item.innerHTML = `
-    <div class="drop-avatar">👤</div>
-    <div class="drop-user">${user}</div>
-    <div class="drop-skin"><span class="drop-img">${skinItem.img}</span>${skinName}</div>
-  `;
-  list.prepend(item);
-  if (list.children.length > 10) list.lastElementChild.remove();
-}
-
-function startFakeDrops() {
-  for(let i=0; i<3; i++) {
-    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
-    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
-    addDropToFeed(randomUser, randomSkin);
-  }
-  setInterval(() => {
-    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
-    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
-    addDropToFeed(randomUser, randomSkin);
-  }, 4000);
-}
-
+/* ===== УТИЛИТЫ ===== */
 let toastTimer;
 function showToast(msg, isError = false) {
   const t = document.getElementById('toast');
