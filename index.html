@@ -67,7 +67,6 @@
   .inv-total { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; }
   .inv-total .val { color: var(--text); font-size: 18px; }
 
-  /* ==== UPGRADER PAGE ==== */
   .center-panel { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
   .upgrade-title { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 24px; color: #fff; }
   .circle-container { position: relative; width: 320px; height: 320px; margin-bottom: 30px; display: flex; align-items: center; justify-content: center; }
@@ -106,7 +105,6 @@
   .qt-btn { flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
   .qt-btn:hover { border-color: var(--orange); color: var(--text); }
 
-  /* ==== LIVE FEED ==== */
   .live-drops-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; height: 250px; display: flex; flex-direction: column; }
   .live-drops-header { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; text-transform: uppercase; letter-spacing: 1px; }
   .live-drops-header .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 8px var(--green); animation: pulse 1.5s infinite; }
@@ -121,7 +119,6 @@
   .drop-skin { font-weight: 700; color: var(--orange); display: flex; align-items: center; gap: 4px; }
   .drop-img { font-size: 20px; }
 
-  /* ==== CLICKER PAGE ==== */
   .clicker-container { max-width: 600px; margin: 60px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
   .clicker-balance { font-size: 48px; font-weight: 900; color: var(--orange); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; }
   .clicker-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 40px; }
@@ -130,7 +127,6 @@
   .floating-coin { position: fixed; pointer-events: none; font-size: 28px; font-weight: 900; color: var(--orange); animation: floatUp 0.8s ease-out forwards; z-index: 1000; text-shadow: 0 2px 4px #000; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
 
-  /* ==== SHOP PAGE ==== */
   .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; max-width: 1200px; margin: 0 auto; }
   .shop-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; transition: transform 0.2s; }
   .shop-card:hover { transform: translateY(-4px); border-color: var(--orange); }
@@ -143,7 +139,7 @@
 
   /* ==== CASES PAGE ==== */
   .cases-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; padding-top: 24px; }
-  .case-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: all 0.3s; }
+  .case-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: all 0.3s; cursor: pointer; }
   .case-card:hover { transform: translateY(-8px); border-color: var(--orange); box-shadow: 0 10px 30px rgba(255,107,0,0.1); }
   .case-icon { font-size: 80px; margin-bottom: 16px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5)); }
   .case-name { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
@@ -152,7 +148,31 @@
   .case-btn:hover:not(:disabled) { background: var(--orange-hover); }
   .case-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  /* ==== CASE OPENING ANIMATION ==== */
+  /* ==== CASE PREVIEW MODAL ==== */
+  .case-preview-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(5px); z-index: 2500; display: none; align-items: center; justify-content: center; flex-direction: column; }
+  .case-preview-modal.active { display: flex; }
+  .case-preview-content { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 32px; max-width: 900px; width: 95%; max-height: 90vh; overflow-y: auto; display: flex; flex-direction: column; align-items: center; }
+  .case-preview-header { text-align: center; margin-bottom: 24px; }
+  .case-preview-header .icon { font-size: 60px; margin-bottom: 8px; }
+  .case-preview-header h2 { font-size: 28px; font-weight: 900; color: var(--orange); }
+  .case-preview-header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+  
+  .case-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; width: 100%; margin-bottom: 32px; }
+  .case-item-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+  .case-item-card .img { font-size: 48px; margin-bottom: 12px; }
+  .case-item-card .name { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+  .case-item-card .price { font-size: 12px; color: var(--orange); font-weight: 700; margin-bottom: 8px; }
+  .case-item-card .chance { background: var(--surface-hover); color: var(--text); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; width: 100%; }
+  
+  .case-preview-actions { display: flex; gap: 16px; width: 100%; max-width: 400px; }
+  .case-preview-actions button { flex: 1; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; border: none; text-transform: uppercase; }
+  .btn-cancel { background: var(--surface-hover); color: var(--text); border: 1px solid var(--border); }
+  .btn-cancel:hover { background: var(--border); }
+  .btn-open-case { background: var(--orange); color: #fff; }
+  .btn-open-case:hover:not(:disabled) { background: var(--orange-hover); }
+  .btn-open-case:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ==== CASE ANIMATION OVERLAY ==== */
   .case-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 3000; display: none; flex-direction: column; align-items: center; justify-content: center; }
   .case-overlay.active { display: flex; }
   .roulette-container { width: 100%; max-width: 800px; height: 200px; position: relative; overflow: hidden; margin-bottom: 40px; background: var(--surface); border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); display: flex; align-items: center; }
@@ -193,7 +213,6 @@
 </head>
 <body>
 
-<!-- ЭКРАН АВТОРИЗАЦИИ -->
 <div id="authScreen">
   <div class="auth-box">
     <h2>STORAGERS UPDATER</h2>
@@ -205,7 +224,6 @@
   </div>
 </div>
 
-<!-- ОСНОВНОЙ САЙТ -->
 <div id="mainApp">
   <header>
     <div class="header-left">
@@ -226,7 +244,6 @@
     </div>
   </header>
 
-  <!-- СТРАНИЦА АПГРЕЙДА -->
   <div class="page active" id="page-upgrader">
     <div class="main-container">
       <div class="panel">
@@ -291,13 +308,14 @@
         </div>
         <div class="live-drops-panel">
           <div class="live-drops-header"><span class="dot"></span> Live Победы</div>
-          <div class="live-drops-list" id="liveDropsList"></div>
+          <div class="live-drops-list" id="liveDropsList">
+            <div style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">Пока нет побед...</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- СТРАНИЦА КЕЙСОВ -->
   <div class="page" id="page-cases">
     <div class="main-container" style="display:block;">
       <h2 style="font-size:32px; margin-bottom:24px; text-align:center;">Кейсы</h2>
@@ -305,7 +323,6 @@
     </div>
   </div>
 
-  <!-- СТРАНИЦА КЛИКЕРА -->
   <div class="page" id="page-clicker">
     <div class="clicker-container">
       <div class="clicker-balance">🪙 <span id="clickerBalance">0</span></div>
@@ -314,7 +331,6 @@
     </div>
   </div>
 
-  <!-- СТРАНИЦА МАГАЗИНА -->
   <div class="page" id="page-shop">
     <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
       <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
@@ -322,18 +338,23 @@
     </div>
   </div>
 
-  <!-- ОВЕРЛЕЙ АПГРЕЙДА -->
-  <div class="result-overlay" id="resultOverlay">
-    <div class="result-card" id="resultCard">
-      <div class="result-icon" id="resIcon">🎉</div>
-      <div class="result-title" id="resTitle">Успех!</div>
-      <div class="result-skin" id="resSkin"></div>
-      <div class="result-price" id="resPrice"></div>
-      <button class="result-btn" onclick="closeResult()">Забрать</button>
+  <!-- ПРЕВЬЮ КЕЙСА -->
+  <div class="case-preview-modal" id="casePreviewModal">
+    <div class="case-preview-content">
+      <div class="case-preview-header">
+        <div class="icon" id="previewIcon">📦</div>
+        <h2 id="previewName">Название кейса</h2>
+        <p id="previewPrice">Цена: 500 🪙</p>
+      </div>
+      <div class="case-items-grid" id="caseItemsGrid"></div>
+      <div class="case-preview-actions">
+        <button class="btn-cancel" onclick="closeCasePreview()">Отмена</button>
+        <button class="btn-open-case" id="btnOpenCase" onclick="confirmOpenCase()">Открыть</button>
+      </div>
     </div>
   </div>
 
-  <!-- ОВЕРЛЕЙ КЕЙСА (РУЛЕТКА) -->
+  <!-- АНИМАЦИЯ КЕЙСА -->
   <div class="case-overlay" id="caseOverlay">
     <div class="roulette-container" id="rouletteContainer">
       <div class="roulette-arrow"></div>
@@ -347,6 +368,16 @@
         <div class="price" id="crPrice"></div>
       </div>
       <button class="result-btn" onclick="closeCase()">Забрать</button>
+    </div>
+  </div>
+
+  <div class="result-overlay" id="resultOverlay">
+    <div class="result-card" id="resultCard">
+      <div class="result-icon" id="resIcon">🎉</div>
+      <div class="result-title" id="resTitle">Успех!</div>
+      <div class="result-skin" id="resSkin"></div>
+      <div class="result-price" id="resPrice"></div>
+      <button class="result-btn" onclick="closeResult()">Забрать</button>
     </div>
   </div>
 
@@ -372,12 +403,44 @@ const DB_SKINS = [
   { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
 ];
 
-// Кейсы
+// Кейсы с шансами (сумма шансов = 100%)
 const CASES = [
-  { id: 1, name: 'Базовый кейс', price: 500, img: '📦', items: [1, 2, 3, 105] }, // Clown, Red, Beast, Scary
-  { id: 2, name: 'Кейс с ножами', price: 2500, img: '🎁', items: [102, 106, 101, 4] }, // Dragon Fire, Dragon, Blue Blood, Danger
-  { id: 3, name: 'Премиум кейс', price: 15000, img: '💎', items: [5, 6, 7, 103] }, // Space, Fade, Slaughter, White & Black
-  { id: 4, name: 'Кейс Богов', price: 50000, img: '👑', items: [104, 107, 6, 103] }, // Gold, THE GOD, Fade, White & Black
+  { 
+    id: 1, name: 'Базовый кейс', price: 500, img: '📦', 
+    items: [
+      { id: 1, chance: 40 }, // Clown
+      { id: 2, chance: 30 }, // Red
+      { id: 3, chance: 20 }, // Beast
+      { id: 105, chance: 10 } // Scary
+    ] 
+  },
+  { 
+    id: 2, name: 'Кейс с ножами', price: 2500, img: '🎁', 
+    items: [
+      { id: 102, chance: 40 }, // Dragon Fire
+      { id: 106, chance: 30 }, // Dragon
+      { id: 101, chance: 20 }, // Blue Blood
+      { id: 4, chance: 10 }    // Danger
+    ] 
+  },
+  { 
+    id: 3, name: 'Премиум кейс', price: 15000, img: '💎', 
+    items: [
+      { id: 5, chance: 40 }, // Space
+      { id: 6, chance: 30 }, // Fade
+      { id: 7, chance: 20 }, // Slaughter
+      { id: 103, chance: 10 } // White and Black
+    ] 
+  },
+  { 
+    id: 4, name: 'Кейс Богов', price: 50000, img: '👑', 
+    items: [
+      { id: 104, chance: 40 }, // Gold
+      { id: 107, chance: 30 }, // THE GOD
+      { id: 6, chance: 20 }, // Fade
+      { id: 103, chance: 10 } // White and Black
+    ] 
+  },
 ];
 
 /* ===== ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ===== */
@@ -389,8 +452,7 @@ let selectedInvId = null;
 let selectedTargetId = null;
 let isUpgrading = false;
 let isOpeningCase = false;
-
-const FAKE_USERS = ['xX_Sn1per_Xx', 'NoobMaster', 'CS2_Pro', 'LuckyBoy', 'DropHunter', 'ToxicPlayer', 'ShadowNinja', 'KarambitKing', 'RushB_228', 'GlobalElite', 'Henry_1978'];
+let currentCaseToOpen = null;
 
 /* ===== АВТОРИЗАЦИЯ ===== */
 let isRegisterMode = false;
@@ -468,11 +530,10 @@ function saveGame() {
 function initGame() {
   renderInventory();
   renderTargets();
-  renderShop(); // Рендерим магазин сразу
-  renderCases(); // Рендерим кейсы
+  renderShop();
+  renderCases();
   updateChance();
   updateCoinsUI();
-  startFakeDrops();
   switchPage('upgrader');
 }
 
@@ -486,9 +547,14 @@ function switchPage(pageId) {
   if (pageId === 'cases') renderCases();
 }
 
-/* ===== ЛЕНТА (LIVE) ===== */
+/* ===== ЛЕНТА (Только реальные) ===== */
 function addDropToFeed(user, skinItem) {
   const list = document.getElementById('liveDropsList');
+  
+  if (list.innerText.includes('Пока нет побед')) {
+    list.innerHTML = '';
+  }
+
   const item = document.createElement('div');
   item.className = 'drop-item';
   const skinName = skinItem.skin.length > 12 ? skinItem.skin.substring(0, 10) + '...' : skinItem.skin;
@@ -498,20 +564,7 @@ function addDropToFeed(user, skinItem) {
     <div class="drop-skin"><span class="drop-img">${skinItem.img}</span>${skinName}</div>
   `;
   list.prepend(item);
-  if (list.children.length > 10) list.lastElementChild.remove();
-}
-
-function startFakeDrops() {
-  for(let i=0; i<4; i++) {
-    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
-    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
-    addDropToFeed(randomUser, randomSkin);
-  }
-  setInterval(() => {
-    const randomSkin = DB_SKINS[Math.floor(Math.random() * DB_SKINS.length)];
-    const randomUser = FAKE_USERS[Math.floor(Math.random() * FAKE_USERS.length)];
-    addDropToFeed(randomUser, randomSkin);
-  }, 3000);
+  if (list.children.length > 15) list.lastElementChild.remove();
 }
 
 /* ===== МОНЕТЫ ===== */
@@ -662,8 +715,6 @@ function drawGreenZone(chance) {
 function renderShop() {
   const grid = document.getElementById('shopGrid');
   grid.innerHTML = '';
-  
-  // Теперь показываем ВСЕ скины, даже если они есть в инвентаре
   DB_SKINS.forEach(item => {
     const card = document.createElement('div');
     card.className = 'shop-card';
@@ -688,8 +739,6 @@ function buySkin(id) {
   
   coins -= item.price;
   updateCoinsUI();
-  
-  // Просто добавляем копию (с уникальным id)
   inventory.push({ ...item, id: Date.now() + Math.random() });
   
   showToast(`Куплен ${item.weapon} | ${item.skin}!`);
@@ -702,57 +751,122 @@ function buySkin(id) {
 function renderCases() {
   const grid = document.getElementById('casesGrid');
   grid.innerHTML = '';
-  
   CASES.forEach(c => {
     const card = document.createElement('div');
     card.className = 'case-card';
+    // Клик по всей карточке открывает превью
+    card.onclick = () => openCasePreview(c.id);
+    
     const canAfford = coins >= c.price;
     card.innerHTML = `
       <div class="case-icon">${c.img}</div>
       <div class="case-name">${c.name}</div>
       <div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div>
-      <button class="case-btn" onclick="openCase(${c.id})" ${!canAfford ? 'disabled' : ''}>
-        ${canAfford ? 'Открыть' : 'Не хватает монет'}
+      <button class="case-btn" onclick="event.stopPropagation(); openCasePreview(${c.id})" ${!canAfford ? 'disabled' : ''}>
+        ${canAfford ? 'Выбрать' : 'Не хватает монет'}
       </button>
     `;
     grid.appendChild(card);
   });
 }
 
-function openCase(caseId) {
-  if (isOpeningCase) return;
+function openCasePreview(caseId) {
   const caseData = CASES.find(c => c.id === caseId);
   if (!caseData) return;
+
+  // Заполняем превью
+  document.getElementById('previewIcon').textContent = caseData.img;
+  document.getElementById('previewName').textContent = caseData.name;
+  document.getElementById('previewPrice').textContent = `Цена: ${caseData.price.toLocaleString('ru-RU')} 🪙`;
+  
+  const itemsGrid = document.getElementById('caseItemsGrid');
+  itemsGrid.innerHTML = '';
+  
+  caseData.items.forEach(itemData => {
+    const skin = DB_SKINS.find(s => s.id === itemData.id);
+    if (!skin) return;
+    
+    const card = document.createElement('div');
+    card.className = 'case-item-card';
+    card.innerHTML = `
+      <div class="img">${skin.img}</div>
+      <div class="name">${skin.weapon} | ${skin.skin}</div>
+      <div class="price">${skin.price.toLocaleString('ru-RU')} 🪙</div>
+      <div class="chance">Шанс: ${itemData.chance}%</div>
+    `;
+    itemsGrid.appendChild(card);
+  });
+
+  const btnOpen = document.getElementById('btnOpenCase');
+  const canAfford = coins >= caseData.price;
+  btnOpen.disabled = !canAfford;
+  btnOpen.textContent = canAfford ? 'Открыть' : 'Не хватает монет';
+
+  // Сохраняем кейс для открытия
+  currentCaseToOpen = caseData;
+  
+  // Показываем окно
+  document.getElementById('casePreviewModal').classList.add('active');
+}
+
+function closeCasePreview() {
+  document.getElementById('casePreviewModal').classList.remove('active');
+  currentCaseToOpen = null;
+}
+
+function confirmOpenCase() {
+  if (!currentCaseToOpen) return;
+  const caseData = currentCaseToOpen;
+  
   if (coins < caseData.price) return showToast('Недостаточно монет!', true);
 
+  // Списываем монеты
   coins -= caseData.price;
   updateCoinsUI();
   saveGame();
 
+  // Закрываем превью
+  closeCasePreview();
+  
+  // Запускаем анимацию
+  runCaseAnimation(caseData);
+}
+
+function runCaseAnimation(caseData) {
   isOpeningCase = true;
   document.getElementById('caseOverlay').classList.add('active');
   document.getElementById('caseResult').classList.remove('active');
   document.getElementById('rouletteContainer').style.display = 'flex';
 
-  // Генерируем 50 случайных предметов для рулетки
   const track = document.getElementById('rouletteTrack');
   track.innerHTML = '';
   track.style.transition = 'none';
   track.style.transform = 'translateX(0)';
 
   const itemsToWin = [];
+  
+  // Функция выбора предмета на основе шансов
+  const getRandomItem = () => {
+    const rand = Math.random() * 100;
+    let cumulative = 0;
+    for (let item of caseData.items) {
+      cumulative += item.chance;
+      if (rand <= cumulative) {
+        return DB_SKINS.find(s => s.id === item.id);
+      }
+    }
+    // На случай погрешности
+    return DB_SKINS.find(s => s.id === caseData.items[0].id);
+  };
+
+  // Генерируем 50 элементов для рулетки
   for (let i = 0; i < 50; i++) {
-    // Выбираем случайный скин из пула этого кейса
-    const randomSkinId = caseData.items[Math.floor(Math.random() * caseData.items.length)];
-    const skin = DB_SKINS.find(s => s.id === randomSkinId);
-    itemsToWin.push(skin);
+    itemsToWin.push(getRandomItem());
   }
 
-  // Выигрышный элемент (по центру, например, 45-й индекс)
   const winIndex = 45;
-  const winSkinId = caseData.items[Math.floor(Math.random() * caseData.items.length)];
-  const winSkin = DB_SKINS.find(s => s.id === winSkinId);
-  itemsToWin[winIndex] = winSkin; // Подменяем на выигрышный
+  const winSkin = getRandomItem();
+  itemsToWin[winIndex] = winSkin; // Гарантируем выигрыш
 
   // Рендерим элементы
   itemsToWin.forEach((skin, idx) => {
@@ -767,16 +881,11 @@ function openCase(caseId) {
   });
 
   // Запускаем анимацию
-  // Ширина одного элемента + gap = 140 + 12 = 152px
-  // Нам нужно сдвинуть так, чтобы выигрышный оказался по центру (там, где стрелка)
   const itemWidth = 152; 
   const containerWidth = document.getElementById('rouletteContainer').offsetWidth;
   const centerOffset = containerWidth / 2 - (itemWidth / 2);
-  
-  // Сдвиг = (индекс * ширина) + отступ слева - центровка
   const scrollDistance = (winIndex * itemWidth) + 24 - centerOffset;
   
-  // Небольшая задержка, чтобы браузер отрисовал элементы
   setTimeout(() => {
     track.style.transition = 'transform 6s cubic-bezier(0.1, 0.8, 0.2, 1)';
     track.style.transform = `translateX(-${scrollDistance}px)`;
@@ -796,7 +905,7 @@ function openCase(caseId) {
     renderInventory();
     saveGame();
     
-    // Добавляем в Live ленту
+    // Добавляем в Live ленту РЕАЛЬНОГО игрока
     addDropToFeed(currentUser, winSkin);
 
     isOpeningCase = false;
@@ -805,7 +914,7 @@ function openCase(caseId) {
 
 function closeCase() {
   document.getElementById('caseOverlay').classList.remove('active');
-  renderCases(); // Обновляем кнопки (вдруг монет стало меньше)
+  renderCases();
 }
 
 /* ===== АПГРЕЙД ===== */
@@ -869,7 +978,7 @@ function showResult(isWin, invItem, targetItem) {
     inventory = inventory.filter(i => i.id !== invItem.id);
     inventory.push({ ...targetItem, id: Date.now() });
     
-    // Добавляем в Live ленту
+    // Добавляем в Live ленту РЕАЛЬНОГО игрока
     addDropToFeed(currentUser, targetItem);
   } else {
     card.className = 'result-card lose';
