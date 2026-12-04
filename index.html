@@ -50,10 +50,7 @@
   .nav-tabs button:hover { color: var(--text); }
   .header-right { display: flex; align-items: center; gap: 20px; }
   .online-badge { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); font-weight: 600; }
-  .dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 8px var(--green); }
-  .login-btn { background: var(--orange); color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer; transition: background 0.2s; }
-  .login-btn:hover { background: var(--orange-hover); }
-
+  
   /* ==== PAGES ==== */
   .page { display: none; min-height: calc(100vh - 64px); }
   .page.active { display: block; }
@@ -257,6 +254,43 @@
   }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
 
+  /* ==== SHOP PAGE ==== */
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .shop-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s;
+  }
+  .shop-card:hover { transform: translateY(-4px); border-color: var(--orange); }
+  .shop-img { font-size: 60px; text-align: center; margin-bottom: 16px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+  .shop-name { font-size: 16px; font-weight: 800; text-align: center; margin-bottom: 4px; }
+  .shop-price { color: var(--orange); font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+  .buy-btn {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    width: 100%;
+  }
+  .buy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--surface); color: var(--text-muted); border-color: var(--border); }
+
   /* ==== OVERLAYS ==== */
   .result-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px);
@@ -299,11 +333,9 @@
     </div>
   </div>
   <div class="header-right">
-    <div class="online-badge"><span class="dot"></span> ОНЛАЙН 218</div>
-    <div class="online-badge" style="margin-left: 12px; color: var(--orange); font-weight: 900; font-size: 16px;">
+    <div class="online-badge" style="color: var(--orange); font-weight: 900; font-size: 16px;">
       🪙 <span id="headerCoins">1000</span>
     </div>
-    <button class="login-btn">Войти через Steam</button>
   </div>
 </header>
 
@@ -400,9 +432,9 @@
 
 <!-- SHOP PAGE -->
 <div class="page" id="page-shop">
-  <div class="main-container" style="display:block; text-align: center; padding-top: 60px;">
-    <h2 style="font-size:32px; margin-bottom:16px;">Магазин скинов</h2>
-    <p style="color:var(--text-muted);">В разработке. Скоро здесь можно будет купить скины на монеты.</p>
+  <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
+    <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
+    <div class="shop-grid" id="shopGrid"></div>
   </div>
 </div>
 
@@ -420,26 +452,48 @@
 <div class="toast" id="toast">Готово</div>
 
 <script>
-/* ===== БАЗА ДАННЫХ (ТОЛЬКО НОВЫЕ СКИНЫ) ===== */
+/* ===== БАЗА ДАННЫХ ===== */
 const DB_SKINS = [
-  // Инвентарь
   { id: 1, weapon: 'Isolator', skin: 'Clown', price: 13, category: 'Isolator', img: '🤡' },
   { id: 2, weapon: 'Isolator', skin: 'Red', price: 5, category: 'Isolator', img: '🟥' },
   { id: 3, weapon: 'Isolator', skin: 'Beast', price: 230, category: 'Isolator', img: '👹' },
-  
-  // Цели
   { id: 101, weapon: 'Isolator', skin: 'Blue Blood', price: 1300, category: 'Isolator', img: '🩸' },
   { id: 102, weapon: 'Karambit', skin: 'Dragon Fire', price: 1400, category: 'Ножи', img: '🐉' },
   { id: 103, weapon: 'Karambit', skin: 'White and Black', price: 53000, category: 'Ножи', img: '🔪' },
   { id: 104, weapon: 'Isolator', skin: 'Gold', price: 74000, category: 'Isolator', img: '🏆' },
+  { id: 105, weapon: 'Isolator', skin: 'Scary', price: 750, category: 'Isolator', img: '👻' },
+  { id: 106, weapon: 'Karambit', skin: 'Dragon', price: 5300, category: 'Ножи', img: '🐲' },
+  { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
 ];
 
 /* ===== СОСТОЯНИЕ ===== */
-let inventory = DB_SKINS.filter(s => s.id <= 3); // Стартовые: Clown, Red, Beast
+let inventory = DB_SKINS.filter(s => s.id <= 3);
 let selectedInvId = null;
 let selectedTargetId = null;
 let isUpgrading = false;
 let coins = 1000;
+
+/* ===== ФУНКЦИИ СОХРАНЕНИЯ ===== */
+function saveGame() {
+    const gameState = {
+        coins: coins,
+        inventory: inventory
+    };
+    localStorage.setItem('storagers_save', JSON.stringify(gameState));
+}
+
+function loadGame() {
+    const saved = localStorage.getItem('storagers_save');
+    if (saved) {
+        try {
+            const gameState = JSON.parse(saved);
+            coins = gameState.coins;
+            inventory = gameState.inventory;
+        } catch (e) {
+            console.error("Ошибка загрузки сохранения", e);
+        }
+    }
+}
 
 /* ===== НАВИГАЦИЯ ===== */
 function switchPage(pageId) {
@@ -448,10 +502,12 @@ function switchPage(pageId) {
   document.querySelectorAll('.nav-tabs button').forEach(b => {
     b.classList.toggle('active', b.dataset.page === pageId);
   });
+  if (pageId === 'shop') renderShop();
 }
 
 /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 function init() {
+  loadGame(); // Загружаем сохранение
   renderInventory();
   renderTargets();
   updateChance(0);
@@ -467,6 +523,7 @@ function updateCoinsUI() {
 function clickCoin(event) {
   coins += 10;
   updateCoinsUI();
+  saveGame(); // Сохраняем при клике
   const floatingCoin = document.createElement('div');
   floatingCoin.className = 'floating-coin';
   floatingCoin.textContent = '+10';
@@ -474,6 +531,50 @@ function clickCoin(event) {
   floatingCoin.style.top = (event.clientY - 20) + 'px';
   document.body.appendChild(floatingCoin);
   setTimeout(() => floatingCoin.remove(), 800);
+}
+
+/* ===== МАГАЗИН ===== */
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  
+  const available = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
+  
+  available.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'shop-card';
+    
+    const priceStr = item.price.toLocaleString('ru-RU');
+    const canAfford = coins >= item.price;
+    
+    card.innerHTML = `
+      <div class="shop-img">${item.img}</div>
+      <div class="shop-name">${item.weapon} | ${item.skin}</div>
+      <div class="shop-price">🪙 ${priceStr}</div>
+      <button class="buy-btn" onclick="buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>
+        ${canAfford ? 'Купить' : 'Не хватает монет'}
+      </button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buySkin(id) {
+  const item = DB_SKINS.find(s => s.id === id);
+  if (!item) return;
+  if (coins < item.price) return showToast('Недостаточно монет!', true);
+  
+  coins -= item.price;
+  updateCoinsUI();
+  
+  inventory.push({ ...item, id: Date.now() });
+  
+  showToast(`Куплен ${item.weapon} | ${item.skin}!`);
+  
+  renderInventory();
+  renderTargets();
+  renderShop();
+  saveGame(); // Сохраняем после покупки
 }
 
 /* ===== ИНВЕНТАРЬ ===== */
@@ -520,7 +621,7 @@ function renderTargets() {
   const grid = document.getElementById('targetGrid');
   grid.innerHTML = '';
   
-  const targets = DB_SKINS.filter(s => s.id > 100 && !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
+  const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
   
   targets.forEach(item => {
     const card = document.createElement('div');
@@ -552,7 +653,7 @@ function quickTarget(mult) {
   const desiredPrice = invItem.price * mult;
   
   let closest = null, minDiff = Infinity;
-  DB_SKINS.filter(s => s.id > 100).forEach(t => {
+  DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => {
     const diff = Math.abs(t.price - desiredPrice);
     if (diff < minDiff) { minDiff = diff; closest = t; }
   });
@@ -565,14 +666,14 @@ function quickChance(percent) {
   const desiredPrice = (invItem.price * 80) / percent;
   
   let closest = null, minDiff = Infinity;
-  DB_SKINS.filter(s => s.id > 100).forEach(t => {
+  DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => {
     const diff = Math.abs(t.price - desiredPrice);
     if (diff < minDiff) { minDiff = diff; closest = t; }
   });
   if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); }
 }
 
-/* ===== РАСЧЕТ ШАНСА И КРУГА ===== */
+/* ===== РАСЧЕТ ШАНСА ===== */
 function updateChance() {
   const btn = document.getElementById('upgradeBtn');
   const chanceText = document.getElementById('chanceText');
@@ -607,7 +708,7 @@ function drawGreenZone(chance) {
   greenZone.style.strokeDasharray = `${dashLength} ${circumference}`;
 }
 
-/* ===== АНИМАЦИЯ АПГРЕЙДА ===== */
+/* ===== АНИМАЦИЯ ===== */
 function startUpgrade() {
   if (!selectedInvId || !selectedTargetId || isUpgrading) return;
   
@@ -625,11 +726,9 @@ function startUpgrade() {
   btn.textContent = 'КРУТИМ...';
   
   const pointer = document.getElementById('pointerWrapper');
-  
   pointer.style.transition = 'none';
   pointer.style.transform = 'rotate(0deg)';
   void pointer.offsetWidth; 
-  
   pointer.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)';
   
   let targetAngle;
@@ -690,6 +789,7 @@ function showResult(isWin, invItem, targetItem) {
   renderInventory();
   renderTargets();
   updateChance();
+  saveGame(); // Сохраняем после апгрейда
 }
 
 function closeResult() {
