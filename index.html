@@ -583,14 +583,6 @@ let currentCaseToOpen = null;
 let logoClickCount = 0;
 let logoTimer = null;
 
-window.addEventListener('firebaseReady', () => {
-  console.log("Firebase подключен!");
-  if (currentUser) {
-    startLiveFeed();
-    startChat();
-  }
-});
-
 /* ===== АВТОРИЗАЦИЯ И БАНЫ ===== */
 let isRegisterMode = false;
 
@@ -642,7 +634,7 @@ async function handleAuth() {
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('displayUsername').textContent = login;
+    document.getElementById('displayUsername').textContent = currentUser;
     
     initGame();
     
