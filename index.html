@@ -65,12 +65,12 @@
   .panel-subtitle { font-size: 13px; color: var(--text-muted); font-weight: 600; }
   .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
   
-  /* Увеличенный инвентарь со скроллом */
+  /* Инвентарь со скроллом */
   .inv-grid { 
     display: grid; 
     grid-template-columns: repeat(4, 1fr); 
     gap: 10px; 
-    max-height: 500px; /* Ограничение высоты для появления скролла */
+    max-height: 500px;
     overflow-y: auto; 
     padding-right: 4px;
   }
@@ -322,6 +322,7 @@
           </div>
         </div>
         <button class="upgrade-btn" id="upgradeBtn" onclick="window.startUpgrade()">Улучшить</button>
+        <button class="upgrade-btn" id="sellBtn" onclick="window.sellSelectedItem()" style="background: #22c55e; color: #fff; border-color: #22c55e; margin-top: 10px;">Продать скин</button>
       </div>
 
       <div class="right-sidebar">
@@ -561,9 +562,9 @@ let logoTimer = null;
 
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
+  // Если пользователь уже авторизован, запускаем ленту
   if (currentUser) {
     startLiveFeed();
-    // Чат и трейды отключены, согласно запросу
   }
 });
 
@@ -599,6 +600,7 @@ async function handleAuth() {
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
+    // Проверка на бан
     if (window.db) {
       try {
         const banDoc = await window.getDoc(window.doc(window.db, "bans", login));
@@ -616,8 +618,14 @@ async function handleAuth() {
       } catch (e) { console.error("Ошибка проверки бана", e); }
     }
 
+    // Если у старого аккаунта нет ID, создаем его
+    if (!usersDB[login].uid) {
+      usersDB[login].uid = generateUID();
+      localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
+    }
+
     currentUser = login;
-    currentUserId = usersDB[login].uid || 'N/A';
+    currentUserId = usersDB[login].uid;
     localStorage.setItem('storagers_current_user', login);
     coins = usersDB[login].coins;
     inventory = usersDB[login].inventory;
@@ -647,6 +655,7 @@ window.onload = async () => {
     if (savedUsers) {
       usersDB = JSON.parse(savedUsers);
       if (usersDB[savedUser]) {
+        // Проверка на бан
         if (window.db) {
            try {
               const banDoc = await window.getDoc(window.doc(window.db, "bans", savedUser));
@@ -664,8 +673,14 @@ window.onload = async () => {
            } catch(e) { console.error(e); }
         }
 
+        // Если у старого аккаунта нет ID, создаем его
+        if (!usersDB[savedUser].uid) {
+          usersDB[savedUser].uid = generateUID();
+          localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
+        }
+
         currentUser = savedUser;
-        currentUserId = usersDB[savedUser].uid || 'N/A';
+        currentUserId = usersDB[savedUser].uid;
         coins = usersDB[savedUser].coins;
         inventory = usersDB[savedUser].inventory;
         document.getElementById('authScreen').style.display = 'none';
@@ -875,6 +890,24 @@ function closeCase() { document.getElementById('caseOverlay').classList.remove('
 function startUpgrade() { if (!selectedInvId || !selectedTargetId || isUpgrading) return; const invItem = inventory.find(i => i.id === selectedInvId); const targetItem = DB_SKINS.find(t => t.id === selectedTargetId); let chance = (invItem.price / targetItem.price) * 80; chance = Math.max(1, Math.min(95, chance)); const isWin = Math.random() * 100 < chance; isUpgrading = true; const btn = document.getElementById('upgradeBtn'); btn.classList.remove('active'); btn.textContent = 'КРУТИМ...'; const pointer = document.getElementById('pointerWrapper'); pointer.style.transition = 'none'; pointer.style.transform = 'rotate(0deg)'; void pointer.offsetWidth; pointer.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)'; let targetAngle; if (isWin) { const winAngle = Math.random() * (chance / 100) * 360; targetAngle = (360 * 5) + winAngle; } else { const loseAngle = (chance / 100) * 360 + Math.random() * ((100 - chance) / 100) * 360; targetAngle = (360 * 5) + loseAngle; } pointer.style.transform = `rotate(${targetAngle}deg)`; setTimeout(() => { showResult(isWin, invItem, targetItem); isUpgrading = false; btn.classList.add('active'); btn.textContent = 'УЛУЧШИТЬ'; pointer.style.transition = 'none'; pointer.style.transform = 'rotate(0deg)'; void pointer.offsetWidth; }, 4000); }
 function showResult(isWin, invItem, targetItem) { const overlay = document.getElementById('resultOverlay'); const card = document.getElementById('resultCard'); const icon = document.getElementById('resIcon'); const title = document.getElementById('resTitle'); const skin = document.getElementById('resSkin'); const price = document.getElementById('resPrice'); if (isWin) { card.className = 'result-card win'; icon.textContent = '🎉'; title.textContent = 'ПОБЕДА!'; skin.textContent = `${targetItem.weapon} | ${targetItem.skin} ${targetItem.note || ''}`; price.textContent = targetItem.price.toLocaleString('ru-RU') + ' 🪙'; inventory = inventory.filter(i => i.id !== invItem.id); inventory.push({ ...targetItem, id: Date.now() }); addDropToFeed(targetItem); } else { card.className = 'result-card lose'; icon.textContent = '💀'; title.textContent = 'ПРОВАЛ...'; skin.textContent = `${invItem.weapon} | ${invItem.skin} сгорел`; price.textContent = 'Предмет потерян'; inventory = inventory.filter(i => i.id !== invItem.id); } overlay.classList.add('active'); selectedInvId = null; selectedTargetId = null; renderInventory(); renderTargets(); updateChance(); saveGame(); }
 function closeResult() { document.getElementById('resultOverlay').classList.remove('active'); }
+function sellSelectedItem() {
+  if (!selectedInvId) return showToast("Выберите скин для продажи", true);
+  const itemIndex = inventory.findIndex(i => i.id === selectedInvId);
+  if (itemIndex === -1) return;
+  
+  const item = inventory[itemIndex];
+  const sellPrice = Math.floor(item.price * 0.7); // 70% от стоимости
+  
+  coins += sellPrice;
+  inventory.splice(itemIndex, 1); // Удаляем из инвентаря
+  selectedInvId = null;
+  
+  updateCoinsUI();
+  renderInventory();
+  updateChance();
+  saveGame();
+  showToast(`Продан ${item.skin} за ${sellPrice} 🪙!`);
+}
 let toastTimer; function showToast(msg, isError = false) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + (isError ? 'error' : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = 'toast', 3000); }
 
 // Экспорт функций для HTML
@@ -897,6 +930,7 @@ window.adminGiveCoins = adminGiveCoins;
 window.adminGiveSkin = adminGiveSkin;
 window.adminBan = adminBan;
 window.adminUnban = adminUnban;
+window.sellSelectedItem = sellSelectedItem;
 </script>
 </body>
 </html>
