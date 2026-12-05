@@ -563,7 +563,6 @@ let logoTimer = null;
 
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
-  // Если пользователь уже авторизован, запускаем ленту
   if (currentUser) {
     startLiveFeed();
   }
