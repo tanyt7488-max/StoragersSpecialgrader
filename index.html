@@ -25,19 +25,11 @@
   .auth-switch { color: var(--text-muted); font-size: 13px; cursor: pointer; }
   .auth-switch:hover { color: var(--orange); text-decoration: underline; }
 
-  /* ==== BAN SCREEN ==== */
-  #banScreen { position: fixed; inset: 0; background: var(--bg); z-index: 6000; display: none; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
-  .ban-box { background: var(--surface); border: 2px solid #ef4444; padding: 40px; border-radius: 16px; max-width: 500px; box-shadow: 0 0 50px rgba(239, 68, 68, 0.2); }
-  .ban-box h1 { color: #ef4444; font-size: 36px; margin-bottom: 16px; text-transform: uppercase; }
-  .ban-box p { font-size: 18px; margin-bottom: 8px; }
-  .ban-box .reason { color: var(--text-muted); font-style: italic; margin-bottom: 24px; }
-  .ban-box button { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
-
   /* ==== MAIN APP ==== */
   #mainApp { display: none; }
   header { background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
   .header-left { display: flex; align-items: center; gap: 32px; }
-  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; user-select: none; }
+  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; }
   .nav-tabs { display: flex; gap: 24px; height: 100%; }
   .nav-tabs button { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; position: relative; transition: color 0.2s; height: 100%; display: flex; align-items: center; }
   .nav-tabs button.active { color: var(--text); }
@@ -247,21 +239,6 @@
   .trade-notif-actions { display: flex; gap: 8px; }
   .trade-notif-actions button { flex: 1; padding: 8px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; }
 
-  /* ==== ADMIN PANEL ==== */
-  .admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 7000; display: none; align-items: center; justify-content: center; }
-  .admin-overlay.active { display: flex; }
-  .admin-box { background: var(--surface); border: 2px solid var(--orange); border-radius: 16px; padding: 32px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
-  .admin-box h2 { color: var(--orange); margin-bottom: 24px; text-align: center; text-transform: uppercase; }
-  .admin-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-  .admin-section h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; }
-  .admin-input-group { display: flex; gap: 8px; margin-bottom: 8px; }
-  .admin-input-group input, .admin-input-group select { flex: 1; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 6px; outline: none; }
-  .admin-btn { background: var(--orange); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
-  .admin-btn:hover { background: var(--orange-hover); }
-  .admin-btn.danger { background: #ef4444; }
-  .admin-btn.danger:hover { background: #dc2626; }
-  .close-admin { position: absolute; top: 16px; right: 16px; font-size: 24px; color: #fff; cursor: pointer; background: none; border: none; }
-
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface); border: 1px solid var(--border); padding: 12px 24px; border-radius: 8px; font-weight: 700; transition: transform 0.3s; z-index: 2000; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { border-color: #ef4444; color: #ef4444; }
@@ -280,20 +257,10 @@
   </div>
 </div>
 
-<div id="banScreen">
-  <div class="ban-box">
-    <h1>ВЫ ЗАБАНЕНЫ</h1>
-    <p>Ваш ID: <span id="banUserId">...</span></p>
-    <p class="reason">Причина: <span id="banReason">Нарушение правил</span></p>
-    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Срок: <span id="banExpire">Навсегда</span></p>
-    <button onclick="location.reload()">Выйти</button>
-  </div>
-</div>
-
 <div id="mainApp">
   <header>
     <div class="header-left">
-      <div class="logo" id="mainLogo">Storagers Special Upgrader</div>
+      <div class="logo" onclick="window.switchPage('upgrader')">Storagers Special Upgrader</div>
       <div class="nav-tabs">
         <button class="nav-btn active" data-page="upgrader" onclick="window.switchPage('upgrader')">Апгрейд</button>
         <button class="nav-btn" data-page="cases" onclick="window.switchPage('cases')">Кейсы</button>
@@ -306,7 +273,7 @@
     <div class="header-right">
       <div class="user-info">
         <div class="online-badge">🪙 <span id="headerCoins">0</span></div>
-        <div class="user-name" id="displayUsername" title="Ваш ID">User</div>
+        <div class="user-name" id="displayUsername">User</div>
         <button class="logout-btn" onclick="window.logout()">Выйти</button>
       </div>
     </div>
@@ -500,60 +467,6 @@
     </div>
   </div>
 
-  <!-- АДМИН ПАНЕЛЬ -->
-  <div class="admin-overlay" id="adminOverlay">
-    <div class="admin-box" style="position: relative;">
-      <button class="close-admin" onclick="document.getElementById('adminOverlay').classList.remove('active')">✕</button>
-      <h2>ADMIN PANEL</h2>
-      
-      <div class="admin-section">
-        <h3>Выдать монеты</h3>
-        <div class="admin-input-group">
-          <input type="number" id="adminCoinsAmount" placeholder="Сумма">
-          <button class="admin-btn" onclick="window.adminGiveCoins()">Выдать</button>
-        </div>
-      </div>
-
-      <div class="admin-section">
-        <h3>Выдать скин (по ID)</h3>
-        <div class="admin-input-group">
-          <input type="number" id="adminSkinId" placeholder="ID скина (1-14)">
-          <button class="admin-btn" onclick="window.adminGiveSkin()">Выдать</button>
-        </div>
-        <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">ID: 1-Clown, 2-Red, 3-Beast, 4-Danger, 5-Space, 6-Fade, 7-Slaughter, 101-BlueBlood, 102-DragonFire, 103-WhiteBlack, 104-Gold, 105-Scary, 106-Dragon, 107-THE GOD</p>
-      </div>
-
-      <div class="admin-section">
-        <h3>Забанить игрока</h3>
-        <div class="admin-input-group">
-          <input type="text" id="adminBanTarget" placeholder="Никнейм или ID игрока">
-          <select id="adminBanDuration">
-            <option value="forever">Навсегда</option>
-            <option value="1d">1 день</option>
-            <option value="7d">7 дней</option>
-            <option value="30d">30 дней</option>
-          </select>
-          <button class="admin-btn danger" onclick="window.adminBan()">Забанить</button>
-        </div>
-        <div class="admin-input-group" style="margin-top:8px;">
-          <input type="text" id="adminBanReason" placeholder="Причина бана">
-          <button class="admin-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-muted);" onclick="window.adminUnban()">Разбанить (по нику)</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ОКНО ВВОДА КОДА АДМИНА -->
-  <div class="admin-overlay" id="adminCodeOverlay">
-    <div class="admin-box" style="max-width: 400px; text-align: center;">
-      <h2>СЕКРЕТНЫЙ КОД</h2>
-      <p style="margin-bottom: 16px; color: var(--text-muted);">Введите код доступа для входа в админ-панель.</p>
-      <input type="password" id="adminCodeInput" class="auth-input" placeholder="Код...">
-      <button class="admin-btn" onclick="window.checkAdminCode()">Войти</button>
-      <button class="admin-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-muted); margin-top:8px;" onclick="document.getElementById('adminCodeOverlay').classList.remove('active')">Отмена</button>
-    </div>
-  </div>
-
   <div class="toast" id="toast">Готово</div>
 </div>
 
@@ -574,6 +487,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
+  // Глобальные ссылки для работы функций
   window.db = db;
   window.collection = collection;
   window.addDoc = addDoc;
@@ -587,10 +501,12 @@
   window.getDoc = getDoc;
   window.updateDoc = updateDoc;
 
+  // Вызываем событие, когда Firebase готов
   window.dispatchEvent(new Event('firebaseReady'));
 </script>
 
 <script>
+// ==== БАЗА ДАННЫХ СКИНОВ ====
 const DB_SKINS = [
   { id: 1, weapon: 'Isolator', skin: 'Clown', price: 13, category: 'Isolator', img: '🤡' },
   { id: 2, weapon: 'Isolator', skin: 'Red', price: 5, category: 'Isolator', img: '🟥' },
@@ -616,7 +532,6 @@ const CASES = [
 ];
 
 let currentUser = null;
-let currentUserId = null; // Уникальный ID
 let usersDB = {}; 
 let coins = 1000;
 let inventory = [];
@@ -631,10 +546,7 @@ let activeTrade = null;
 let mySelectedItems = [];
 let theirSelectedItems = [];
 
-// Переменная для логотипа
-let logoClickCount = 0;
-let logoTimer = null;
-
+// Ждем загрузки Firebase
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
   if (currentUser) {
@@ -645,7 +557,7 @@ window.addEventListener('firebaseReady', () => {
   }
 });
 
-/* ===== АВТОРИЗАЦИЯ И БАНЫ ===== */
+/* ===== АВТОРИЗАЦИЯ ===== */
 let isRegisterMode = false;
 
 function toggleAuthMode() {
@@ -654,11 +566,7 @@ function toggleAuthMode() {
   document.getElementById('authSwitch').textContent = isRegisterMode ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
 }
 
-function generateUID() {
-  return 'USR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-}
-
-async function handleAuth() {
+function handleAuth() {
   const login = document.getElementById('authLogin').value.trim();
   const pass = document.getElementById('authPass').value.trim();
   if (!login || !pass) return alert('Введите никнейм и пароль');
@@ -668,42 +576,22 @@ async function handleAuth() {
 
   if (isRegisterMode) {
     if (usersDB[login]) return alert('Этот никнейм уже занят');
-    const newUid = generateUID();
-    usersDB[login] = { password: pass, uid: newUid, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
+    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
     localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
-    alert(`Аккаунт создан! Ваш уникальный ID: ${newUid}\nТеперь войдите.`);
+    alert('Аккаунт создан! Теперь войдите.');
     toggleAuthMode();
   } else {
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
-    // Проверка на бан в Firebase
-    if (window.db) {
-      try {
-        const banDoc = await window.getDoc(window.doc(window.db, "bans", login));
-        if (banDoc.exists()) {
-          const banData = banDoc.data();
-          if (banData.expire === 'forever' || banData.expire > Date.now()) {
-            document.getElementById('authScreen').style.display = 'none';
-            document.getElementById('banScreen').style.display = 'flex';
-            document.getElementById('banUserId').textContent = usersDB[login].uid || 'N/A';
-            document.getElementById('banReason').textContent = banData.reason || 'Нарушение правил';
-            document.getElementById('banExpire').textContent = banData.expire === 'forever' ? 'Навсегда' : new Date(banData.expire).toLocaleString();
-            return;
-          }
-        }
-      } catch (e) { console.error("Ошибка проверки бана", e); }
-    }
-
     currentUser = login;
-    currentUserId = usersDB[login].uid || 'N/A';
     localStorage.setItem('storagers_current_user', login);
     coins = usersDB[login].coins;
     inventory = usersDB[login].inventory;
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('displayUsername').textContent = `${login} (${currentUserId})`;
+    document.getElementById('displayUsername').textContent = login;
     
     initGame();
     
@@ -722,38 +610,19 @@ function logout() {
   location.reload();
 }
 
-window.onload = async () => {
+window.onload = () => {
   const savedUser = localStorage.getItem('storagers_current_user');
   if (savedUser) {
     const savedUsers = localStorage.getItem('storagers_users_db');
     if (savedUsers) {
       usersDB = JSON.parse(savedUsers);
       if (usersDB[savedUser]) {
-        // Проверка на бан при авто-входе
-        if (window.db) {
-           try {
-              const banDoc = await window.getDoc(window.doc(window.db, "bans", savedUser));
-              if (banDoc.exists()) {
-                const banData = banDoc.data();
-                if (banData.expire === 'forever' || banData.expire > Date.now()) {
-                  document.getElementById('authScreen').style.display = 'none';
-                  document.getElementById('banScreen').style.display = 'flex';
-                  document.getElementById('banUserId').textContent = usersDB[savedUser].uid || 'N/A';
-                  document.getElementById('banReason').textContent = banData.reason || 'Нарушение правил';
-                  document.getElementById('banExpire').textContent = banData.expire === 'forever' ? 'Навсегда' : new Date(banData.expire).toLocaleString();
-                  return;
-                }
-              }
-           } catch(e) { console.error(e); }
-        }
-
         currentUser = savedUser;
-        currentUserId = usersDB[savedUser].uid || 'N/A';
         coins = usersDB[savedUser].coins;
         inventory = usersDB[savedUser].inventory;
         document.getElementById('authScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'block';
-        document.getElementById('displayUsername').textContent = `${currentUser} (${currentUserId})`;
+        document.getElementById('displayUsername').textContent = currentUser;
         initGame();
       }
     }
@@ -776,7 +645,6 @@ function initGame() {
   updateChance();
   updateCoinsUI();
   switchPage('upgrader');
-  setupLogoListener();
 }
 
 function switchPage(pageId) {
@@ -787,110 +655,6 @@ function switchPage(pageId) {
   });
   if (pageId === 'shop') renderShop();
   if (pageId === 'cases') renderCases();
-}
-
-/* ===== СЕКРЕТНЫЙ ВХОД В АДМИНКУ ===== */
-function setupLogoListener() {
-  const logo = document.getElementById('mainLogo');
-  logo.addEventListener('click', () => {
-    logoClickCount++;
-    if (logoTimer) clearTimeout(logoTimer);
-    logoTimer = setTimeout(() => { logoClickCount = 0; }, 1000); // Сброс через 1 сек
-
-    if (logoClickCount === 5) {
-      logoClickCount = 0;
-      document.getElementById('adminCodeOverlay').classList.add('active');
-      document.getElementById('adminCodeInput').value = '';
-    }
-  });
-}
-
-function checkAdminCode() {
-  const code = document.getElementById('adminCodeInput').value;
-  if (code === 'Henry-1978-Lucky') {
-    document.getElementById('adminCodeOverlay').classList.remove('active');
-    document.getElementById('adminOverlay').classList.add('active');
-    showToast("Добро пожаловать, Админ!");
-  } else {
-    showToast("Неверный код", true);
-  }
-}
-
-/* ===== ФУНКЦИИ АДМИНКИ ===== */
-function adminGiveCoins() {
-  const amount = parseInt(document.getElementById('adminCoinsAmount').value);
-  if (isNaN(amount) || amount <= 0) return showToast("Введите число", true);
-  coins += amount;
-  updateCoinsUI();
-  saveGame();
-  showToast(`Выдано ${amount} монет!`);
-  document.getElementById('adminCoinsAmount').value = '';
-}
-
-function adminGiveSkin() {
-  const id = parseInt(document.getElementById('adminSkinId').value);
-  const skin = DB_SKINS.find(s => s.id === id);
-  if (!skin) return showToast("Неверный ID скина", true);
-  
-  inventory.push({ ...skin, id: Date.now() + Math.random() });
-  renderInventory();
-  saveGame();
-  showToast(`Выдан ${skin.weapon} | ${skin.skin}!`);
-  document.getElementById('adminSkinId').value = '';
-}
-
-async function adminBan() {
-  const target = document.getElementById('adminBanTarget').value.trim();
-  const duration = document.getElementById('adminBanDuration').value;
-  const reason = document.getElementById('adminBanReason').value.trim() || 'Нарушение правил';
-
-  if (!target) return showToast("Введите ник или ID", true);
-  if (!window.db) return showToast("Ошибка БД", true);
-
-  // Ищем пользователя по нику или ID
-  let targetUsername = null;
-  const savedUsers = localStorage.getItem('storagers_users_db');
-  if (savedUsers) {
-    const allUsers = JSON.parse(savedUsers);
-    for (const [username, data] of Object.entries(allUsers)) {
-      if (username === target || data.uid === target) {
-        targetUsername = username;
-        break;
-      }
-    }
-  }
-
-  if (!targetUsername) return showToast("Игрок не найден (проверьте ник или ID)", true);
-
-  let expireTime = 'forever';
-  if (duration === '1d') expireTime = Date.now() + 24 * 60 * 60 * 1000;
-  if (duration === '7d') expireTime = Date.now() + 7 * 24 * 60 * 60 * 1000;
-  if (duration === '30d') expireTime = Date.now() + 30 * 24 * 60 * 60 * 1000;
-
-  try {
-    await window.setDoc(window.doc(window.db, "bans", targetUsername), {
-      reason: reason,
-      expire: expireTime,
-      bannedBy: currentUser
-    });
-    showToast(`Игрок ${targetUsername} забанен!`, true);
-    document.getElementById('adminBanTarget').value = '';
-  } catch (e) {
-    showToast("Ошибка бана", true);
-  }
-}
-
-async function adminUnban() {
-  const target = document.getElementById('adminBanTarget').value.trim();
-  if (!target || !window.db) return;
-
-  try {
-    await window.deleteDoc(window.doc(window.db, "bans", target));
-    showToast(`Игрок ${target} разбанен!`);
-    document.getElementById('adminBanTarget').value = '';
-  } catch (e) {
-    showToast("Ошибка разбана", true);
-  }
 }
 
 /* ===== FIREBASE МОДУЛИ ===== */
@@ -1117,11 +881,6 @@ window.closeResult = closeResult;
 window.quickTarget = quickTarget;
 window.quickChance = quickChance;
 window.buySkin = buySkin;
-window.checkAdminCode = checkAdminCode;
-window.adminGiveCoins = adminGiveCoins;
-window.adminGiveSkin = adminGiveSkin;
-window.adminBan = adminBan;
-window.adminUnban = adminUnban;
 </script>
 </body>
 </html>
