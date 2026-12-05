@@ -25,11 +25,19 @@
   .auth-switch { color: var(--text-muted); font-size: 13px; cursor: pointer; }
   .auth-switch:hover { color: var(--orange); text-decoration: underline; }
 
+  /* ==== BAN SCREEN ==== */
+  #banScreen { position: fixed; inset: 0; background: var(--bg); z-index: 6000; display: none; align-items: center; justify-content: center; flex-direction: column; text-align: center; }
+  .ban-box { background: var(--surface); border: 2px solid #ef4444; padding: 40px; border-radius: 16px; max-width: 500px; box-shadow: 0 0 50px rgba(239, 68, 68, 0.2); }
+  .ban-box h1 { color: #ef4444; font-size: 36px; margin-bottom: 16px; text-transform: uppercase; }
+  .ban-box p { font-size: 18px; margin-bottom: 8px; }
+  .ban-box .reason { color: var(--text-muted); font-style: italic; margin-bottom: 24px; }
+  .ban-box button { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 10px 20px; border-radius: 8px; cursor: pointer; }
+
   /* ==== MAIN APP ==== */
   #mainApp { display: none; }
   header { background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
   .header-left { display: flex; align-items: center; gap: 32px; }
-  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; }
+  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; user-select: none; }
   .nav-tabs { display: flex; gap: 24px; height: 100%; }
   .nav-tabs button { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; position: relative; transition: color 0.2s; height: 100%; display: flex; align-items: center; }
   .nav-tabs button.active { color: var(--text); }
@@ -201,6 +209,59 @@
   .result-btn { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; transition: all 0.2s; }
   .result-btn:hover { background: var(--border); }
 
+  /* ==== CHAT & TRADES ==== */
+  .chat-container { max-width: 800px; margin: 0 auto; padding: 24px; height: calc(100vh - 100px); display: flex; flex-direction: column; }
+  .chat-messages { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-y: auto; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .chat-msg { background: var(--surface-hover); padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+  .chat-msg .author { color: var(--orange); font-weight: 700; margin-right: 8px; }
+  .chat-input-area { display: flex; gap: 12px; }
+  .chat-input-area input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 14px; border-radius: 8px; outline: none; font-size: 15px; }
+  .chat-input-area button { background: var(--orange); color: #fff; border: none; padding: 14px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  
+  .trade-container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+  .online-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .player-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
+  .player-name { font-weight: 700; font-size: 16px; }
+  .trade-btn { background: var(--orange); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
+  
+  .trade-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 6000; display: none; align-items: center; justify-content: center; }
+  .trade-modal.active { display: flex; }
+  .trade-content { background: var(--surface); width: 90%; max-width: 800px; border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
+  .trade-header { text-align: center; margin-bottom: 24px; }
+  .trade-header h2 { color: var(--orange); }
+  .trade-invs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .trade-col { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-height: 250px; }
+  .trade-col h3 { text-align: center; margin-bottom: 12px; color: var(--text-muted); font-size: 14px; text-transform: uppercase; }
+  .trade-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .trade-item { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px; cursor: pointer; text-align: center; font-size: 12px; }
+  .trade-item.selected { border-color: var(--green); background: rgba(34, 197, 94, 0.1); }
+  .trade-item .img { font-size: 24px; margin-bottom: 4px; }
+  .trade-actions { display: flex; gap: 16px; margin-top: 24px; justify-content: center; }
+  .trade-actions button { padding: 12px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; border: none; }
+  .btn-accept { background: var(--green); color: #fff; }
+  .btn-decline { background: #ef4444; color: #fff; }
+
+  .trade-notification { position: fixed; top: 80px; right: 24px; background: var(--surface); border: 2px solid var(--orange); padding: 16px; border-radius: 12px; z-index: 4000; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+  .trade-notification.active { display: block; animation: slideIn 0.3s ease; }
+  .trade-notification p { margin-bottom: 12px; font-weight: 700; }
+  .trade-notif-actions { display: flex; gap: 8px; }
+  .trade-notif-actions button { flex: 1; padding: 8px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; }
+
+  /* ==== ADMIN PANEL ==== */
+  .admin-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 7000; display: none; align-items: center; justify-content: center; }
+  .admin-overlay.active { display: flex; }
+  .admin-box { background: var(--surface); border: 2px solid var(--orange); border-radius: 16px; padding: 32px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; }
+  .admin-box h2 { color: var(--orange); margin-bottom: 24px; text-align: center; text-transform: uppercase; }
+  .admin-section { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .admin-section h3 { font-size: 16px; margin-bottom: 12px; color: var(--text-muted); text-transform: uppercase; }
+  .admin-input-group { display: flex; gap: 8px; margin-bottom: 8px; }
+  .admin-input-group input, .admin-input-group select { flex: 1; background: var(--bg); border: 1px solid var(--border); color: #fff; padding: 10px; border-radius: 6px; outline: none; }
+  .admin-btn { background: var(--orange); color: #fff; border: none; padding: 10px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; width: 100%; }
+  .admin-btn:hover { background: var(--orange-hover); }
+  .admin-btn.danger { background: #ef4444; }
+  .admin-btn.danger:hover { background: #dc2626; }
+  .close-admin { position: absolute; top: 16px; right: 16px; font-size: 24px; color: #fff; cursor: pointer; background: none; border: none; }
+
   .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--surface); border: 1px solid var(--border); padding: 12px 24px; border-radius: 8px; font-weight: 700; transition: transform 0.3s; z-index: 2000; }
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { border-color: #ef4444; color: #ef4444; }
@@ -214,27 +275,39 @@
     <p>Войдите или создайте аккаунт</p>
     <input type="text" id="authLogin" class="auth-input" placeholder="Никнейм">
     <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
-    <button class="auth-btn" id="authBtn" onclick="handleAuth()">Войти</button>
-    <div class="auth-switch" id="authSwitch" onclick="toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
+    <button class="auth-btn" id="authBtn" onclick="window.handleAuth()">Войти</button>
+    <div class="auth-switch" id="authSwitch" onclick="window.toggleAuthMode()">Нет аккаунта? Зарегистрироваться</div>
+  </div>
+</div>
+
+<div id="banScreen">
+  <div class="ban-box">
+    <h1>ВЫ ЗАБАНЕНЫ</h1>
+    <p>Ваш ID: <span id="banUserId">...</span></p>
+    <p class="reason">Причина: <span id="banReason">Нарушение правил</span></p>
+    <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Срок: <span id="banExpire">Навсегда</span></p>
+    <button onclick="location.reload()">Выйти</button>
   </div>
 </div>
 
 <div id="mainApp">
   <header>
     <div class="header-left">
-      <div class="logo" onclick="switchPage('upgrader')">Storagers Special Upgrader</div>
+      <div class="logo" id="mainLogo">Storagers Special Upgrader</div>
       <div class="nav-tabs">
-        <button class="nav-btn active" data-page="upgrader" onclick="switchPage('upgrader')">Апгрейд</button>
-        <button class="nav-btn" data-page="cases" onclick="switchPage('cases')">Кейсы</button>
-        <button class="nav-btn" data-page="clicker" onclick="switchPage('clicker')">Кликер</button>
-        <button class="nav-btn" data-page="shop" onclick="switchPage('shop')">Магазин</button>
+        <button class="nav-btn active" data-page="upgrader" onclick="window.switchPage('upgrader')">Апгрейд</button>
+        <button class="nav-btn" data-page="cases" onclick="window.switchPage('cases')">Кейсы</button>
+        <button class="nav-btn" data-page="clicker" onclick="window.switchPage('clicker')">Кликер</button>
+        <button class="nav-btn" data-page="shop" onclick="window.switchPage('shop')">Магазин</button>
+        <button class="nav-btn" data-page="chat" onclick="window.switchPage('chat')">Чат</button>
+        <button class="nav-btn" data-page="trades" onclick="window.switchPage('trades')">Трейды</button>
       </div>
     </div>
     <div class="header-right">
       <div class="user-info">
         <div class="online-badge">🪙 <span id="headerCoins">0</span></div>
-        <div class="user-name" id="displayUsername">User</div>
-        <button class="logout-btn" onclick="logout()">Выйти</button>
+        <div class="user-name" id="displayUsername" title="Ваш ID">User</div>
+        <button class="logout-btn" onclick="window.logout()">Выйти</button>
       </div>
     </div>
   </header>
@@ -271,7 +344,7 @@
             <div class="center-label">ШАНС УСПЕХА</div>
           </div>
         </div>
-        <button class="upgrade-btn" id="upgradeBtn" onclick="startUpgrade()">Улучшить</button>
+        <button class="upgrade-btn" id="upgradeBtn" onclick="window.startUpgrade()">Улучшить</button>
       </div>
 
       <div class="right-sidebar">
@@ -286,17 +359,17 @@
             <div class="qt-group">
               <div class="qt-label">Цель дороже</div>
               <div class="qt-buttons">
-                <button class="qt-btn" onclick="quickTarget(1.5)">x1.5</button>
-                <button class="qt-btn" onclick="quickTarget(2)">x2</button>
-                <button class="qt-btn" onclick="quickTarget(5)">x5</button>
+                <button class="qt-btn" onclick="window.quickTarget(1.5)">x1.5</button>
+                <button class="qt-btn" onclick="window.quickTarget(2)">x2</button>
+                <button class="qt-btn" onclick="window.quickTarget(5)">x5</button>
               </div>
             </div>
             <div class="qt-group">
               <div class="qt-label">Шанс</div>
               <div class="qt-buttons">
-                <button class="qt-btn" onclick="quickChance(40)">40%</button>
-                <button class="qt-btn" onclick="quickChance(60)">60%</button>
-                <button class="qt-btn" onclick="quickChance(75)">75%</button>
+                <button class="qt-btn" onclick="window.quickChance(40)">40%</button>
+                <button class="qt-btn" onclick="window.quickChance(60)">60%</button>
+                <button class="qt-btn" onclick="window.quickChance(75)">75%</button>
               </div>
             </div>
           </div>
@@ -322,7 +395,7 @@
     <div class="clicker-container">
       <div class="clicker-balance">🪙 <span id="clickerBalance">0</span></div>
       <div class="clicker-label">Твой баланс монет</div>
-      <div class="coin-btn" id="coinBtn" onclick="clickCoin(event)">🪙</div>
+      <div class="coin-btn" id="coinBtn" onclick="window.clickCoin(event)">🪙</div>
     </div>
   </div>
 
@@ -330,6 +403,29 @@
     <div class="main-container" style="display:block; text-align: center; padding-top: 40px;">
       <h2 style="font-size:32px; margin-bottom:24px;">Магазин скинов</h2>
       <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-chat">
+    <div class="chat-container">
+      <h2 style="font-size:28px; margin-bottom:16px;">Глобальный чат</h2>
+      <div class="chat-messages" id="chatMessages">
+        <div style="text-align:center; color:var(--text-muted); margin-top:20px;">Загрузка сообщений...</div>
+      </div>
+      <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') window.sendMessage()">
+        <button onclick="window.sendMessage()">Отправить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-trades">
+    <div class="trade-container">
+      <h2 style="font-size:28px; margin-bottom:24px;">Трейды</h2>
+      <h3 style="color:var(--text-muted); margin-bottom:16px;">Игроки онлайн</h3>
+      <div class="online-players" id="onlinePlayersGrid">
+        <div style="color:var(--text-muted);">Загрузка игроков...</div>
+      </div>
     </div>
   </div>
 
@@ -342,8 +438,8 @@
       </div>
       <div class="case-items-grid" id="caseItemsGrid"></div>
       <div class="case-preview-actions">
-        <button class="btn-cancel" onclick="closeCasePreview()">Отмена</button>
-        <button class="btn-open-case" id="btnOpenCase" onclick="confirmOpenCase()">Открыть</button>
+        <button class="btn-cancel" onclick="window.closeCasePreview()">Отмена</button>
+        <button class="btn-open-case" id="btnOpenCase" onclick="window.confirmOpenCase()">Открыть</button>
       </div>
     </div>
   </div>
@@ -360,7 +456,7 @@
         <div class="name" id="crName"></div>
         <div class="price" id="crPrice"></div>
       </div>
-      <button class="result-btn" onclick="closeCase()">Забрать</button>
+      <button class="result-btn" onclick="window.closeCase()">Забрать</button>
     </div>
   </div>
 
@@ -370,19 +466,101 @@
       <div class="result-title" id="resTitle">Успех!</div>
       <div class="result-skin" id="resSkin"></div>
       <div class="result-price" id="resPrice"></div>
-      <button class="result-btn" onclick="closeResult()">Забрать</button>
+      <button class="result-btn" onclick="window.closeResult()">Забрать</button>
+    </div>
+  </div>
+
+  <div class="trade-notification" id="tradeNotification">
+    <p id="notifText">Вам предложили трейд!</p>
+    <div class="trade-notif-actions">
+      <button style="background:var(--green); color:#fff;" onclick="window.acceptTradeRequest()">Принять</button>
+      <button style="background:#ef4444; color:#fff;" onclick="window.declineTradeRequest()">Отклонить</button>
+    </div>
+  </div>
+
+  <div class="trade-modal" id="tradeModal">
+    <div class="trade-content">
+      <div class="trade-header">
+        <h2>Трейд с <span id="tradePartnerName">...</span></h2>
+      </div>
+      <div class="trade-invs">
+        <div class="trade-col">
+          <h3>Ваши предметы</h3>
+          <div class="trade-grid" id="myTradeItems"></div>
+        </div>
+        <div class="trade-col">
+          <h3>Предметы партнера</h3>
+          <div class="trade-grid" id="theirTradeItems"></div>
+        </div>
+      </div>
+      <div class="trade-actions">
+        <button class="btn-decline" onclick="window.closeTradeModal()">Отклонить</button>
+        <button class="btn-accept" onclick="window.executeTrade()">Принять</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- АДМИН ПАНЕЛЬ -->
+  <div class="admin-overlay" id="adminOverlay">
+    <div class="admin-box" style="position: relative;">
+      <button class="close-admin" onclick="document.getElementById('adminOverlay').classList.remove('active')">✕</button>
+      <h2>ADMIN PANEL</h2>
+      
+      <div class="admin-section">
+        <h3>Выдать монеты</h3>
+        <div class="admin-input-group">
+          <input type="number" id="adminCoinsAmount" placeholder="Сумма">
+          <button class="admin-btn" onclick="window.adminGiveCoins()">Выдать</button>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h3>Выдать скин (по ID)</h3>
+        <div class="admin-input-group">
+          <input type="number" id="adminSkinId" placeholder="ID скина (1-14)">
+          <button class="admin-btn" onclick="window.adminGiveSkin()">Выдать</button>
+        </div>
+        <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">ID: 1-Clown, 2-Red, 3-Beast, 4-Danger, 5-Space, 6-Fade, 7-Slaughter, 101-BlueBlood, 102-DragonFire, 103-WhiteBlack, 104-Gold, 105-Scary, 106-Dragon, 107-THE GOD</p>
+      </div>
+
+      <div class="admin-section">
+        <h3>Забанить игрока</h3>
+        <div class="admin-input-group">
+          <input type="text" id="adminBanTarget" placeholder="Никнейм или ID игрока">
+          <select id="adminBanDuration">
+            <option value="forever">Навсегда</option>
+            <option value="1d">1 день</option>
+            <option value="7d">7 дней</option>
+            <option value="30d">30 дней</option>
+          </select>
+          <button class="admin-btn danger" onclick="window.adminBan()">Забанить</button>
+        </div>
+        <div class="admin-input-group" style="margin-top:8px;">
+          <input type="text" id="adminBanReason" placeholder="Причина бана">
+          <button class="admin-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-muted);" onclick="window.adminUnban()">Разбанить (по нику)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ОКНО ВВОДА КОДА АДМИНА -->
+  <div class="admin-overlay" id="adminCodeOverlay">
+    <div class="admin-box" style="max-width: 400px; text-align: center;">
+      <h2>СЕКРЕТНЫЙ КОД</h2>
+      <p style="margin-bottom: 16px; color: var(--text-muted);">Введите код доступа для входа в админ-панель.</p>
+      <input type="password" id="adminCodeInput" class="auth-input" placeholder="Код...">
+      <button class="admin-btn" onclick="window.checkAdminCode()">Войти</button>
+      <button class="admin-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-muted); margin-top:8px;" onclick="document.getElementById('adminCodeOverlay').classList.remove('active')">Отмена</button>
     </div>
   </div>
 
   <div class="toast" id="toast">Готово</div>
 </div>
 
-<!-- Подключение Firebase SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, doc, setDoc, deleteDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-  // Ваш конфиг Firebase (из скриншота)
   const firebaseConfig = {
     apiKey: "AIzaSyCmQaoGJR7pzEcvnA2AertBsTiPaoEL0NA",
     authDomain: "henry-27ca1.firebaseapp.com",
@@ -393,11 +571,9 @@
     measurementId: "G-WP7T8VGQ1D"
   };
 
-  // Инициализация Firebase
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Делаем функции доступными глобально, чтобы HTML мог их вызывать
   window.db = db;
   window.collection = collection;
   window.addDoc = addDoc;
@@ -405,13 +581,16 @@
   window.query = query;
   window.orderBy = orderBy;
   window.limit = limit;
+  window.doc = doc;
+  window.setDoc = setDoc;
+  window.deleteDoc = deleteDoc;
+  window.getDoc = getDoc;
+  window.updateDoc = updateDoc;
 
-  // Запускаем инициализацию игры после загрузки Firebase
   window.dispatchEvent(new Event('firebaseReady'));
 </script>
 
 <script>
-/* ===== БАЗА ДАННЫХ СКИНОВ ===== */
 const DB_SKINS = [
   { id: 1, weapon: 'Isolator', skin: 'Clown', price: 13, category: 'Isolator', img: '🤡' },
   { id: 2, weapon: 'Isolator', skin: 'Red', price: 5, category: 'Isolator', img: '🟥' },
@@ -437,6 +616,7 @@ const CASES = [
 ];
 
 let currentUser = null;
+let currentUserId = null; // Уникальный ID
 let usersDB = {}; 
 let coins = 1000;
 let inventory = [];
@@ -446,44 +626,26 @@ let isUpgrading = false;
 let isOpeningCase = false;
 let currentCaseToOpen = null;
 
-/* ===== ИНИЦИАЛИЗАЦИЯ FIREBASE ===== */
+let currentTradeId = null;
+let activeTrade = null;
+let mySelectedItems = [];
+let theirSelectedItems = [];
+
+// Переменная для логотипа
+let logoClickCount = 0;
+let logoTimer = null;
+
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
-  startLiveFeed();
+  if (currentUser) {
+    startLiveFeed();
+    startChat();
+    startPresence();
+    startTradeListener();
+  }
 });
 
-function startLiveFeed() {
-  const dropsRef = collection(window.db, "live_drops");
-  // Берем последние 20 записей, сортируем по времени
-  const q = query(dropsRef, orderBy("timestamp", "desc"), limit(20));
-
-  onSnapshot(q, (snapshot) => {
-    const list = document.getElementById('liveDropsList');
-    list.innerHTML = ''; // Очищаем текущий список
-    
-    if (snapshot.empty) {
-      list.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">Пока нет побед...</div>';
-      return;
-    }
-
-    snapshot.forEach((doc) => {
-      const data = doc.data();
-      const item = document.createElement('div');
-      item.className = 'drop-item';
-      // Сокращаем имя скина
-      const skinName = data.skinName.length > 12 ? data.skinName.substring(0, 10) + '...' : data.skinName;
-      
-      item.innerHTML = `
-        <div class="drop-avatar">👤</div>
-        <div class="drop-user">${data.username}</div>
-        <div class="drop-skin"><span class="drop-img">${data.skinImg}</span>${skinName}</div>
-      `;
-      list.appendChild(item);
-    });
-  });
-}
-
-/* ===== АВТОРИЗАЦИЯ ===== */
+/* ===== АВТОРИЗАЦИЯ И БАНЫ ===== */
 let isRegisterMode = false;
 
 function toggleAuthMode() {
@@ -492,7 +654,11 @@ function toggleAuthMode() {
   document.getElementById('authSwitch').textContent = isRegisterMode ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
 }
 
-function handleAuth() {
+function generateUID() {
+  return 'USR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+}
+
+async function handleAuth() {
   const login = document.getElementById('authLogin').value.trim();
   const pass = document.getElementById('authPass').value.trim();
   if (!login || !pass) return alert('Введите никнейм и пароль');
@@ -502,23 +668,51 @@ function handleAuth() {
 
   if (isRegisterMode) {
     if (usersDB[login]) return alert('Этот никнейм уже занят');
-    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
+    const newUid = generateUID();
+    usersDB[login] = { password: pass, uid: newUid, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
     localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
-    alert('Аккаунт создан! Теперь войдите.');
+    alert(`Аккаунт создан! Ваш уникальный ID: ${newUid}\nТеперь войдите.`);
     toggleAuthMode();
   } else {
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
+    // Проверка на бан в Firebase
+    if (window.db) {
+      try {
+        const banDoc = await window.getDoc(window.doc(window.db, "bans", login));
+        if (banDoc.exists()) {
+          const banData = banDoc.data();
+          if (banData.expire === 'forever' || banData.expire > Date.now()) {
+            document.getElementById('authScreen').style.display = 'none';
+            document.getElementById('banScreen').style.display = 'flex';
+            document.getElementById('banUserId').textContent = usersDB[login].uid || 'N/A';
+            document.getElementById('banReason').textContent = banData.reason || 'Нарушение правил';
+            document.getElementById('banExpire').textContent = banData.expire === 'forever' ? 'Навсегда' : new Date(banData.expire).toLocaleString();
+            return;
+          }
+        }
+      } catch (e) { console.error("Ошибка проверки бана", e); }
+    }
+
     currentUser = login;
+    currentUserId = usersDB[login].uid || 'N/A';
     localStorage.setItem('storagers_current_user', login);
     coins = usersDB[login].coins;
     inventory = usersDB[login].inventory;
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('displayUsername').textContent = login;
+    document.getElementById('displayUsername').textContent = `${login} (${currentUserId})`;
+    
     initGame();
+    
+    if (window.db) {
+      startLiveFeed();
+      startChat();
+      startPresence();
+      startTradeListener();
+    }
   }
 }
 
@@ -528,26 +722,44 @@ function logout() {
   location.reload();
 }
 
-window.onload = () => {
+window.onload = async () => {
   const savedUser = localStorage.getItem('storagers_current_user');
   if (savedUser) {
     const savedUsers = localStorage.getItem('storagers_users_db');
     if (savedUsers) {
       usersDB = JSON.parse(savedUsers);
       if (usersDB[savedUser]) {
+        // Проверка на бан при авто-входе
+        if (window.db) {
+           try {
+              const banDoc = await window.getDoc(window.doc(window.db, "bans", savedUser));
+              if (banDoc.exists()) {
+                const banData = banDoc.data();
+                if (banData.expire === 'forever' || banData.expire > Date.now()) {
+                  document.getElementById('authScreen').style.display = 'none';
+                  document.getElementById('banScreen').style.display = 'flex';
+                  document.getElementById('banUserId').textContent = usersDB[savedUser].uid || 'N/A';
+                  document.getElementById('banReason').textContent = banData.reason || 'Нарушение правил';
+                  document.getElementById('banExpire').textContent = banData.expire === 'forever' ? 'Навсегда' : new Date(banData.expire).toLocaleString();
+                  return;
+                }
+              }
+           } catch(e) { console.error(e); }
+        }
+
         currentUser = savedUser;
+        currentUserId = usersDB[savedUser].uid || 'N/A';
         coins = usersDB[savedUser].coins;
         inventory = usersDB[savedUser].inventory;
         document.getElementById('authScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'block';
-        document.getElementById('displayUsername').textContent = currentUser;
+        document.getElementById('displayUsername').textContent = `${currentUser} (${currentUserId})`;
         initGame();
       }
     }
   }
 };
 
-/* ===== СОХРАНЕНИЕ ===== */
 function saveGame() {
   if (!currentUser) return;
   usersDB[currentUser].coins = coins;
@@ -564,6 +776,7 @@ function initGame() {
   updateChance();
   updateCoinsUI();
   switchPage('upgrader');
+  setupLogoListener();
 }
 
 function switchPage(pageId) {
@@ -576,439 +789,339 @@ function switchPage(pageId) {
   if (pageId === 'cases') renderCases();
 }
 
-/* ===== ЛЕНТА (Firebase) ===== */
+/* ===== СЕКРЕТНЫЙ ВХОД В АДМИНКУ ===== */
+function setupLogoListener() {
+  const logo = document.getElementById('mainLogo');
+  logo.addEventListener('click', () => {
+    logoClickCount++;
+    if (logoTimer) clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => { logoClickCount = 0; }, 1000); // Сброс через 1 сек
+
+    if (logoClickCount === 5) {
+      logoClickCount = 0;
+      document.getElementById('adminCodeOverlay').classList.add('active');
+      document.getElementById('adminCodeInput').value = '';
+    }
+  });
+}
+
+function checkAdminCode() {
+  const code = document.getElementById('adminCodeInput').value;
+  if (code === 'Henry-1978-Lucky') {
+    document.getElementById('adminCodeOverlay').classList.remove('active');
+    document.getElementById('adminOverlay').classList.add('active');
+    showToast("Добро пожаловать, Админ!");
+  } else {
+    showToast("Неверный код", true);
+  }
+}
+
+/* ===== ФУНКЦИИ АДМИНКИ ===== */
+function adminGiveCoins() {
+  const amount = parseInt(document.getElementById('adminCoinsAmount').value);
+  if (isNaN(amount) || amount <= 0) return showToast("Введите число", true);
+  coins += amount;
+  updateCoinsUI();
+  saveGame();
+  showToast(`Выдано ${amount} монет!`);
+  document.getElementById('adminCoinsAmount').value = '';
+}
+
+function adminGiveSkin() {
+  const id = parseInt(document.getElementById('adminSkinId').value);
+  const skin = DB_SKINS.find(s => s.id === id);
+  if (!skin) return showToast("Неверный ID скина", true);
+  
+  inventory.push({ ...skin, id: Date.now() + Math.random() });
+  renderInventory();
+  saveGame();
+  showToast(`Выдан ${skin.weapon} | ${skin.skin}!`);
+  document.getElementById('adminSkinId').value = '';
+}
+
+async function adminBan() {
+  const target = document.getElementById('adminBanTarget').value.trim();
+  const duration = document.getElementById('adminBanDuration').value;
+  const reason = document.getElementById('adminBanReason').value.trim() || 'Нарушение правил';
+
+  if (!target) return showToast("Введите ник или ID", true);
+  if (!window.db) return showToast("Ошибка БД", true);
+
+  // Ищем пользователя по нику или ID
+  let targetUsername = null;
+  const savedUsers = localStorage.getItem('storagers_users_db');
+  if (savedUsers) {
+    const allUsers = JSON.parse(savedUsers);
+    for (const [username, data] of Object.entries(allUsers)) {
+      if (username === target || data.uid === target) {
+        targetUsername = username;
+        break;
+      }
+    }
+  }
+
+  if (!targetUsername) return showToast("Игрок не найден (проверьте ник или ID)", true);
+
+  let expireTime = 'forever';
+  if (duration === '1d') expireTime = Date.now() + 24 * 60 * 60 * 1000;
+  if (duration === '7d') expireTime = Date.now() + 7 * 24 * 60 * 60 * 1000;
+  if (duration === '30d') expireTime = Date.now() + 30 * 24 * 60 * 60 * 1000;
+
+  try {
+    await window.setDoc(window.doc(window.db, "bans", targetUsername), {
+      reason: reason,
+      expire: expireTime,
+      bannedBy: currentUser
+    });
+    showToast(`Игрок ${targetUsername} забанен!`, true);
+    document.getElementById('adminBanTarget').value = '';
+  } catch (e) {
+    showToast("Ошибка бана", true);
+  }
+}
+
+async function adminUnban() {
+  const target = document.getElementById('adminBanTarget').value.trim();
+  if (!target || !window.db) return;
+
+  try {
+    await window.deleteDoc(window.doc(window.db, "bans", target));
+    showToast(`Игрок ${target} разбанен!`);
+    document.getElementById('adminBanTarget').value = '';
+  } catch (e) {
+    showToast("Ошибка разбана", true);
+  }
+}
+
+/* ===== FIREBASE МОДУЛИ ===== */
+function startLiveFeed() {
+  if (!window.db) return;
+  const dropsRef = window.collection(window.db, "live_drops");
+  const q = window.query(dropsRef, window.orderBy("timestamp", "desc"), window.limit(20));
+  window.onSnapshot(q, (snapshot) => {
+    const list = document.getElementById('liveDropsList');
+    list.innerHTML = '';
+    if (snapshot.empty) {
+      list.innerHTML = '<div style="text-align:center; color:var(--text-muted); font-size:12px; margin-top:20px;">Пока нет побед...</div>';
+      return;
+    }
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const item = document.createElement('div');
+      item.className = 'drop-item';
+      const skinName = data.skinName.length > 12 ? data.skinName.substring(0, 10) + '...' : data.skinName;
+      item.innerHTML = `<div class="drop-avatar">👤</div><div class="drop-user">${data.username}</div><div class="drop-skin"><span class="drop-img">${data.skinImg}</span>${skinName}</div>`;
+      list.appendChild(item);
+    });
+  });
+}
+
 async function addDropToFeed(skinItem) {
-  if (!currentUser) return;
+  if (!currentUser || !window.db) return;
   try {
     await window.addDoc(window.collection(window.db, "live_drops"), {
-      username: currentUser,
-      skinName: skinItem.skin,
-      skinImg: skinItem.img,
-      timestamp: Date.now()
+      username: currentUser, skinName: skinItem.skin, skinImg: skinItem.img, timestamp: Date.now()
     });
-  } catch (e) {
-    console.error("Ошибка отправки в Firebase:", e);
-  }
+  } catch (e) { console.error(e); }
 }
 
-/* ===== МОНЕТЫ ===== */
-function updateCoinsUI() {
-  document.getElementById('headerCoins').textContent = coins;
-  document.getElementById('clickerBalance').textContent = coins;
-}
-
-function clickCoin(event) {
-  coins += 1;
-  updateCoinsUI();
-  saveGame(); 
-  const floatingCoin = document.createElement('div');
-  floatingCoin.className = 'floating-coin';
-  floatingCoin.textContent = '+1';
-  floatingCoin.style.left = (event.clientX - 20) + 'px';
-  floatingCoin.style.top = (event.clientY - 20) + 'px';
-  document.body.appendChild(floatingCoin);
-  setTimeout(() => floatingCoin.remove(), 800);
-}
-
-/* ===== ИНВЕНТАРЬ ===== */
-function renderInventory() {
-  const grid = document.getElementById('invGrid');
-  grid.innerHTML = '';
-  for (let i = 0; i < 6; i++) {
-    if (i < inventory.length) {
-      const item = inventory[i];
-      const slot = document.createElement('div');
-      slot.className = `inv-slot filled ${selectedInvId === item.id ? 'selected' : ''}`;
-      slot.onclick = () => selectInv(item.id);
-      slot.innerHTML = `
-        <div class="inv-img">${item.img}</div>
-        <div class="inv-item-info">
-          <div style="color:var(--orange);font-weight:800;">${item.weapon}</div>
-          <div style="color:#fff; font-size: 9px;">${item.skin}</div>
-        </div>
-      `;
-      grid.appendChild(slot);
-    } else {
-      const slot = document.createElement('div');
-      slot.className = 'inv-slot';
-      slot.innerHTML = '<div class="plus-icon">+</div>';
-      grid.appendChild(slot);
+function startChat() {
+  if (!window.db) return;
+  const chatRef = window.collection(window.db, "global_chat");
+  const q = window.query(chatRef, window.orderBy("timestamp", "asc"), window.limit(50));
+  window.onSnapshot(q, (snapshot) => {
+    const chatBox = document.getElementById('chatMessages');
+    chatBox.innerHTML = '';
+    if (snapshot.empty) {
+      chatBox.innerHTML = '<div style="text-align:center; color:var(--text-muted); margin-top:20px;">Сообщений пока нет...</div>';
+      return;
     }
-  }
-  const total = inventory.reduce((sum, item) => sum + item.price, 0);
-  document.getElementById('invTotal').textContent = total.toLocaleString('ru-RU') + ' 🪙';
-  document.getElementById('invCount').textContent = `Скинов: ${inventory.length}`;
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      const msg = document.createElement('div');
+      msg.className = 'chat-msg';
+      msg.innerHTML = `<span class="author">${data.username}:</span> ${data.text}`;
+      chatBox.appendChild(msg);
+    });
+    chatBox.scrollTop = chatBox.scrollHeight;
+  });
 }
 
-function selectInv(id) {
-  if (isUpgrading) return;
-  selectedInvId = (selectedInvId === id) ? null : id;
-  renderInventory();
-  updateChance();
+async function sendMessage() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || !currentUser || !window.db) return;
+  input.value = '';
+  try {
+    await window.addDoc(window.collection(window.db, "global_chat"), {
+      username: currentUser, text: text, timestamp: Date.now()
+    });
+  } catch (e) { showToast("Ошибка отправки", true); }
 }
 
-/* ===== ЦЕЛИ ===== */
-function renderTargets() {
-  const grid = document.getElementById('targetGrid');
+function startPresence() {
+  if (!window.db) return;
+  const onlineRef = window.collection(window.db, "online_users");
+  if (currentUser) window.setDoc(window.doc(onlineRef, currentUser), { lastSeen: Date.now() });
+  setInterval(() => { if (currentUser) window.setDoc(window.doc(onlineRef, currentUser), { lastSeen: Date.now() }); }, 30000);
+
+  window.onSnapshot(onlineRef, (snapshot) => {
+    const now = Date.now();
+    const grid = document.getElementById('onlinePlayersGrid');
+    grid.innerHTML = '';
+    let count = 0;
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      if (data.lastSeen && (now - data.lastSeen < 60000)) {
+        if (doc.id === currentUser) return;
+        count++;
+        const card = document.createElement('div');
+        card.className = 'player-card';
+        card.innerHTML = `<div class="player-name">${doc.id}</div><button class="trade-btn" onclick="window.sendTradeRequest('${doc.id}')">Трейд</button>`;
+        grid.appendChild(card);
+      }
+    });
+    if (count === 0) grid.innerHTML = '<div style="color:var(--text-muted);">Никого нет онлайн...</div>';
+  });
+}
+
+function startTradeListener() {
+  if (!window.db) return;
+  const tradesRef = window.collection(window.db, "trades");
+  window.onSnapshot(tradesRef, (snapshot) => {
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+      if (data.receiver === currentUser && data.status === 'pending') {
+        currentTradeId = doc.id;
+        document.getElementById('notifText').textContent = `${data.sender} хочет обменяться!`;
+        document.getElementById('tradeNotification').classList.add('active');
+      }
+      if (data.status === 'accepted' && (data.sender === currentUser || data.receiver === currentUser)) {
+        if (!activeTrade) {
+          activeTrade = { id: doc.id, ...data };
+          openTradeWindow(data.sender === currentUser ? data.receiver : data.sender);
+        }
+      }
+      if (data.status === 'completed' && (data.sender === currentUser || data.receiver === currentUser)) {
+        if (activeTrade && activeTrade.id === doc.id) {
+          closeTradeModal();
+          showToast("Трейд завершен!");
+          activeTrade = null;
+        }
+      }
+    });
+  });
+}
+
+async function sendTradeRequest(targetName) {
+  if (!targetName || !currentUser || !window.db) return;
+  try {
+    await window.addDoc(window.collection(window.db, "trades"), {
+      sender: currentUser, receiver: targetName, status: 'pending', senderItems: [], receiverItems: [], timestamp: Date.now()
+    });
+    showToast(`Запрос отправлен ${targetName}`);
+  } catch (e) { showToast("Ошибка", true); }
+}
+
+function acceptTradeRequest() {
+  if (!currentTradeId || !window.db) return;
+  window.updateDoc(window.doc(window.db, "trades", currentTradeId), { status: 'accepted' });
+  document.getElementById('tradeNotification').classList.remove('active');
+}
+
+function declineTradeRequest() {
+  if (!currentTradeId || !window.db) return;
+  window.deleteDoc(window.doc(window.db, "trades", currentTradeId));
+  document.getElementById('tradeNotification').classList.remove('active');
+}
+
+function openTradeWindow(partnerName) {
+  document.getElementById('tradePartnerName').textContent = partnerName;
+  document.getElementById('tradeModal').classList.add('active');
+  mySelectedItems = [];
+  renderMyTradeItems();
+  document.getElementById('theirTradeItems').innerHTML = '<div style="color:var(--text-muted); text-align:center;">Ожидание выбора...</div>';
+}
+
+function renderMyTradeItems() {
+  const grid = document.getElementById('myTradeItems');
   grid.innerHTML = '';
-  const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
-  
-  targets.forEach(item => {
-    const card = document.createElement('div');
-    card.className = `target-card ${selectedTargetId === item.id ? 'selected' : ''}`;
-    card.onclick = () => selectTarget(item.id);
-    const priceStr = item.price >= 1000 ? (item.price / 1000).toFixed(1) + 'K' : item.price;
-    card.innerHTML = `
-      <div class="tc-header">${item.weapon}</div>
-      <div class="tc-img">${item.img}</div>
-      <div class="tc-name">${item.skin}</div>
-      <div class="tc-price"><span class="coin">🪙</span> ${priceStr}</div>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function selectTarget(id) {
-  if (isUpgrading) return;
-  selectedTargetId = (selectedTargetId === id) ? null : id;
-  renderTargets();
-  updateChance();
-}
-
-function quickTarget(mult) {
-  if (!selectedInvId) return showToast('Выберите скин из инвентаря', true);
-  const invItem = inventory.find(i => i.id === selectedInvId);
-  const desiredPrice = invItem.price * mult;
-  
-  let closest = null, minDiff = Infinity;
-  DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => {
-    const diff = Math.abs(t.price - desiredPrice);
-    if (diff < minDiff) { minDiff = diff; closest = t; }
-  });
-  if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); }
-}
-
-function quickChance(percent) {
-  if (!selectedInvId) return showToast('Выберите скин из инвентаря', true);
-  const invItem = inventory.find(i => i.id === selectedInvId);
-  const desiredPrice = (invItem.price * 80) / percent;
-  
-  let closest = null, minDiff = Infinity;
-  DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => {
-    const diff = Math.abs(t.price - desiredPrice);
-    if (diff < minDiff) { minDiff = diff; closest = t; }
-  });
-  if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); }
-}
-
-/* ===== ШАНС ===== */
-function updateChance() {
-  const btn = document.getElementById('upgradeBtn');
-  const chanceText = document.getElementById('chanceText');
-  
-  if (!selectedInvId || !selectedTargetId) {
-    chanceText.textContent = '0.0%';
-    btn.classList.remove('active');
-    drawGreenZone(0);
-    return;
-  }
-  
-  const invItem = inventory.find(i => i.id === selectedInvId);
-  const targetItem = DB_SKINS.find(t => t.id === selectedTargetId);
-  
-  let chance = (invItem.price / targetItem.price) * 80;
-  chance = Math.max(1, Math.min(95, chance));
-  
-  chanceText.textContent = chance.toFixed(1) + '%';
-  if (chance < 20) chanceText.style.color = '#ef4444';
-  else if (chance < 50) chanceText.style.color = '#f59e0b';
-  else chanceText.style.color = '#22c55e';
-  
-  btn.classList.add('active');
-  drawGreenZone(chance);
-}
-
-function drawGreenZone(chance) {
-  const greenZone = document.getElementById('greenZone');
-  const circumference = 534.07; 
-  const dashLength = (chance / 100) * circumference;
-  greenZone.style.strokeDasharray = `${dashLength} ${circumference}`;
-}
-
-/* ===== МАГАЗИН ===== */
-function renderShop() {
-  const grid = document.getElementById('shopGrid');
-  grid.innerHTML = '';
-  DB_SKINS.forEach(item => {
-    const card = document.createElement('div');
-    card.className = 'shop-card';
-    const priceStr = item.price.toLocaleString('ru-RU');
-    const canAfford = coins >= item.price;
-    card.innerHTML = `
-      <div class="shop-img">${item.img}</div>
-      <div class="shop-name">${item.weapon} | ${item.skin}</div>
-      <div class="shop-price">🪙 ${priceStr}</div>
-      <button class="buy-btn" onclick="buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>
-        ${canAfford ? 'Купить' : 'Не хватает монет'}
-      </button>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function buySkin(id) {
-  const item = DB_SKINS.find(s => s.id === id);
-  if (!item) return;
-  if (coins < item.price) return showToast('Недостаточно монет!', true);
-  
-  coins -= item.price;
-  updateCoinsUI();
-  inventory.push({ ...item, id: Date.now() + Math.random() });
-  
-  showToast(`Куплен ${item.weapon} | ${item.skin}!`);
-  renderInventory();
-  renderShop();
-  saveGame();
-}
-
-/* ===== КЕЙСЫ ===== */
-function renderCases() {
-  const grid = document.getElementById('casesGrid');
-  grid.innerHTML = '';
-  CASES.forEach(c => {
-    const card = document.createElement('div');
-    card.className = 'case-card';
-    card.onclick = () => openCasePreview(c.id);
-    
-    const canAfford = coins >= c.price;
-    card.innerHTML = `
-      <div class="case-icon">${c.img}</div>
-      <div class="case-name">${c.name}</div>
-      <div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div>
-      <button class="case-btn" onclick="event.stopPropagation(); openCasePreview(${c.id})" ${!canAfford ? 'disabled' : ''}>
-        ${canAfford ? 'Выбрать' : 'Не хватает монет'}
-      </button>
-    `;
-    grid.appendChild(card);
-  });
-}
-
-function openCasePreview(caseId) {
-  const caseData = CASES.find(c => c.id === caseId);
-  if (!caseData) return;
-
-  document.getElementById('previewIcon').textContent = caseData.img;
-  document.getElementById('previewName').textContent = caseData.name;
-  document.getElementById('previewPrice').textContent = `Цена: ${caseData.price.toLocaleString('ru-RU')} 🪙`;
-  
-  const itemsGrid = document.getElementById('caseItemsGrid');
-  itemsGrid.innerHTML = '';
-  
-  caseData.items.forEach(itemData => {
-    const skin = DB_SKINS.find(s => s.id === itemData.id);
-    if (!skin) return;
-    
-    const card = document.createElement('div');
-    card.className = 'case-item-card';
-    card.innerHTML = `
-      <div class="img">${skin.img}</div>
-      <div class="name">${skin.weapon} | ${skin.skin}</div>
-      <div class="price">${skin.price.toLocaleString('ru-RU')} 🪙</div>
-      <div class="chance">Шанс: ${itemData.chance}%</div>
-    `;
-    itemsGrid.appendChild(card);
-  });
-
-  const btnOpen = document.getElementById('btnOpenCase');
-  const canAfford = coins >= caseData.price;
-  btnOpen.disabled = !canAfford;
-  btnOpen.textContent = canAfford ? 'Открыть' : 'Не хватает монет';
-
-  currentCaseToOpen = caseData;
-  document.getElementById('casePreviewModal').classList.add('active');
-}
-
-function closeCasePreview() {
-  document.getElementById('casePreviewModal').classList.remove('active');
-  currentCaseToOpen = null;
-}
-
-function confirmOpenCase() {
-  if (!currentCaseToOpen) return;
-  const caseData = currentCaseToOpen;
-  
-  if (coins < caseData.price) return showToast('Недостаточно монет!', true);
-
-  coins -= caseData.price;
-  updateCoinsUI();
-  saveGame();
-  closeCasePreview();
-  runCaseAnimation(caseData);
-}
-
-function runCaseAnimation(caseData) {
-  isOpeningCase = true;
-  document.getElementById('caseOverlay').classList.add('active');
-  document.getElementById('caseResult').classList.remove('active');
-  document.getElementById('rouletteContainer').style.display = 'flex';
-
-  const track = document.getElementById('rouletteTrack');
-  track.innerHTML = '';
-  track.style.transition = 'none';
-  track.style.transform = 'translateX(0)';
-
-  const itemsToWin = [];
-  const getRandomItem = () => {
-    const rand = Math.random() * 100;
-    let cumulative = 0;
-    for (let item of caseData.items) {
-      cumulative += item.chance;
-      if (rand <= cumulative) return DB_SKINS.find(s => s.id === item.id);
-    }
-    return DB_SKINS.find(s => s.id === caseData.items[0].id);
-  };
-
-  for (let i = 0; i < 50; i++) itemsToWin.push(getRandomItem());
-
-  const winIndex = 45;
-  const winSkin = getRandomItem();
-  itemsToWin[winIndex] = winSkin;
-
-  itemsToWin.forEach((skin, idx) => {
+  inventory.forEach(item => {
     const el = document.createElement('div');
-    el.className = 'roulette-item';
-    if (idx === winIndex) el.classList.add('win');
-    el.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.skin}</div>`;
-    track.appendChild(el);
+    el.className = `trade-item ${mySelectedItems.includes(item.id) ? 'selected' : ''}`;
+    el.onclick = () => {
+      if (mySelectedItems.includes(item.id)) mySelectedItems = mySelectedItems.filter(id => id !== item.id);
+      else mySelectedItems.push(item.id);
+      renderMyTradeItems();
+    };
+    el.innerHTML = `<div class="img">${item.img}</div><div>${item.skin}</div>`;
+    grid.appendChild(el);
   });
-
-  const itemWidth = 152; 
-  const containerWidth = document.getElementById('rouletteContainer').offsetWidth;
-  const centerOffset = containerWidth / 2 - (itemWidth / 2);
-  const scrollDistance = (winIndex * itemWidth) + 24 - centerOffset;
-  
-  setTimeout(() => {
-    track.style.transition = 'transform 6s cubic-bezier(0.1, 0.8, 0.2, 1)';
-    track.style.transform = `translateX(-${scrollDistance}px)`;
-  }, 50);
-
-  setTimeout(() => {
-    document.getElementById('rouletteContainer').style.display = 'none';
-    document.getElementById('caseResult').classList.add('active');
-    
-    document.getElementById('crImg').textContent = winSkin.img;
-    document.getElementById('crName').textContent = `${winSkin.weapon} | ${winSkin.skin}`;
-    document.getElementById('crPrice').textContent = winSkin.price.toLocaleString('ru-RU') + ' 🪙';
-
-    inventory.push({ ...winSkin, id: Date.now() });
-    renderInventory();
-    saveGame();
-    
-    addDropToFeed(winSkin);
-
-    isOpeningCase = false;
-  }, 6500);
 }
 
-function closeCase() {
-  document.getElementById('caseOverlay').classList.remove('active');
-  renderCases();
+function closeTradeModal() {
+  document.getElementById('tradeModal').classList.remove('active');
+  activeTrade = null;
+  mySelectedItems = [];
 }
 
-/* ===== АПГРЕЙД ===== */
-function startUpgrade() {
-  if (!selectedInvId || !selectedTargetId || isUpgrading) return;
-  
-  const invItem = inventory.find(i => i.id === selectedInvId);
-  const targetItem = DB_SKINS.find(t => t.id === selectedTargetId);
-  
-  let chance = (invItem.price / targetItem.price) * 80;
-  chance = Math.max(1, Math.min(95, chance));
-  
-  const isWin = Math.random() * 100 < chance;
-  
-  isUpgrading = true;
-  const btn = document.getElementById('upgradeBtn');
-  btn.classList.remove('active');
-  btn.textContent = 'КРУТИМ...';
-  
-  const pointer = document.getElementById('pointerWrapper');
-  pointer.style.transition = 'none';
-  pointer.style.transform = 'rotate(0deg)';
-  void pointer.offsetWidth; 
-  pointer.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)';
-  
-  let targetAngle;
-  if (isWin) {
-    const winAngle = Math.random() * (chance / 100) * 360;
-    targetAngle = (360 * 5) + winAngle; 
-  } else {
-    const loseAngle = (chance / 100) * 360 + Math.random() * ((100 - chance) / 100) * 360;
-    targetAngle = (360 * 5) + loseAngle;
-  }
-  pointer.style.transform = `rotate(${targetAngle}deg)`;
-  
-  setTimeout(() => {
-    showResult(isWin, invItem, targetItem);
-    isUpgrading = false;
-    btn.classList.add('active');
-    btn.textContent = 'УЛУЧШИТЬ';
-    pointer.style.transition = 'none';
-    pointer.style.transform = 'rotate(0deg)';
-    void pointer.offsetWidth;
-  }, 4000);
+function executeTrade() {
+  if (!activeTrade || !window.db) return;
+  window.updateDoc(window.doc(window.db, "trades", activeTrade.id), { status: 'completed' });
+  closeTradeModal();
+  showToast("Трейд выполнен (упрощенно)");
 }
 
-function showResult(isWin, invItem, targetItem) {
-  const overlay = document.getElementById('resultOverlay');
-  const card = document.getElementById('resultCard');
-  const icon = document.getElementById('resIcon');
-  const title = document.getElementById('resTitle');
-  const skin = document.getElementById('resSkin');
-  const price = document.getElementById('resPrice');
-  
-  if (isWin) {
-    card.className = 'result-card win';
-    icon.textContent = '🎉';
-    title.textContent = 'ПОБЕДА!';
-    skin.textContent = `${targetItem.weapon} | ${targetItem.skin}`;
-    price.textContent = targetItem.price.toLocaleString('ru-RU') + ' 🪙';
-    inventory = inventory.filter(i => i.id !== invItem.id);
-    inventory.push({ ...targetItem, id: Date.now() });
-    
-    // Отправляем в Firebase
-    addDropToFeed(targetItem);
-  } else {
-    card.className = 'result-card lose';
-    icon.textContent = '💀';
-    title.textContent = 'ПРОВАЛ...';
-    skin.textContent = `${invItem.weapon} | ${invItem.skin} сгорел`;
-    price.textContent = 'Предмет потерян';
-    inventory = inventory.filter(i => i.id !== invItem.id);
-  }
-  
-  overlay.classList.add('active');
-  selectedInvId = null;
-  selectedTargetId = null;
-  renderInventory();
-  renderTargets();
-  updateChance();
-  saveGame();
-}
+/* ===== ОСТАЛЬНЫЕ ФУНКЦИИ ИГРЫ ===== */
+function updateCoinsUI() { document.getElementById('headerCoins').textContent = coins; document.getElementById('clickerBalance').textContent = coins; }
+function clickCoin(event) { coins += 1; updateCoinsUI(); saveGame(); const f = document.createElement('div'); f.className = 'floating-coin'; f.textContent = '+1'; f.style.left = (event.clientX - 20) + 'px'; f.style.top = (event.clientY - 20) + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 800); }
+function renderInventory() { const grid = document.getElementById('invGrid'); grid.innerHTML = ''; for (let i = 0; i < 6; i++) { if (i < inventory.length) { const item = inventory[i]; const slot = document.createElement('div'); slot.className = `inv-slot filled ${selectedInvId === item.id ? 'selected' : ''}`; slot.onclick = () => selectInv(item.id); slot.innerHTML = `<div class="inv-img">${item.img}</div><div class="inv-item-info"><div style="color:var(--orange);font-weight:800;">${item.weapon}</div><div style="color:#fff; font-size: 9px;">${item.skin}</div></div>`; grid.appendChild(slot); } else { const slot = document.createElement('div'); slot.className = 'inv-slot'; slot.innerHTML = '<div class="plus-icon">+</div>'; grid.appendChild(slot); } } const total = inventory.reduce((sum, item) => sum + item.price, 0); document.getElementById('invTotal').textContent = total.toLocaleString('ru-RU') + ' 🪙'; document.getElementById('invCount').textContent = `Скинов: ${inventory.length}`; }
+function selectInv(id) { if (isUpgrading) return; selectedInvId = (selectedInvId === id) ? null : id; renderInventory(); updateChance(); }
+function renderTargets() { const grid = document.getElementById('targetGrid'); grid.innerHTML = ''; const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)); targets.forEach(item => { const card = document.createElement('div'); card.className = `target-card ${selectedTargetId === item.id ? 'selected' : ''}`; card.onclick = () => selectTarget(item.id); const priceStr = item.price >= 1000 ? (item.price / 1000).toFixed(1) + 'K' : item.price; card.innerHTML = `<div class="tc-header">${item.weapon}</div><div class="tc-img">${item.img}</div><div class="tc-name">${item.skin}</div><div class="tc-price"><span class="coin">🪙</span> ${priceStr}</div>`; grid.appendChild(card); }); }
+function selectTarget(id) { if (isUpgrading) return; selectedTargetId = (selectedTargetId === id) ? null : id; renderTargets(); updateChance(); }
+function quickTarget(mult) { if (!selectedInvId) return showToast('Выберите скин из инвентаря', true); const invItem = inventory.find(i => i.id === selectedInvId); const desiredPrice = invItem.price * mult; let closest = null, minDiff = Infinity; DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => { const diff = Math.abs(t.price - desiredPrice); if (diff < minDiff) { minDiff = diff; closest = t; } }); if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); } }
+function quickChance(percent) { if (!selectedInvId) return showToast('Выберите скин из инвентаря', true); const invItem = inventory.find(i => i.id === selectedInvId); const desiredPrice = (invItem.price * 80) / percent; let closest = null, minDiff = Infinity; DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => { const diff = Math.abs(t.price - desiredPrice); if (diff < minDiff) { minDiff = diff; closest = t; } }); if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); } }
+function updateChance() { const btn = document.getElementById('upgradeBtn'); const chanceText = document.getElementById('chanceText'); if (!selectedInvId || !selectedTargetId) { chanceText.textContent = '0.0%'; btn.classList.remove('active'); drawGreenZone(0); return; } const invItem = inventory.find(i => i.id === selectedInvId); const targetItem = DB_SKINS.find(t => t.id === selectedTargetId); let chance = (invItem.price / targetItem.price) * 80; chance = Math.max(1, Math.min(95, chance)); chanceText.textContent = chance.toFixed(1) + '%'; if (chance < 20) chanceText.style.color = '#ef4444'; else if (chance < 50) chanceText.style.color = '#f59e0b'; else chanceText.style.color = '#22c55e'; btn.classList.add('active'); drawGreenZone(chance); }
+function drawGreenZone(chance) { const greenZone = document.getElementById('greenZone'); const circumference = 534.07; const dashLength = (chance / 100) * circumference; greenZone.style.strokeDasharray = `${dashLength} ${circumference}`; }
+function renderShop() { const grid = document.getElementById('shopGrid'); grid.innerHTML = ''; DB_SKINS.forEach(item => { const card = document.createElement('div'); card.className = 'shop-card'; const priceStr = item.price.toLocaleString('ru-RU'); const canAfford = coins >= item.price; card.innerHTML = `<div class="shop-img">${item.img}</div><div class="shop-name">${item.weapon} | ${item.skin}</div><div class="shop-price">🪙 ${priceStr}</div><button class="buy-btn" onclick="window.buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Купить' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
+function buySkin(id) { const item = DB_SKINS.find(s => s.id === id); if (!item) return; if (coins < item.price) return showToast('Недостаточно монет!', true); coins -= item.price; updateCoinsUI(); inventory.push({ ...item, id: Date.now() + Math.random() }); showToast(`Куплен ${item.weapon} | ${item.skin}!`); renderInventory(); renderShop(); saveGame(); }
+function renderCases() { const grid = document.getElementById('casesGrid'); grid.innerHTML = ''; CASES.forEach(c => { const card = document.createElement('div'); card.className = 'case-card'; card.onclick = () => openCasePreview(c.id); const canAfford = coins >= c.price; card.innerHTML = `<div class="case-icon">${c.img}</div><div class="case-name">${c.name}</div><div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div><button class="case-btn" onclick="event.stopPropagation(); openCasePreview(${c.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Выбрать' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
+function openCasePreview(caseId) { const caseData = CASES.find(c => c.id === caseId); if (!caseData) return; document.getElementById('previewIcon').textContent = caseData.img; document.getElementById('previewName').textContent = caseData.name; document.getElementById('previewPrice').textContent = `Цена: ${caseData.price.toLocaleString('ru-RU')} 🪙`; const itemsGrid = document.getElementById('caseItemsGrid'); itemsGrid.innerHTML = ''; caseData.items.forEach(itemData => { const skin = DB_SKINS.find(s => s.id === itemData.id); if (!skin) return; const card = document.createElement('div'); card.className = 'case-item-card'; card.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.weapon} | ${skin.skin}</div><div class="price">${skin.price.toLocaleString('ru-RU')} 🪙</div><div class="chance">Шанс: ${itemData.chance}%</div>`; itemsGrid.appendChild(card); }); const btnOpen = document.getElementById('btnOpenCase'); const canAfford = coins >= caseData.price; btnOpen.disabled = !canAfford; btnOpen.textContent = canAfford ? 'Открыть' : 'Не хватает монет'; currentCaseToOpen = caseData; document.getElementById('casePreviewModal').classList.add('active'); }
+function closeCasePreview() { document.getElementById('casePreviewModal').classList.remove('active'); currentCaseToOpen = null; }
+function confirmOpenCase() { if (!currentCaseToOpen) return; const caseData = currentCaseToOpen; if (coins < caseData.price) return showToast('Недостаточно монет!', true); coins -= caseData.price; updateCoinsUI(); saveGame(); closeCasePreview(); runCaseAnimation(caseData); }
+function runCaseAnimation(caseData) { isOpeningCase = true; document.getElementById('caseOverlay').classList.add('active'); document.getElementById('caseResult').classList.remove('active'); document.getElementById('rouletteContainer').style.display = 'flex'; const track = document.getElementById('rouletteTrack'); track.innerHTML = ''; track.style.transition = 'none'; track.style.transform = 'translateX(0)'; const itemsToWin = []; const getRandomItem = () => { const rand = Math.random() * 100; let cumulative = 0; for (let item of caseData.items) { cumulative += item.chance; if (rand <= cumulative) return DB_SKINS.find(s => s.id === item.id); } return DB_SKINS.find(s => s.id === caseData.items[0].id); }; for (let i = 0; i < 50; i++) itemsToWin.push(getRandomItem()); const winIndex = 45; const winSkin = getRandomItem(); itemsToWin[winIndex] = winSkin; itemsToWin.forEach((skin, idx) => { const el = document.createElement('div'); el.className = 'roulette-item'; if (idx === winIndex) el.classList.add('win'); el.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.skin}</div>`; track.appendChild(el); }); const itemWidth = 152; const containerWidth = document.getElementById('rouletteContainer').offsetWidth; const centerOffset = containerWidth / 2 - (itemWidth / 2); const scrollDistance = (winIndex * itemWidth) + 24 - centerOffset; setTimeout(() => { track.style.transition = 'transform 6s cubic-bezier(0.1, 0.8, 0.2, 1)'; track.style.transform = `translateX(-${scrollDistance}px)`; }, 50); setTimeout(() => { document.getElementById('rouletteContainer').style.display = 'none'; document.getElementById('caseResult').classList.add('active'); document.getElementById('crImg').textContent = winSkin.img; document.getElementById('crName').textContent = `${winSkin.weapon} | ${winSkin.skin}`; document.getElementById('crPrice').textContent = winSkin.price.toLocaleString('ru-RU') + ' 🪙'; inventory.push({ ...winSkin, id: Date.now() }); renderInventory(); saveGame(); addDropToFeed(winSkin); isOpeningCase = false; }, 6500); }
+function closeCase() { document.getElementById('caseOverlay').classList.remove('active'); renderCases(); }
+function startUpgrade() { if (!selectedInvId || !selectedTargetId || isUpgrading) return; const invItem = inventory.find(i => i.id === selectedInvId); const targetItem = DB_SKINS.find(t => t.id === selectedTargetId); let chance = (invItem.price / targetItem.price) * 80; chance = Math.max(1, Math.min(95, chance)); const isWin = Math.random() * 100 < chance; isUpgrading = true; const btn = document.getElementById('upgradeBtn'); btn.classList.remove('active'); btn.textContent = 'КРУТИМ...'; const pointer = document.getElementById('pointerWrapper'); pointer.style.transition = 'none'; pointer.style.transform = 'rotate(0deg)'; void pointer.offsetWidth; pointer.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)'; let targetAngle; if (isWin) { const winAngle = Math.random() * (chance / 100) * 360; targetAngle = (360 * 5) + winAngle; } else { const loseAngle = (chance / 100) * 360 + Math.random() * ((100 - chance) / 100) * 360; targetAngle = (360 * 5) + loseAngle; } pointer.style.transform = `rotate(${targetAngle}deg)`; setTimeout(() => { showResult(isWin, invItem, targetItem); isUpgrading = false; btn.classList.add('active'); btn.textContent = 'УЛУЧШИТЬ'; pointer.style.transition = 'none'; pointer.style.transform = 'rotate(0deg)'; void pointer.offsetWidth; }, 4000); }
+function showResult(isWin, invItem, targetItem) { const overlay = document.getElementById('resultOverlay'); const card = document.getElementById('resultCard'); const icon = document.getElementById('resIcon'); const title = document.getElementById('resTitle'); const skin = document.getElementById('resSkin'); const price = document.getElementById('resPrice'); if (isWin) { card.className = 'result-card win'; icon.textContent = '🎉'; title.textContent = 'ПОБЕДА!'; skin.textContent = `${targetItem.weapon} | ${targetItem.skin}`; price.textContent = targetItem.price.toLocaleString('ru-RU') + ' 🪙'; inventory = inventory.filter(i => i.id !== invItem.id); inventory.push({ ...targetItem, id: Date.now() }); addDropToFeed(targetItem); } else { card.className = 'result-card lose'; icon.textContent = '💀'; title.textContent = 'ПРОВАЛ...'; skin.textContent = `${invItem.weapon} | ${invItem.skin} сгорел`; price.textContent = 'Предмет потерян'; inventory = inventory.filter(i => i.id !== invItem.id); } overlay.classList.add('active'); selectedInvId = null; selectedTargetId = null; renderInventory(); renderTargets(); updateChance(); saveGame(); }
+function closeResult() { document.getElementById('resultOverlay').classList.remove('active'); }
+let toastTimer; function showToast(msg, isError = false) { const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast show ' + (isError ? 'error' : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.className = 'toast', 3000); }
 
-function closeResult() {
-  document.getElementById('resultOverlay').classList.remove('active');
-}
-
-/* ===== УТИЛИТЫ ===== */
-let toastTimer;
-function showToast(msg, isError = false) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast show ' + (isError ? 'error' : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.className = 'toast', 3000);
-}
+// Экспорт функций для HTML
+window.handleAuth = handleAuth;
+window.toggleAuthMode = toggleAuthMode;
+window.logout = logout;
+window.switchPage = switchPage;
+window.clickCoin = clickCoin;
+window.sendMessage = sendMessage;
+window.acceptTradeRequest = acceptTradeRequest;
+window.declineTradeRequest = declineTradeRequest;
+window.sendTradeRequest = sendTradeRequest;
+window.closeTradeModal = closeTradeModal;
+window.executeTrade = executeTrade;
+window.openCasePreview = openCasePreview;
+window.closeCasePreview = closeCasePreview;
+window.confirmOpenCase = confirmOpenCase;
+window.closeCase = closeCase;
+window.startUpgrade = startUpgrade;
+window.closeResult = closeResult;
+window.quickTarget = quickTarget;
+window.quickChance = quickChance;
+window.buySkin = buySkin;
+window.checkAdminCode = checkAdminCode;
+window.adminGiveCoins = adminGiveCoins;
+window.adminGiveSkin = adminGiveSkin;
+window.adminBan = adminBan;
+window.adminUnban = adminUnban;
 </script>
 </body>
 </html>
