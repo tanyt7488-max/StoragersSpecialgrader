@@ -593,6 +593,7 @@ async function handleAuth() {
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
+    // Проверка на бан
     if (window.db) {
       try {
         const banDoc = await window.getDoc(window.doc(window.db, "bans", login));
@@ -616,7 +617,7 @@ async function handleAuth() {
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('displayUsername').textContent = currentUser;
+    document.getElementById('displayUsername').textContent = login;
     
     initGame();
     
@@ -639,6 +640,7 @@ window.onload = async () => {
     if (savedUsers) {
       usersDB = JSON.parse(savedUsers);
       if (usersDB[savedUser]) {
+        // Проверка на бан
         if (window.db) {
            try {
               const banDoc = await window.getDoc(window.doc(window.db, "bans", savedUser));
@@ -766,7 +768,6 @@ async function adminBan() {
   if (!target) return showToast("Введите ник", true);
   if (!window.db) return showToast("Ошибка БД", true);
 
-  // Проверяем, существует ли такой пользователь в БД
   const savedUsers = localStorage.getItem('storagers_users_db');
   if (savedUsers) {
     const allUsers = JSON.parse(savedUsers);
@@ -867,10 +868,10 @@ function sellSelectedItem() {
   if (itemIndex === -1) return;
   
   const item = inventory[itemIndex];
-  const sellPrice = Math.floor(item.price * 0.7);
+  const sellPrice = Math.floor(item.price * 0.7); // 70% от стоимости
   
   coins += sellPrice;
-  inventory.splice(itemIndex, 1);
+  inventory.splice(itemIndex, 1); // Удаляем из инвентаря
   selectedInvId = null;
   
   updateCoinsUI();
