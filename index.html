@@ -448,11 +448,12 @@
       </div>
 
       <div class="admin-section">
-        <h3>Забанить игрока</h3>
+        <h3>Бан / Разбан (по нику или ID)</h3>
         <div class="admin-input-group">
           <input type="text" id="adminBanTarget" placeholder="Никнейм или ID игрока">
           <select id="adminBanDuration">
             <option value="forever">Навсегда</option>
+            <option value="1m">1 минута</option>
             <option value="1d">1 день</option>
             <option value="7d">7 дней</option>
             <option value="30d">30 дней</option>
@@ -460,8 +461,8 @@
           <button class="admin-btn danger" onclick="window.adminBan()">Забанить</button>
         </div>
         <div class="admin-input-group" style="margin-top:8px;">
-          <input type="text" id="adminBanReason" placeholder="Причина бана">
-          <button class="admin-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-muted);" onclick="window.adminUnban()">Разбанить (по нику)</button>
+          <input type="text" id="adminBanReason" placeholder="Причина бана (необязательно)">
+          <button class="admin-btn" style="background:transparent; border:1px solid var(--border); color:var(--text-muted);" onclick="window.adminUnban()">Разбанить</button>
         </div>
       </div>
     </div>
@@ -791,6 +792,7 @@ async function adminBan() {
   if (!target) return showToast("Введите ник или ID", true);
   if (!window.db) return showToast("Ошибка БД", true);
 
+  // Ищем пользователя по нику или ID
   let targetUsername = null;
   const savedUsers = localStorage.getItem('storagers_users_db');
   if (savedUsers) {
@@ -806,6 +808,7 @@ async function adminBan() {
   if (!targetUsername) return showToast("Игрок не найден (проверьте ник или ID)", true);
 
   let expireTime = 'forever';
+  if (duration === '1m') expireTime = Date.now() + 60 * 1000; // 1 минута
   if (duration === '1d') expireTime = Date.now() + 24 * 60 * 60 * 1000;
   if (duration === '7d') expireTime = Date.now() + 7 * 24 * 60 * 60 * 1000;
   if (duration === '30d') expireTime = Date.now() + 30 * 24 * 60 * 60 * 1000;
@@ -827,9 +830,24 @@ async function adminUnban() {
   const target = document.getElementById('adminBanTarget').value.trim();
   if (!target || !window.db) return;
 
+  // Ищем пользователя по нику или ID
+  let targetUsername = null;
+  const savedUsers = localStorage.getItem('storagers_users_db');
+  if (savedUsers) {
+    const allUsers = JSON.parse(savedUsers);
+    for (const [username, data] of Object.entries(allUsers)) {
+      if (username === target || data.uid === target) {
+        targetUsername = username;
+        break;
+      }
+    }
+  }
+
+  if (!targetUsername) return showToast("Игрок не найден", true);
+
   try {
-    await window.deleteDoc(window.doc(window.db, "bans", target));
-    showToast(`Игрок ${target} разбанен!`);
+    await window.deleteDoc(window.doc(window.db, "bans", targetUsername));
+    showToast(`Игрок ${targetUsername} разбанен!`);
     document.getElementById('adminBanTarget').value = '';
   } catch (e) {
     showToast("Ошибка разбана", true);
