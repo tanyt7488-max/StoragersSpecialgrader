@@ -261,7 +261,6 @@
 <div id="banScreen">
   <div class="ban-box">
     <h1>ВЫ ЗАБАНЕНЫ</h1>
-    <p>Ваш ID: <span id="banUserId">...</span></p>
     <p class="reason">Причина: <span id="banReason">Нарушение правил</span></p>
     <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px;">Срок: <span id="banExpire">Навсегда</span></p>
     <button onclick="location.reload()">Выйти</button>
@@ -282,7 +281,7 @@
     <div class="header-right">
       <div class="user-info">
         <div class="online-badge">🪙 <span id="headerCoins">0</span></div>
-        <div class="user-name" id="displayUsername" title="Ваш ID">User</div>
+        <div class="user-name" id="displayUsername" title="Ваш Ник">User</div>
         <button class="admin-btn-header" id="headerAdminBtn" onclick="document.getElementById('adminOverlay').classList.add('active')">АДМИН</button>
         <button class="logout-btn" onclick="window.logout()">Выйти</button>
       </div>
@@ -448,9 +447,9 @@
       </div>
 
       <div class="admin-section">
-        <h3>Бан / Разбан (по нику или ID)</h3>
+        <h3>Бан / Разбан (по нику)</h3>
         <div class="admin-input-group">
-          <input type="text" id="adminBanTarget" placeholder="Никнейм или ID игрока">
+          <input type="text" id="adminBanTarget" placeholder="Никнейм игрока">
           <select id="adminBanDuration">
             <option value="forever">Навсегда</option>
             <option value="1m">1 минута</option>
@@ -548,7 +547,6 @@ const CASES = [
 ];
 
 let currentUser = null;
-let currentUserId = null;
 let usersDB = {}; 
 let coins = 1000;
 let inventory = [];
@@ -577,10 +575,6 @@ function toggleAuthMode() {
   document.getElementById('authSwitch').textContent = isRegisterMode ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
 }
 
-function generateUID() {
-  return 'USR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-}
-
 async function handleAuth() {
   const login = document.getElementById('authLogin').value.trim();
   const pass = document.getElementById('authPass').value.trim();
@@ -591,16 +585,14 @@ async function handleAuth() {
 
   if (isRegisterMode) {
     if (usersDB[login]) return alert('Этот никнейм уже занят');
-    const newUid = generateUID();
-    usersDB[login] = { password: pass, uid: newUid, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
+    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
     localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
-    alert(`Аккаунт создан! Ваш уникальный ID: ${newUid}\nТеперь войдите.`);
+    alert(`Аккаунт создан! Теперь войдите.`);
     toggleAuthMode();
   } else {
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
-    // Проверка на бан
     if (window.db) {
       try {
         const banDoc = await window.getDoc(window.doc(window.db, "bans", login));
@@ -609,7 +601,6 @@ async function handleAuth() {
           if (banData.expire === 'forever' || banData.expire > Date.now()) {
             document.getElementById('authScreen').style.display = 'none';
             document.getElementById('banScreen').style.display = 'flex';
-            document.getElementById('banUserId').textContent = usersDB[login].uid || 'N/A';
             document.getElementById('banReason').textContent = banData.reason || 'Нарушение правил';
             document.getElementById('banExpire').textContent = banData.expire === 'forever' ? 'Навсегда' : new Date(banData.expire).toLocaleString();
             return;
@@ -618,21 +609,14 @@ async function handleAuth() {
       } catch (e) { console.error("Ошибка проверки бана", e); }
     }
 
-    // Если у старого аккаунта нет ID, создаем его
-    if (!usersDB[login].uid) {
-      usersDB[login].uid = generateUID();
-      localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
-    }
-
     currentUser = login;
-    currentUserId = usersDB[login].uid;
     localStorage.setItem('storagers_current_user', login);
     coins = usersDB[login].coins;
     inventory = usersDB[login].inventory;
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('displayUsername').textContent = `${login} (${currentUserId})`;
+    document.getElementById('displayUsername').textContent = currentUser;
     
     initGame();
     
@@ -655,7 +639,6 @@ window.onload = async () => {
     if (savedUsers) {
       usersDB = JSON.parse(savedUsers);
       if (usersDB[savedUser]) {
-        // Проверка на бан
         if (window.db) {
            try {
               const banDoc = await window.getDoc(window.doc(window.db, "bans", savedUser));
@@ -664,7 +647,6 @@ window.onload = async () => {
                 if (banData.expire === 'forever' || banData.expire > Date.now()) {
                   document.getElementById('authScreen').style.display = 'none';
                   document.getElementById('banScreen').style.display = 'flex';
-                  document.getElementById('banUserId').textContent = usersDB[savedUser].uid || 'N/A';
                   document.getElementById('banReason').textContent = banData.reason || 'Нарушение правил';
                   document.getElementById('banExpire').textContent = banData.expire === 'forever' ? 'Навсегда' : new Date(banData.expire).toLocaleString();
                   return;
@@ -673,19 +655,12 @@ window.onload = async () => {
            } catch(e) { console.error(e); }
         }
 
-        // Если у старого аккаунта нет ID, создаем его
-        if (!usersDB[savedUser].uid) {
-          usersDB[savedUser].uid = generateUID();
-          localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
-        }
-
         currentUser = savedUser;
-        currentUserId = usersDB[savedUser].uid;
         coins = usersDB[savedUser].coins;
         inventory = usersDB[savedUser].inventory;
         document.getElementById('authScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'block';
-        document.getElementById('displayUsername').textContent = `${currentUser} (${currentUserId})`;
+        document.getElementById('displayUsername').textContent = currentUser;
         initGame();
       }
     }
@@ -788,37 +763,31 @@ async function adminBan() {
   const duration = document.getElementById('adminBanDuration').value;
   const reason = document.getElementById('adminBanReason').value.trim() || 'Нарушение правил';
 
-  if (!target) return showToast("Введите ник или ID", true);
+  if (!target) return showToast("Введите ник", true);
   if (!window.db) return showToast("Ошибка БД", true);
 
-  // Ищем пользователя по нику или ID
-  let targetUsername = null;
+  // Проверяем, существует ли такой пользователь в БД
   const savedUsers = localStorage.getItem('storagers_users_db');
   if (savedUsers) {
     const allUsers = JSON.parse(savedUsers);
-    for (const [username, data] of Object.entries(allUsers)) {
-      if (username === target || data.uid === target) {
-        targetUsername = username;
-        break;
-      }
-    }
+    if (!allUsers[target]) return showToast("Игрок с таким ником не найден", true);
+  } else {
+    return showToast("Ошибка БД игроков", true);
   }
 
-  if (!targetUsername) return showToast("Игрок не найден (проверьте ник или ID)", true);
-
   let expireTime = 'forever';
-  if (duration === '1m') expireTime = Date.now() + 60 * 1000; // 1 минута
+  if (duration === '1m') expireTime = Date.now() + 60 * 1000;
   if (duration === '1d') expireTime = Date.now() + 24 * 60 * 60 * 1000;
   if (duration === '7d') expireTime = Date.now() + 7 * 24 * 60 * 60 * 1000;
   if (duration === '30d') expireTime = Date.now() + 30 * 24 * 60 * 60 * 1000;
 
   try {
-    await window.setDoc(window.doc(window.db, "bans", targetUsername), {
+    await window.setDoc(window.doc(window.db, "bans", target), {
       reason: reason,
       expire: expireTime,
       bannedBy: currentUser
     });
-    showToast(`Игрок ${targetUsername} забанен!`, true);
+    showToast(`Игрок ${target} забанен!`, true);
     document.getElementById('adminBanTarget').value = '';
   } catch (e) {
     showToast("Ошибка бана", true);
@@ -829,24 +798,9 @@ async function adminUnban() {
   const target = document.getElementById('adminBanTarget').value.trim();
   if (!target || !window.db) return;
 
-  // Ищем пользователя по нику или ID
-  let targetUsername = null;
-  const savedUsers = localStorage.getItem('storagers_users_db');
-  if (savedUsers) {
-    const allUsers = JSON.parse(savedUsers);
-    for (const [username, data] of Object.entries(allUsers)) {
-      if (username === target || data.uid === target) {
-        targetUsername = username;
-        break;
-      }
-    }
-  }
-
-  if (!targetUsername) return showToast("Игрок не найден", true);
-
   try {
-    await window.deleteDoc(window.doc(window.db, "bans", targetUsername));
-    showToast(`Игрок ${targetUsername} разбанен!`);
+    await window.deleteDoc(window.doc(window.db, "bans", target));
+    showToast(`Игрок ${target} разбанен!`);
     document.getElementById('adminBanTarget').value = '';
   } catch (e) {
     showToast("Ошибка разбана", true);
@@ -913,10 +867,10 @@ function sellSelectedItem() {
   if (itemIndex === -1) return;
   
   const item = inventory[itemIndex];
-  const sellPrice = Math.floor(item.price * 0.7); // 70% от стоимости
+  const sellPrice = Math.floor(item.price * 0.7);
   
   coins += sellPrice;
-  inventory.splice(itemIndex, 1); // Удаляем из инвентаря
+  inventory.splice(itemIndex, 1);
   selectedInvId = null;
   
   updateCoinsUI();
