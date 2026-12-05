@@ -504,6 +504,7 @@
   <div class="toast" id="toast">Готово</div>
 </div>
 
+<!-- Firebase SDK -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
   import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, doc, setDoc, deleteDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -586,7 +587,7 @@ window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
   if (currentUser) {
     startLiveFeed();
-    startChat(); // Запускаем чат, если пользователь уже залогинен
+    startChat();
   }
 });
 
@@ -617,6 +618,7 @@ async function handleAuth() {
     if (!usersDB[login]) return alert('Пользователь не найден');
     if (usersDB[login].password !== pass) return alert('Неверный пароль');
 
+    // Проверка на бан
     if (window.db) {
       try {
         const banDoc = await window.getDoc(window.doc(window.db, "bans", login));
@@ -640,7 +642,7 @@ async function handleAuth() {
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
-    document.getElementById('displayUsername').textContent = currentUser;
+    document.getElementById('displayUsername').textContent = login;
     
     initGame();
     
@@ -664,6 +666,7 @@ window.onload = async () => {
     if (savedUsers) {
       usersDB = JSON.parse(savedUsers);
       if (usersDB[savedUser]) {
+        // Проверка на бан
         if (window.db) {
            try {
               const banDoc = await window.getDoc(window.doc(window.db, "bans", savedUser));
