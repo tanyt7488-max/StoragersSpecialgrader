@@ -583,6 +583,14 @@ let currentCaseToOpen = null;
 let logoClickCount = 0;
 let logoTimer = null;
 
+window.addEventListener('firebaseReady', () => {
+  console.log("Firebase подключен!");
+  if (currentUser) {
+    startLiveFeed();
+    startChat();
+  }
+});
+
 /* ===== АВТОРИЗАЦИЯ И БАНЫ ===== */
 let isRegisterMode = false;
 
