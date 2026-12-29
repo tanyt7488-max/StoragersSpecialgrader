@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Storagers Special Upgrader</title>
+<title>Big Варя</title>
 <style>
   :root {
     --bg: #0a0a0c; --surface: #121216; --surface-hover: #1a1a20; --border: #26262e;
@@ -248,7 +248,7 @@
 
 <div id="authScreen">
   <div class="auth-box">
-    <h2>STORAGERS UPDATER</h2>
+    <h2>BIG ВАРЯ</h2>
     <p>Войдите или создайте аккаунт</p>
     <input type="text" id="authLogin" class="auth-input" placeholder="Никнейм">
     <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
@@ -260,7 +260,7 @@
 <div id="mainApp">
   <header>
     <div class="header-left">
-      <div class="logo" onclick="window.switchPage('upgrader')">Storagers Special Upgrader</div>
+      <div class="logo" onclick="window.switchPage('upgrader')">Big Варя</div>
       <div class="nav-tabs">
         <button class="nav-btn active" data-page="upgrader" onclick="window.switchPage('upgrader')">Апгрейд</button>
         <button class="nav-btn" data-page="cases" onclick="window.switchPage('cases')">Кейсы</button>
@@ -283,7 +283,7 @@
     <div class="main-container">
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title"><span class="icon">🔫</span> Инвентарь</div>
+          <div class="panel-title"><span class="icon">🧅</span> Инвентарь</div>
           <div class="panel-subtitle" id="invCount">Скинов: 0</div>
         </div>
         <div class="inv-grid" id="invGrid"></div>
@@ -487,7 +487,6 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Глобальные ссылки для работы функций
   window.db = db;
   window.collection = collection;
   window.addDoc = addDoc;
@@ -501,34 +500,51 @@
   window.getDoc = getDoc;
   window.updateDoc = updateDoc;
 
-  // Вызываем событие, когда Firebase готов
   window.dispatchEvent(new Event('firebaseReady'));
 </script>
 
 <script>
-// ==== БАЗА ДАННЫХ СКИНОВ ====
+// ==== БАЗА ДАННЫХ ПРЕДМЕТОВ (Big Варя) ====
 const DB_SKINS = [
-  { id: 1, weapon: 'Isolator', skin: 'Clown', price: 13, category: 'Isolator', img: '🤡' },
-  { id: 2, weapon: 'Isolator', skin: 'Red', price: 5, category: 'Isolator', img: '🟥' },
-  { id: 3, weapon: 'Isolator', skin: 'Beast', price: 230, category: 'Isolator', img: '👹' },
-  { id: 4, weapon: 'Isolator', skin: 'Danger', price: 450, category: 'Isolator', img: '⚠️' },
-  { id: 5, weapon: 'Isolator', skin: 'Space', price: 8900, category: 'Isolator', img: '🚀' },
-  { id: 6, weapon: 'Karambit', skin: 'Fade', price: 14500, category: 'Ножи', img: '🔪' },
-  { id: 7, weapon: 'Karambit', skin: 'Slaughter', price: 21000, category: 'Ножи', img: '🔪' },
-  { id: 101, weapon: 'Isolator', skin: 'Blue Blood', price: 1300, category: 'Isolator', img: '🩸' },
-  { id: 102, weapon: 'Karambit', skin: 'Dragon Fire', price: 1400, category: 'Ножи', img: '🐉' },
-  { id: 103, weapon: 'Karambit', skin: 'White and Black', price: 53000, category: 'Ножи', img: '🔪' },
-  { id: 104, weapon: 'Isolator', skin: 'Gold', price: 74000, category: 'Isolator', img: '🏆' },
-  { id: 105, weapon: 'Isolator', skin: 'Scary', price: 750, category: 'Isolator', img: '👻' },
-  { id: 106, weapon: 'Karambit', skin: 'Dragon', price: 5300, category: 'Ножи', img: '🐲' },
-  { id: 107, weapon: 'Isolator', skin: 'THE GOD', price: 150000, category: 'Isolator', img: '👑' },
+  // --- Варя-ветка ---
+  { id: 201, weapon: 'Варя', skin: 'Мелкая Варя', price: 15, category: 'Варя', img: '🧅' },
+  { id: 202, weapon: 'Варя', skin: 'Варя в Школе', price: 40, category: 'Варя', img: '🎒' },
+  { id: 203, weapon: 'Варя', skin: 'Варя на Диете', price: 120, category: 'Варя', img: '🥗' },
+  { id: 204, weapon: 'Варя', skin: 'Варя с Шаурмой', price: 350, category: 'Варя', img: '🌯' },
+  { id: 205, weapon: 'Варя', skin: 'Варя Толстеет', price: 800, category: 'Варя', img: '🍔' },
+  { id: 206, weapon: 'Варя', skin: 'Варя на Тренировке', price: 1500, category: 'Варя', img: '🏋️' },
+  { id: 207, weapon: 'Варя', skin: 'Варя после Тренировки', price: 2600, category: 'Варя', img: '🍕' },
+  { id: 208, weapon: 'Варя', skin: 'Варя-Босс', price: 5200, category: 'Варя', img: '😎' },
+  { id: 209, weapon: 'Варя', skin: 'Варя-Легенда', price: 12000, category: 'Варя', img: '🌟' },
+  { id: 210, weapon: 'Варя', skin: 'Варя-Титан', price: 27000, category: 'Варя', img: '🗿' },
+  { id: 211, weapon: 'Варя', skin: 'Жир Вари', price: 100000, category: 'Варя', img: '🐷' },
+
+  // --- Артём-ветка ---
+  { id: 301, weapon: 'Артём', skin: 'Мелкий Артём', price: 10, category: 'Артём', img: '🧢' },
+  { id: 302, weapon: 'Артём', skin: 'Артём в Наушниках', price: 35, category: 'Артём', img: '🎧' },
+  { id: 303, weapon: 'Артём', skin: 'Артём с Чипсами', price: 110, category: 'Артём', img: '🍟' },
+  { id: 304, weapon: 'Артём', skin: 'Артём на Диване', price: 320, category: 'Артём', img: '🛋️' },
+  { id: 305, weapon: 'Артём', skin: 'Артём Толстеет', price: 720, category: 'Артём', img: '🍩' },
+  { id: 306, weapon: 'Артём', skin: 'Артём-Качок', price: 1400, category: 'Артём', img: '💪' },
+  { id: 307, weapon: 'Артём', skin: 'Артём после Зала', price: 2400, category: 'Артём', img: '🍗' },
+  { id: 308, weapon: 'Артём', skin: 'Артём-Босс', price: 4800, category: 'Артём', img: '🕶️' },
+  { id: 309, weapon: 'Артём', skin: 'Артём-Легенда', price: 11000, category: 'Артём', img: '🔥' },
+  { id: 310, weapon: 'Артём', skin: 'Артём-Титан', price: 24000, category: 'Артём', img: '🗿' },
+  { id: 311, weapon: 'Артём', skin: 'Жир Артёма', price: 50000, category: 'Артём', img: '🐗' },
+
+  // --- Связка Варя + Артём ---
+  { id: 401, weapon: 'Варя + Артём', skin: 'Дуэт', price: 600, category: 'Дуэт', img: '👫' },
+  { id: 402, weapon: 'Варя + Артём', skin: 'Шаурма на Двоих', price: 1800, category: 'Дуэт', img: '🌯' },
+  { id: 403, weapon: 'Варя + Артём', skin: 'Пицца-Пати', price: 4500, category: 'Дуэт', img: '🍕' },
+  { id: 404, weapon: 'Варя + Артём', skin: 'Двойной Жир', price: 75000, category: 'Дуэт', img: '🐷' },
+  { id: 405, weapon: 'Варя + Артём', skin: 'Короли Жира', price: 150000, category: 'Дуэт', img: '👑' },
 ];
 
 const CASES = [
-  { id: 1, name: 'Базовый кейс', price: 500, img: '📦', items: [ { id: 1, chance: 40 }, { id: 2, chance: 30 }, { id: 3, chance: 20 }, { id: 105, chance: 10 } ] },
-  { id: 2, name: 'Кейс с ножами', price: 2500, img: '🎁', items: [ { id: 102, chance: 40 }, { id: 106, chance: 30 }, { id: 101, chance: 20 }, { id: 4, chance: 10 } ] },
-  { id: 3, name: 'Премиум кейс', price: 15000, img: '💎', items: [ { id: 5, chance: 40 }, { id: 6, chance: 30 }, { id: 7, chance: 20 }, { id: 103, chance: 10 } ] },
-  { id: 4, name: 'Кейс Богов', price: 50000, img: '👑', items: [ { id: 104, chance: 40 }, { id: 107, chance: 30 }, { id: 6, chance: 20 }, { id: 103, chance: 10 } ] },
+  { id: 1, name: 'Кейс Вари', price: 500, img: '📦', items: [ { id: 201, chance: 40 }, { id: 202, chance: 30 }, { id: 203, chance: 20 }, { id: 204, chance: 10 } ] },
+  { id: 2, name: 'Кейс Артёма', price: 2500, img: '🎁', items: [ { id: 301, chance: 40 }, { id: 302, chance: 30 }, { id: 303, chance: 20 }, { id: 304, chance: 10 } ] },
+  { id: 3, name: 'Кейс Дуэта', price: 15000, img: '💎', items: [ { id: 401, chance: 40 }, { id: 402, chance: 30 }, { id: 403, chance: 20 }, { id: 404, chance: 10 } ] },
+  { id: 4, name: 'Кейс Королей Жира', price: 50000, img: '👑', items: [ { id: 405, chance: 30 }, { id: 211, chance: 30 }, { id: 311, chance: 30 }, { id: 210, chance: 10 } ] },
 ];
 
 let currentUser = null;
@@ -546,7 +562,6 @@ let activeTrade = null;
 let mySelectedItems = [];
 let theirSelectedItems = [];
 
-// Ждем загрузки Firebase
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
   if (currentUser) {
@@ -576,7 +591,7 @@ function handleAuth() {
 
   if (isRegisterMode) {
     if (usersDB[login]) return alert('Этот никнейм уже занят');
-    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id <= 3) };
+    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id === 201 || s.id === 301) };
     localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
     alert('Аккаунт создан! Теперь войдите.');
     toggleAuthMode();
