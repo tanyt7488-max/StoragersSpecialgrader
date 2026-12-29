@@ -13,7 +13,6 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-  /* ==== RAINBOW TITLE ==== */
   @keyframes rainbow {
     0%   { background-position: 0% 50%; }
     100% { background-position: 200% 50%; }
@@ -28,7 +27,6 @@
     animation: rainbow 3s linear infinite;
   }
 
-  /* ==== AUTH SCREEN ==== */
   #authScreen { position: fixed; inset: 0; background: var(--bg); z-index: 5000; display: flex; align-items: center; justify-content: center; flex-direction: column; }
   .auth-box { background: var(--surface); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
   .auth-box h2 { font-size: 28px; margin-bottom: 8px; font-weight: 900; font-style: italic; }
@@ -40,7 +38,6 @@
   .auth-switch { color: var(--text-muted); font-size: 13px; cursor: pointer; }
   .auth-switch:hover { color: var(--orange); text-decoration: underline; }
 
-  /* ==== MAIN APP ==== */
   #mainApp { display: none; }
   header { background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
   .header-left { display: flex; align-items: center; gap: 32px; }
@@ -60,7 +57,6 @@
   .page { display: none; min-height: calc(100vh - 64px); }
   .page.active { display: block; }
 
-  /* ==== ОБЩИЕ СТИЛИ ==== */
   .main-container { max-width: 1400px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 1fr 400px 1fr; gap: 24px; }
   @media (max-width: 1100px) { .main-container { grid-template-columns: 1fr; } .center-panel { order: -1; } }
   .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
@@ -216,7 +212,6 @@
   .result-btn { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; transition: all 0.2s; }
   .result-btn:hover { background: var(--border); }
 
-  /* ==== CHAT & TRADES ==== */
   .chat-container { max-width: 800px; margin: 0 auto; padding: 24px; height: calc(100vh - 100px); display: flex; flex-direction: column; }
   .chat-messages { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-y: auto; margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
   .chat-msg { background: var(--surface-hover); padding: 8px 12px; border-radius: 8px; font-size: 14px; }
@@ -533,6 +528,8 @@ const DB_SKINS = [
   { id: 209, weapon: 'Варя', skin: 'Варя-Легенда', price: 12000, category: 'Варя', img: '🌟' },
   { id: 210, weapon: 'Варя', skin: 'Варя-Титан', price: 27000, category: 'Варя', img: '🗿' },
   { id: 211, weapon: 'Варя', skin: 'Жир Вари', price: 100000, category: 'Варя', img: '🐷' },
+  { id: 212, weapon: 'Варя', skin: 'Варя-Мега', price: 40000, category: 'Варя', img: '💥' },
+  { id: 213, weapon: 'Варя', skin: 'Варя-Абсолют', price: 65000, category: 'Варя', img: '🌌' },
 
   // --- Артём-ветка ---
   { id: 301, weapon: 'Артём', skin: 'Мелкий Артём', price: 10, category: 'Артём', img: '🧢' },
@@ -546,6 +543,8 @@ const DB_SKINS = [
   { id: 309, weapon: 'Артём', skin: 'Артём-Легенда', price: 11000, category: 'Артём', img: '🔥' },
   { id: 310, weapon: 'Артём', skin: 'Артём-Титан', price: 24000, category: 'Артём', img: '🗿' },
   { id: 311, weapon: 'Артём', skin: 'Жир Артёма', price: 50000, category: 'Артём', img: '🐗' },
+  { id: 312, weapon: 'Артём', skin: 'Артём-Мега', price: 36000, category: 'Артём', img: '💥' },
+  { id: 313, weapon: 'Артём', skin: 'Артём-Абсолют', price: 42000, category: 'Артём', img: '🌌' },
 
   // --- Матвей-ветка ---
   { id: 501, weapon: 'Матвей', skin: 'Мелкий Матвей', price: 12, category: 'Матвей', img: '🧒' },
@@ -559,6 +558,23 @@ const DB_SKINS = [
   { id: 509, weapon: 'Матвей', skin: 'Матвей-Легенда', price: 11500, category: 'Матвей', img: '🔥' },
   { id: 510, weapon: 'Матвей', skin: 'Матвей-Титан', price: 25000, category: 'Матвей', img: '🗿' },
   { id: 511, weapon: 'Матвей', skin: 'Жир Матвея', price: 45000, category: 'Матвей', img: '🐖' },
+  { id: 512, weapon: 'Матвей', skin: 'Матвей-Мега', price: 34000, category: 'Матвей', img: '💥' },
+  { id: 513, weapon: 'Матвей', skin: 'Матвей-Абсолют', price: 40000, category: 'Матвей', img: '🌌' },
+
+  // --- Глеб-ветка ---
+  { id: 701, weapon: 'Глеб', skin: 'Мелкий Глеб', price: 14, category: 'Глеб', img: '🧑' },
+  { id: 702, weapon: 'Глеб', skin: 'Глеб в Наушниках', price: 42, category: 'Глеб', img: '🎧' },
+  { id: 703, weapon: 'Глеб', skin: 'Глеб с Чипсами', price: 125, category: 'Глеб', img: '🍟' },
+  { id: 704, weapon: 'Глеб', skin: 'Глеб на Диване', price: 360, category: 'Глеб', img: '🛋️' },
+  { id: 705, weapon: 'Глеб', skin: 'Глеб Толстеет', price: 820, category: 'Глеб', img: '🍩' },
+  { id: 706, weapon: 'Глеб', skin: 'Глеб-Качок', price: 1550, category: 'Глеб', img: '💪' },
+  { id: 707, weapon: 'Глеб', skin: 'Глеб после Зала', price: 2700, category: 'Глеб', img: '🍗' },
+  { id: 708, weapon: 'Глеб', skin: 'Глеб-Босс', price: 5400, category: 'Глеб', img: '🕶️' },
+  { id: 709, weapon: 'Глеб', skin: 'Глеб-Легенда', price: 12500, category: 'Глеб', img: '🔥' },
+  { id: 710, weapon: 'Глеб', skin: 'Глеб-Титан', price: 26000, category: 'Глеб', img: '🗿' },
+  { id: 711, weapon: 'Глеб', skin: 'Глеб-Мега', price: 38000, category: 'Глеб', img: '💥' },
+  { id: 712, weapon: 'Глеб', skin: 'Глеб-Абсолют', price: 46000, category: 'Глеб', img: '🌌' },
+  { id: 713, weapon: 'Глеб', skin: 'Жир Глеба', price: 48000, category: 'Глеб', img: '🐖' },
 
   // --- Связка Варя + Артём ---
   { id: 401, weapon: 'Варя + Артём', skin: 'Дуэт', price: 600, category: 'Дуэт', img: '👫' },
@@ -572,6 +588,15 @@ const DB_SKINS = [
   { id: 602, weapon: 'Артём + Матвей', skin: 'Дуэт Артёма и Матвея', price: 650, category: 'Дуэт', img: '👬' },
   { id: 603, weapon: 'Варя + Артём + Матвей', skin: 'Тройной Жир', price: 90000, category: 'Трио', img: '🐷' },
   { id: 604, weapon: 'Варя + Артём + Матвей', skin: 'Три Короля Жира', price: 180000, category: 'Трио', img: '👑' },
+
+  // --- Связки с Глебом ---
+  { id: 801, weapon: 'Варя + Глеб', skin: 'Дуэт Вари и Глеба', price: 750, category: 'Дуэт', img: '👫' },
+  { id: 802, weapon: 'Артём + Глеб', skin: 'Дуэт Артёма и Глеба', price: 700, category: 'Дуэт', img: '👬' },
+  { id: 803, weapon: 'Матвей + Глеб', skin: 'Дуэт Матвея и Глеба', price: 680, category: 'Дуэт', img: '👬' },
+  { id: 804, weapon: 'Глеб + Все', skin: 'Квартет Жира', price: 250000, category: 'Квартет', img: '👑' },
+
+  // --- Легендарный предмет ---
+  { id: 901, weapon: 'Мама Вари', skin: 'Мама Вари', price: 1000000, category: 'Легенда', img: '👩' },
 ];
 
 const CASES = [
@@ -581,6 +606,9 @@ const CASES = [
   { id: 4, name: 'Кейс Королей Жира', price: 50000, img: '👑', items: [ { id: 405, chance: 30 }, { id: 211, chance: 30 }, { id: 311, chance: 30 }, { id: 210, chance: 10 } ] },
   { id: 5, name: 'Кейс Матвея', price: 8000, img: '🧊', items: [ { id: 501, chance: 40 }, { id: 502, chance: 30 }, { id: 503, chance: 20 }, { id: 504, chance: 10 } ] },
   { id: 6, name: 'Кейс Трио', price: 30000, img: '🔥', items: [ { id: 601, chance: 30 }, { id: 602, chance: 30 }, { id: 603, chance: 30 }, { id: 604, chance: 10 } ] },
+  { id: 7, name: 'Кейс Глеба', price: 9000, img: '🧊', items: [ { id: 701, chance: 40 }, { id: 702, chance: 30 }, { id: 703, chance: 20 }, { id: 704, chance: 10 } ] },
+  { id: 8, name: 'Кейс Квартета', price: 40000, img: '🔥', items: [ { id: 801, chance: 30 }, { id: 802, chance: 30 }, { id: 803, chance: 30 }, { id: 804, chance: 10 } ] },
+  { id: 9, name: 'Кейс Мамы Вари', price: 200000, img: '👑', items: [ { id: 901, chance: 5 }, { id: 804, chance: 25 }, { id: 713, chance: 35 }, { id: 213, chance: 35 } ] },
 ];
 
 let currentUser = null;
