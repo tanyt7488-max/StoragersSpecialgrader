@@ -13,10 +13,25 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { background-color: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
+  /* ==== RAINBOW TITLE ==== */
+  @keyframes rainbow {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+  .rainbow-text {
+    background: linear-gradient(90deg, #ff0000, #ff8c00, #ffff00, #22c55e, #00bfff, #8b5cf6, #ff00ff, #ff0000);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    animation: rainbow 3s linear infinite;
+  }
+
   /* ==== AUTH SCREEN ==== */
   #authScreen { position: fixed; inset: 0; background: var(--bg); z-index: 5000; display: flex; align-items: center; justify-content: center; flex-direction: column; }
   .auth-box { background: var(--surface); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
-  .auth-box h2 { color: var(--orange); font-size: 28px; margin-bottom: 8px; font-weight: 900; font-style: italic; }
+  .auth-box h2 { font-size: 28px; margin-bottom: 8px; font-weight: 900; font-style: italic; }
   .auth-box p { color: var(--text-muted); margin-bottom: 24px; font-size: 14px; }
   .auth-input { width: 100%; padding: 12px 16px; margin-bottom: 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); color: #fff; font-size: 15px; }
   .auth-input:focus { outline: none; border-color: var(--orange); }
@@ -29,7 +44,7 @@
   #mainApp { display: none; }
   header { background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
   .header-left { display: flex; align-items: center; gap: 32px; }
-  .logo { color: var(--orange); font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; }
+  .logo { font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; cursor: pointer; }
   .nav-tabs { display: flex; gap: 24px; height: 100%; }
   .nav-tabs button { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; position: relative; transition: color 0.2s; height: 100%; display: flex; align-items: center; }
   .nav-tabs button.active { color: var(--text); }
@@ -41,7 +56,7 @@
   .logout-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 700; transition: 0.2s; }
   .logout-btn:hover { border-color: #ef4444; color: #ef4444; }
   .online-badge { display: flex; align-items: center; gap: 8px; font-size: 16px; color: var(--orange); font-weight: 900; }
-  
+
   .page { display: none; min-height: calc(100vh - 64px); }
   .page.active { display: block; }
 
@@ -209,13 +224,13 @@
   .chat-input-area { display: flex; gap: 12px; }
   .chat-input-area input { flex: 1; background: var(--surface); border: 1px solid var(--border); color: #fff; padding: 14px; border-radius: 8px; outline: none; font-size: 15px; }
   .chat-input-area button { background: var(--orange); color: #fff; border: none; padding: 14px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-  
+
   .trade-container { max-width: 1000px; margin: 0 auto; padding: 24px; }
   .online-players { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
   .player-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; }
   .player-name { font-weight: 700; font-size: 16px; }
   .trade-btn { background: var(--orange); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 13px; }
-  
+
   .trade-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 6000; display: none; align-items: center; justify-content: center; }
   .trade-modal.active { display: flex; }
   .trade-content { background: var(--surface); width: 90%; max-width: 800px; border-radius: 16px; padding: 24px; border: 1px solid var(--border); }
@@ -248,7 +263,7 @@
 
 <div id="authScreen">
   <div class="auth-box">
-    <h2>BIG ВАРЯ</h2>
+    <h2 class="rainbow-text">BIG ВАРЯ</h2>
     <p>Войдите или создайте аккаунт</p>
     <input type="text" id="authLogin" class="auth-input" placeholder="Никнейм">
     <input type="password" id="authPass" class="auth-input" placeholder="Пароль">
@@ -260,7 +275,7 @@
 <div id="mainApp">
   <header>
     <div class="header-left">
-      <div class="logo" onclick="window.switchPage('upgrader')">Big Варя</div>
+      <div class="logo rainbow-text" onclick="window.switchPage('upgrader')">Big Варя</div>
       <div class="nav-tabs">
         <button class="nav-btn active" data-page="upgrader" onclick="window.switchPage('upgrader')">Апгрейд</button>
         <button class="nav-btn" data-page="cases" onclick="window.switchPage('cases')">Кейсы</button>
@@ -532,12 +547,31 @@ const DB_SKINS = [
   { id: 310, weapon: 'Артём', skin: 'Артём-Титан', price: 24000, category: 'Артём', img: '🗿' },
   { id: 311, weapon: 'Артём', skin: 'Жир Артёма', price: 50000, category: 'Артём', img: '🐗' },
 
+  // --- Матвей-ветка ---
+  { id: 501, weapon: 'Матвей', skin: 'Мелкий Матвей', price: 12, category: 'Матвей', img: '🧒' },
+  { id: 502, weapon: 'Матвей', skin: 'Матвей в Наушниках', price: 38, category: 'Матвей', img: '🎧' },
+  { id: 503, weapon: 'Матвей', skin: 'Матвей с Чипсами', price: 115, category: 'Матвей', img: '🍟' },
+  { id: 504, weapon: 'Матвей', skin: 'Матвей на Диване', price: 340, category: 'Матвей', img: '🛋️' },
+  { id: 505, weapon: 'Матвей', skin: 'Матвей Толстеет', price: 760, category: 'Матвей', img: '🍩' },
+  { id: 506, weapon: 'Матвей', skin: 'Матвей-Качок', price: 1450, category: 'Матвей', img: '💪' },
+  { id: 507, weapon: 'Матвей', skin: 'Матвей после Зала', price: 2500, category: 'Матвей', img: '🍗' },
+  { id: 508, weapon: 'Матвей', skin: 'Матвей-Босс', price: 5000, category: 'Матвей', img: '🕶️' },
+  { id: 509, weapon: 'Матвей', skin: 'Матвей-Легенда', price: 11500, category: 'Матвей', img: '🔥' },
+  { id: 510, weapon: 'Матвей', skin: 'Матвей-Титан', price: 25000, category: 'Матвей', img: '🗿' },
+  { id: 511, weapon: 'Матвей', skin: 'Жир Матвея', price: 45000, category: 'Матвей', img: '🐖' },
+
   // --- Связка Варя + Артём ---
   { id: 401, weapon: 'Варя + Артём', skin: 'Дуэт', price: 600, category: 'Дуэт', img: '👫' },
   { id: 402, weapon: 'Варя + Артём', skin: 'Шаурма на Двоих', price: 1800, category: 'Дуэт', img: '🌯' },
   { id: 403, weapon: 'Варя + Артём', skin: 'Пицца-Пати', price: 4500, category: 'Дуэт', img: '🍕' },
   { id: 404, weapon: 'Варя + Артём', skin: 'Двойной Жир', price: 75000, category: 'Дуэт', img: '🐷' },
   { id: 405, weapon: 'Варя + Артём', skin: 'Короли Жира', price: 150000, category: 'Дуэт', img: '👑' },
+
+  // --- Связки с Матвеем ---
+  { id: 601, weapon: 'Варя + Матвей', skin: 'Дуэт Вари и Матвея', price: 700, category: 'Дуэт', img: '👫' },
+  { id: 602, weapon: 'Артём + Матвей', skin: 'Дуэт Артёма и Матвея', price: 650, category: 'Дуэт', img: '👬' },
+  { id: 603, weapon: 'Варя + Артём + Матвей', skin: 'Тройной Жир', price: 90000, category: 'Трио', img: '🐷' },
+  { id: 604, weapon: 'Варя + Артём + Матвей', skin: 'Три Короля Жира', price: 180000, category: 'Трио', img: '👑' },
 ];
 
 const CASES = [
@@ -545,10 +579,12 @@ const CASES = [
   { id: 2, name: 'Кейс Артёма', price: 2500, img: '🎁', items: [ { id: 301, chance: 40 }, { id: 302, chance: 30 }, { id: 303, chance: 20 }, { id: 304, chance: 10 } ] },
   { id: 3, name: 'Кейс Дуэта', price: 15000, img: '💎', items: [ { id: 401, chance: 40 }, { id: 402, chance: 30 }, { id: 403, chance: 20 }, { id: 404, chance: 10 } ] },
   { id: 4, name: 'Кейс Королей Жира', price: 50000, img: '👑', items: [ { id: 405, chance: 30 }, { id: 211, chance: 30 }, { id: 311, chance: 30 }, { id: 210, chance: 10 } ] },
+  { id: 5, name: 'Кейс Матвея', price: 8000, img: '🧊', items: [ { id: 501, chance: 40 }, { id: 502, chance: 30 }, { id: 503, chance: 20 }, { id: 504, chance: 10 } ] },
+  { id: 6, name: 'Кейс Трио', price: 30000, img: '🔥', items: [ { id: 601, chance: 30 }, { id: 602, chance: 30 }, { id: 603, chance: 30 }, { id: 604, chance: 10 } ] },
 ];
 
 let currentUser = null;
-let usersDB = {}; 
+let usersDB = {};
 let coins = 1000;
 let inventory = [];
 let selectedInvId = null;
@@ -607,9 +643,9 @@ function handleAuth() {
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
     document.getElementById('displayUsername').textContent = login;
-    
+
     initGame();
-    
+
     if (window.db) {
       startLiveFeed();
       startChat();
