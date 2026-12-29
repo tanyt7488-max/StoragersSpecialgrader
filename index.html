@@ -699,9 +699,8 @@ const CASES = [
 ];
 
 const PROMOCODES = {};
-
 const INVENTORY_SLOTS = 20;
-const SELL_RATE = 0.7; // 70% от цены при продаже
+const SELL_RATE = 0.7;
 
 let currentUser = null;
 let usersDB = {};
@@ -767,6 +766,7 @@ function handleAuth() {
     document.getElementById('displayUsername').textContent = login;
 
     initGame();
+    updatePremiumBadge();
 
     if (window.db) {
       startLiveFeed();
@@ -798,6 +798,7 @@ window.onload = () => {
         document.getElementById('mainApp').style.display = 'block';
         document.getElementById('displayUsername').textContent = currentUser;
         initGame();
+        updatePremiumBadge();
       }
     }
   }
@@ -848,6 +849,16 @@ function updatePremiumBadge() {
     nameEl.textContent = base;
   }
 }
+
+// Проверка истечения премиума раз в минуту
+setInterval(() => {
+  if (currentUser && premiumUntil !== Infinity && premiumUntil <= Date.now() && premiumUntil !== 0) {
+    premiumUntil = 0;
+    saveGame();
+    updatePremiumBadge();
+    showToast('Премиум истёк');
+  }
+}, 60000);
 
 /* ===== ПРОМОКОДЫ ===== */
 function openPromoModal() { document.getElementById('promoModal').classList.add('active'); }
@@ -1089,7 +1100,7 @@ function executeTrade() {
 function updateCoinsUI() { document.getElementById('headerCoins').textContent = coins; document.getElementById('clickerBalance').textContent = coins; }
 
 function clickCoin(event) {
-  const gain = isPremiumActive() ? 2 : 1; // премиум: +10% округляем до 2 для простоты
+  const gain = isPremiumActive() ? 2 : 1;
   coins += gain;
   updateCoinsUI();
   saveGame();
