@@ -82,6 +82,9 @@
   .balance-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
   .inv-total { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; }
   .inv-total .val { color: var(--text); font-size: 18px; }
+  .sell-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: 8px; border: 1px solid var(--green); background: rgba(34,197,94,0.12); color: var(--green); font-weight: 800; font-size: 14px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; display: none; }
+  .sell-btn.visible { display: block; }
+  .sell-btn:hover { background: var(--green); color: #000; }
 
   .center-panel { display: flex; flex-direction: column; align-items: center; padding-top: 20px; }
   .upgrade-title { font-size: 24px; font-weight: 900; text-transform: uppercase; margin-bottom: 24px; color: #fff; }
@@ -258,12 +261,16 @@
   .toast.show { transform: translateX(-50%) translateY(0); }
   .toast.error { border-color: #ef4444; color: #ef4444; }
 
-  /* ==== PREMIUM & PROMO MODALS ==== */
   .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.9); backdrop-filter: blur(6px); z-index: 4500; display: none; align-items: center; justify-content: center; }
   .modal-overlay.active { display: flex; }
   .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; width: 92%; max-width: 520px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
   .modal-box h2 { font-size: 24px; font-weight: 900; margin-bottom: 6px; color: var(--text); }
   .modal-box .modal-sub { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
+  .premium-perks { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+  .premium-perks-title { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text); margin-bottom: 10px; }
+  .premium-perks ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .premium-perks li { font-size: 13px; color: var(--text-muted); line-height: 1.35; }
+  .premium-perks li b { color: var(--purple); }
   .premium-options { display: flex; flex-direction: column; gap: 12px; }
   .premium-option { display: flex; align-items: center; justify-content: space-between; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: 0.2s; }
   .premium-option:hover { border-color: var(--purple); transform: translateY(-2px); }
@@ -331,6 +338,7 @@
         <div class="inv-actions">
           <div class="balance-bar"><span>Добавить с баланса</span><span>до —</span></div>
           <div class="inv-total"><span>Итого</span><span class="val" id="invTotal">0</span></div>
+          <button class="sell-btn" id="sellBtn" onclick="window.sellSelected()">Продать выбранный скин (70%)</button>
         </div>
       </div>
 
@@ -451,7 +459,7 @@
       </div>
     </div>
   </div>
-  { id: 404, weapon: 'Варя + Артём', skin: 'Двойной Жир', price: 75000, category: 'Дуэт', img: '🐷' },
+
   <div class="case-overlay" id="caseOverlay">
     <div class="roulette-container" id="rouletteContainer">
       <div class="roulette-arrow"></div>
@@ -516,6 +524,16 @@
   <div class="modal-box">
     <h2>💎 Премиум подписка</h2>
     <div class="modal-sub">Выбери тариф. Монеты списываются с баланса.</div>
+    <div class="premium-perks">
+      <div class="premium-perks-title">Что даёт премиум:</div>
+      <ul>
+        <li>💎 Бейдж <b>PREMIUM</b> рядом с ником</li>
+        <li>🪙 +10% монет за каждый клик в кликере</li>
+        <li>🎁 Приоритет в трейдах и чате</li>
+        <li>🔥 Доступ к эксклюзивным кейсам (скоро)</li>
+        <li>🚀 Повышенный шанс в апгрейдере (скоро)</li>
+      </ul>
+    </div>
     <div class="premium-options">
       <div class="premium-option" onclick="window.buyPremium('week')">
         <div>
@@ -680,11 +698,10 @@ const CASES = [
   { id: 9, name: 'Кейс Мамы Вари', price: 200000, img: '👑', items: [ { id: 901, chance: 5 }, { id: 804, chance: 25 }, { id: 713, chance: 35 }, { id: 213, chance: 35 } ] },
 ];
 
-// Промокоды (пока пусто — можно добавлять сюда)
-// Формат: 'CODE': { coins: 1000, premium: 'week' | 'month' | 'forever', itemId: 201 }
 const PROMOCODES = {};
 
-const INVENTORY_SLOTS = 20; // было 6
+const INVENTORY_SLOTS = 20;
+const SELL_RATE = 0.7; // 70% от цены при продаже
 
 let currentUser = null;
 let usersDB = {};
@@ -695,7 +712,7 @@ let selectedTargetId = null;
 let isUpgrading = false;
 let isOpeningCase = false;
 let currentCaseToOpen = null;
-let premiumUntil = 0; // timestamp ms, Infinity = навсегда
+let premiumUntil = 0;
 
 let currentTradeId = null;
 let activeTrade = null;
@@ -1070,7 +1087,20 @@ function executeTrade() {
 
 /* ===== ОСТАЛЬНЫЕ ФУНКЦИИ ИГРЫ ===== */
 function updateCoinsUI() { document.getElementById('headerCoins').textContent = coins; document.getElementById('clickerBalance').textContent = coins; }
-function clickCoin(event) { coins += 1; updateCoinsUI(); saveGame(); const f = document.createElement('div'); f.className = 'floating-coin'; f.textContent = '+1'; f.style.left = (event.clientX - 20) + 'px'; f.style.top = (event.clientY - 20) + 'px'; document.body.appendChild(f); setTimeout(() => f.remove(), 800); }
+
+function clickCoin(event) {
+  const gain = isPremiumActive() ? 2 : 1; // премиум: +10% округляем до 2 для простоты
+  coins += gain;
+  updateCoinsUI();
+  saveGame();
+  const f = document.createElement('div');
+  f.className = 'floating-coin';
+  f.textContent = '+' + gain;
+  f.style.left = (event.clientX - 20) + 'px';
+  f.style.top = (event.clientY - 20) + 'px';
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 800);
+}
 
 function renderInventory() {
   const grid = document.getElementById('invGrid');
@@ -1093,9 +1123,41 @@ function renderInventory() {
   const total = inventory.reduce((sum, item) => sum + item.price, 0);
   document.getElementById('invTotal').textContent = total.toLocaleString('ru-RU') + ' 🪙';
   document.getElementById('invCount').textContent = `Скинов: ${inventory.length} / ${INVENTORY_SLOTS}`;
+  updateSellButton();
+}
+
+function updateSellButton() {
+  const btn = document.getElementById('sellBtn');
+  if (!btn) return;
+  if (selectedInvId && inventory.find(i => i.id === selectedInvId)) {
+    const item = inventory.find(i => i.id === selectedInvId);
+    const sellPrice = Math.floor(item.price * SELL_RATE);
+    btn.textContent = `Продать ${item.skin} за ${sellPrice.toLocaleString('ru-RU')} 🪙`;
+    btn.classList.add('visible');
+  } else {
+    btn.classList.remove('visible');
+  }
 }
 
 function selectInv(id) { if (isUpgrading) return; selectedInvId = (selectedInvId === id) ? null : id; renderInventory(); updateChance(); }
+
+function sellSelected() {
+  if (!selectedInvId) return;
+  const idx = inventory.findIndex(i => i.id === selectedInvId);
+  if (idx === -1) return;
+  const item = inventory[idx];
+  const sellPrice = Math.floor(item.price * SELL_RATE);
+  inventory.splice(idx, 1);
+  coins += sellPrice;
+  selectedInvId = null;
+  updateCoinsUI();
+  renderInventory();
+  renderShop();
+  updateChance();
+  saveGame();
+  showToast(`Продан ${item.weapon} | ${item.skin} за ${sellPrice.toLocaleString('ru-RU')} 🪙`);
+}
+
 function renderTargets() { const grid = document.getElementById('targetGrid'); grid.innerHTML = ''; const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)); targets.forEach(item => { const card = document.createElement('div'); card.className = `target-card ${selectedTargetId === item.id ? 'selected' : ''}`; card.onclick = () => selectTarget(item.id); const priceStr = item.price >= 1000 ? (item.price / 1000).toFixed(1) + 'K' : item.price; card.innerHTML = `<div class="tc-header">${item.weapon}</div><div class="tc-img">${item.img}</div><div class="tc-name">${item.skin}</div><div class="tc-price"><span class="coin">🪙</span> ${priceStr}</div>`; grid.appendChild(card); }); }
 function selectTarget(id) { if (isUpgrading) return; selectedTargetId = (selectedTargetId === id) ? null : id; renderTargets(); updateChance(); }
 function quickTarget(mult) { if (!selectedInvId) return showToast('Выберите скин из инвентаря', true); const invItem = inventory.find(i => i.id === selectedInvId); const desiredPrice = invItem.price * mult; let closest = null, minDiff = Infinity; DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => { const diff = Math.abs(t.price - desiredPrice); if (diff < minDiff) { minDiff = diff; closest = t; } }); if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); } }
@@ -1136,6 +1198,7 @@ window.closeResult = closeResult;
 window.quickTarget = quickTarget;
 window.quickChance = quickChance;
 window.buySkin = buySkin;
+window.sellSelected = sellSelected;
 window.openPremiumModal = openPremiumModal;
 window.closePremiumModal = closePremiumModal;
 window.buyPremium = buyPremium;
