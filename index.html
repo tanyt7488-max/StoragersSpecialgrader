@@ -635,6 +635,7 @@ let isUpgrading = false;
 let isOpeningCase = false;
 let currentCaseToOpen = null;
 let premiumUntil = 0;
+let usedPromos = [];
 
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
@@ -660,7 +661,13 @@ function handleAuth() {
 
   if (isRegisterMode) {
     if (usersDB[login]) return alert('Этот никнейм уже занят');
-    usersDB[login] = { password: pass, coins: 1000, inventory: DB_SKINS.filter(s => s.id === 201 || s.id === 301), premiumUntil: 0 };
+    usersDB[login] = {
+      password: pass,
+      coins: 1000,
+      inventory: DB_SKINS.filter(s => s.id === 201 || s.id === 301),
+      premiumUntil: 0,
+      usedPromos: []
+    };
     localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
     alert('Аккаунт создан! Теперь войдите.');
     toggleAuthMode();
@@ -673,6 +680,7 @@ function handleAuth() {
     coins = usersDB[login].coins;
     inventory = usersDB[login].inventory || [];
     premiumUntil = usersDB[login].premiumUntil || 0;
+    usedPromos = usersDB[login].usedPromos || [];
 
     document.getElementById('authScreen').style.display = 'none';
     document.getElementById('mainApp').style.display = 'block';
@@ -702,6 +710,7 @@ window.onload = () => {
         coins = usersDB[savedUser].coins;
         inventory = usersDB[savedUser].inventory || [];
         premiumUntil = usersDB[savedUser].premiumUntil || 0;
+        usedPromos = usersDB[savedUser].usedPromos || [];
         document.getElementById('authScreen').style.display = 'none';
         document.getElementById('mainApp').style.display = 'block';
         document.getElementById('displayUsername').textContent = currentUser;
@@ -717,6 +726,7 @@ function saveGame() {
   usersDB[currentUser].coins = coins;
   usersDB[currentUser].inventory = inventory;
   usersDB[currentUser].premiumUntil = premiumUntil;
+  usersDB[currentUser].usedPromos = usedPromos;
   localStorage.setItem('storagers_users_db', JSON.stringify(usersDB));
 }
 
@@ -771,7 +781,7 @@ setInterval(() => {
   }
 }, 60000);
 
-/* ===== ПРОМОКОДЫ ===== */
+/* ===== ПРОМОКОДЫ (одноразовые) ===== */
 function openPromoModal() { document.getElementById('promoModal').classList.add('active'); }
 function closePromoModal() { document.getElementById('promoModal').classList.remove('active'); }
 
@@ -783,6 +793,11 @@ function applyPromo() {
   const promo = PROMOCODES[code];
   if (!promo) {
     showToast('Промокод не найден', true);
+    return;
+  }
+
+  if (usedPromos.includes(code)) {
+    showToast('Промокод уже использован', true);
     return;
   }
 
@@ -800,6 +815,7 @@ function applyPromo() {
     if (item) inventory.push({ ...item, id: Date.now() + Math.random() });
   }
 
+  usedPromos.push(code);
   input.value = '';
   updateCoinsUI();
   updatePremiumBadge();
