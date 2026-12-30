@@ -275,7 +275,7 @@
   <header>
     <div class="header-left">
       <div class="logo-wrap" onclick="window.switchPage('upgrader')">
-        <img class="logo-avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUTEhMWFhUVFRUVFRUVFRUVFRUVFRUWFhUVFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGhAQGi0fHyUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAAEAAQMBIgACEQEDEQH/xAAXAAADAQAAAAAAAAAAAAAAAAAAAQID/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A0wD/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAEFAqf/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAEDAQE/Aaf/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAECAQE/Aaf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAY/Aqf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAE/IV//2Q==" alt="Big Варя">
+        <img class="logo-avatar" src="big_varya.jpg" alt="Big Варя" onerror="this.style.display='none'">
         <div class="logo rainbow-text">Big Варя</div>
       </div>
       <div class="nav-tabs">
@@ -485,7 +485,7 @@
       <input type="text" id="promoInput" placeholder="ВВЕДИ ПРОМОКОД" maxlength="32">
       <button onclick="window.applyPromo()">Активировать</button>
     </div>
-    <div class="promo-note">Промокоды пока не добавлены. Следи за обновлениями.</div>
+    <div class="promo-note">Доступен промокод <b>XVGY_YHFG_1032B</b> — премиум на 3 дня.</div>
     <button class="modal-close" onclick="window.closePromoModal()">Закрыть</button>
   </div>
 </div>
@@ -615,9 +615,13 @@ const CASES = [
   { id: 11, name: '💎 Премиум: Кейс Королей', price: 300000, img: '💎', premiumOnly: true, items: [ { id: 804, chance: 30 }, { id: 405, chance: 30 }, { id: 311, chance: 20 }, { id: 901, chance: 20 } ] },
 ];
 
-const PROMOCODES = {};
+// Промокоды
+const PROMOCODES = {
+  'XVGY_YHFG_1032B': { premiumDays: 3 }
+};
 const INVENTORY_SLOTS = 20;
 const SELL_RATE = 0.7;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 let currentUser = null;
 let usersDB = {};
@@ -632,9 +636,7 @@ let premiumUntil = 0;
 
 window.addEventListener('firebaseReady', () => {
   console.log("Firebase подключен!");
-  if (currentUser) {
-    startLiveFeed();
-  }
+  if (currentUser) startLiveFeed();
 });
 
 /* ===== АВТОРИЗАЦИЯ ===== */
@@ -677,9 +679,7 @@ function handleAuth() {
     initGame();
     updatePremiumBadge();
 
-    if (window.db) {
-      startLiveFeed();
-    }
+    if (window.db) startLiveFeed();
   }
 }
 
@@ -720,7 +720,7 @@ function saveGame() {
 
 /* ===== ПРЕМИУМ ===== */
 const PREMIUM_PRICES = { week: 1000000, month: 10000000, forever: 100000000 };
-const PREMIUM_DURATIONS = { week: 7 * 24 * 60 * 60 * 1000, month: 30 * 24 * 60 * 60 * 1000, forever: Infinity };
+const PREMIUM_DURATIONS = { week: 7 * DAY_MS, month: 30 * DAY_MS, forever: Infinity };
 
 function openPremiumModal() { document.getElementById('premiumModal').classList.add('active'); }
 function closePremiumModal() { document.getElementById('premiumModal').classList.remove('active'); }
@@ -784,11 +784,14 @@ function applyPromo() {
     return;
   }
 
-  if (promo.coins) { coins += promo.coins; }
+  if (promo.coins) coins += promo.coins;
   if (promo.premium) {
     const dur = PREMIUM_DURATIONS[promo.premium] || 0;
     if (promo.premium === 'forever') premiumUntil = Infinity;
     else premiumUntil = Math.max(Date.now(), premiumUntil === Infinity ? Infinity : premiumUntil) + dur;
+  }
+  if (promo.premiumDays) {
+    premiumUntil = Math.max(Date.now(), premiumUntil === Infinity ? Infinity : premiumUntil) + promo.premiumDays * DAY_MS;
   }
   if (promo.itemId) {
     const item = DB_SKINS.find(s => s.id === promo.itemId);
@@ -802,7 +805,8 @@ function applyPromo() {
   renderInventory();
   renderShop();
   renderCases();
-  showToast('Промокод активирован!');
+  updateChance();
+  showToast('Промокод активирован! Премиум на 3 дня.');
 }
 
 /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
