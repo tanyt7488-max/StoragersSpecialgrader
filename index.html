@@ -27,6 +27,10 @@
     animation: rainbow 3s linear infinite;
   }
 
+  .coin-img { display: inline-block; vertical-align: middle; object-fit: contain; }
+  .coin-inline { width: 18px; height: 18px; }
+  .coin-big { width: 28px; height: 28px; }
+
   #authScreen { position: fixed; inset: 0; background: var(--bg); z-index: 5000; display: flex; align-items: center; justify-content: center; flex-direction: column; }
   .auth-box { background: var(--surface); border: 1px solid var(--border); padding: 40px; border-radius: 16px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
   .auth-box h2 { font-size: 28px; margin-bottom: 8px; font-weight: 900; font-style: italic; }
@@ -83,7 +87,7 @@
   .inv-actions { margin-top: 16px; }
   .balance-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
   .inv-total { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; font-weight: 700; color: var(--text-muted); display: flex; justify-content: space-between; }
-  .inv-total .val { color: var(--text); font-size: 18px; }
+  .inv-total .val { color: var(--text); font-size: 18px; display: flex; align-items: center; gap: 6px; }
   .sell-btn { width: 100%; margin-top: 14px; padding: 12px; border-radius: 8px; border: 1px solid var(--green); background: rgba(34,197,94,0.12); color: var(--green); font-weight: 800; font-size: 14px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.2s; display: none; }
   .sell-btn.visible { display: block; }
   .sell-btn:hover { background: var(--green); color: #000; }
@@ -143,8 +147,9 @@
   .clicker-container { max-width: 600px; margin: 60px auto; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 40px; }
   .clicker-balance { font-size: 48px; font-weight: 900; color: var(--orange); margin-bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; }
   .clicker-label { font-size: 14px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 40px; }
-  .coin-btn { width: 220px; height: 220px; border-radius: 50%; margin: 0 auto; background: radial-gradient(circle at 35% 35%, #ffb347, var(--orange) 50%, #b34700); display: flex; align-items: center; justify-content: center; font-size: 100px; cursor: pointer; user-select: none; transition: transform 0.1s; box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4), inset 0 -10px 20px rgba(0,0,0,0.3); position: relative; }
+  .coin-btn { width: 220px; height: 220px; border-radius: 50%; margin: 0 auto; background: radial-gradient(circle at 35% 35%, #ffb347, var(--orange) 50%, #b34700); display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; transition: transform 0.1s; box-shadow: 0 10px 30px rgba(255, 107, 0, 0.4), inset 0 -10px 20px rgba(0,0,0,0.3); position: relative; overflow: hidden; }
   .coin-btn:active { transform: scale(0.95); }
+  .coin-btn img { width: 80%; height: 80%; object-fit: contain; pointer-events: none; }
   .floating-coin { position: fixed; pointer-events: none; font-size: 28px; font-weight: 900; color: var(--orange); animation: floatUp 0.8s ease-out forwards; z-index: 1000; text-shadow: 0 2px 4px #000; }
   @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-100px) scale(1.5); opacity: 0; } }
 
@@ -153,7 +158,7 @@
   .shop-card:hover { transform: translateY(-4px); border-color: var(--orange); }
   .shop-img { font-size: 60px; text-align: center; margin-bottom: 16px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
   .shop-name { font-size: 16px; font-weight: 800; text-align: center; margin-bottom: 4px; }
-  .shop-price { color: var(--orange); font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 16px; }
+  .shop-price { color: var(--orange); font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .buy-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 12px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; text-transform: uppercase; width: 100%; }
   .buy-btn:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
   .buy-btn:disabled { opacity: 0.5; cursor: not-allowed; background: var(--surface); color: var(--text-muted); border-color: var(--border); }
@@ -165,7 +170,7 @@
   .case-card.premium-only:hover { box-shadow: 0 10px 30px rgba(139,92,246,0.2); }
   .case-icon { font-size: 80px; margin-bottom: 16px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5)); }
   .case-name { font-size: 20px; font-weight: 900; margin-bottom: 8px; }
-  .case-price { font-size: 18px; font-weight: 800; color: var(--orange); margin-bottom: 24px; }
+  .case-price { font-size: 18px; font-weight: 800; color: var(--orange); margin-bottom: 24px; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .case-btn { background: var(--orange); color: #fff; border: none; padding: 14px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; width: 100%; text-transform: uppercase; transition: 0.2s; }
   .case-btn:hover:not(:disabled) { background: var(--orange-hover); }
   .case-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -177,12 +182,12 @@
   .case-preview-header { text-align: center; margin-bottom: 24px; }
   .case-preview-header .icon { font-size: 60px; margin-bottom: 8px; }
   .case-preview-header h2 { font-size: 28px; font-weight: 900; color: var(--orange); }
-  .case-preview-header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+  .case-preview-header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .case-items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; width: 100%; margin-bottom: 32px; }
   .case-item-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
   .case-item-card .img { font-size: 48px; margin-bottom: 12px; }
   .case-item-card .name { font-size: 13px; font-weight: 800; margin-bottom: 4px; }
-  .case-item-card .price { font-size: 12px; color: var(--orange); font-weight: 700; margin-bottom: 8px; }
+  .case-item-card .price { font-size: 12px; color: var(--orange); font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
   .case-item-card .chance { background: var(--surface-hover); color: var(--text); padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; width: 100%; }
   .case-preview-actions { display: flex; gap: 16px; width: 100%; max-width: 400px; }
   .case-preview-actions button { flex: 1; padding: 16px; border-radius: 8px; font-weight: 800; font-size: 16px; cursor: pointer; border: none; text-transform: uppercase; }
@@ -208,7 +213,7 @@
   .case-result .skin-box { background: var(--card-bg); border: 2px solid var(--green); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; align-items: center; margin-bottom: 24px; }
   .case-result .skin-box .img { font-size: 100px; margin-bottom: 16px; }
   .case-result .skin-box .name { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
-  .case-result .skin-box .price { font-size: 18px; color: var(--orange); font-weight: 800; }
+  .case-result .skin-box .price { font-size: 18px; color: var(--orange); font-weight: 800; display: flex; align-items: center; gap: 6px; }
 
   .result-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(10px); z-index: 1000; display: none; align-items: center; justify-content: center; flex-direction: column; }
   .result-overlay.active { display: flex; }
@@ -221,7 +226,7 @@
   .result-card.win .result-title { color: var(--green); text-shadow: 0 0 20px rgba(34, 197, 94, 0.5); }
   .result-card.lose .result-title { color: var(--text-muted); }
   .result-skin { font-size: 18px; font-weight: 700; margin-bottom: 24px; color: var(--text); }
-  .result-price { font-size: 20px; font-weight: 800; color: var(--orange); margin-bottom: 32px; }
+  .result-price { font-size: 20px; font-weight: 800; color: var(--orange); margin-bottom: 32px; display: flex; align-items: center; justify-content: center; gap: 8px; }
   .result-btn { background: var(--surface-hover); border: 1px solid var(--border); color: #fff; padding: 14px 32px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 16px; transition: all 0.2s; }
   .result-btn:hover { background: var(--border); }
 
@@ -244,7 +249,7 @@
   .premium-option:hover { border-color: var(--purple); transform: translateY(-2px); }
   .premium-option .po-title { font-weight: 800; font-size: 15px; }
   .premium-option .po-desc { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
-  .premium-option .po-price { font-weight: 900; color: var(--orange); font-size: 16px; white-space: nowrap; margin-left: 12px; }
+  .premium-option .po-price { font-weight: 900; color: var(--orange); font-size: 16px; white-space: nowrap; margin-left: 12px; display: flex; align-items: center; gap: 6px; }
   .premium-option.forever { border-color: #ffd700; background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(139,92,246,0.08)); }
   .premium-option.forever .po-price { color: #ffd700; }
   .modal-close { margin-top: 18px; width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-hover); color: var(--text); font-weight: 700; cursor: pointer; }
@@ -255,7 +260,6 @@
   .promo-input-row input:focus { border-color: var(--orange); }
   .promo-input-row button { background: var(--orange); color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 800; cursor: pointer; }
   .promo-input-row button:hover { background: var(--orange-hover); }
-  .promo-note { color: var(--text-muted); font-size: 12px; margin-top: 12px; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -289,7 +293,7 @@
       <button class="header-action-btn premium" onclick="window.openPremiumModal()">💎 Купить премиум</button>
       <button class="header-action-btn" onclick="window.openPromoModal()">🎟 Промокоды</button>
       <div class="user-info">
-        <div class="online-badge">🪙 <span id="headerCoins">0</span></div>
+        <div class="online-badge"><img class="coin-img coin-inline" src="coin.png" alt="coin" onerror="this.outerHTML='🪙'"><span id="headerCoins">0</span></div>
         <div class="user-name" id="displayUsername">User</div>
         <button class="logout-btn" onclick="window.logout()">Выйти</button>
       </div>
@@ -378,9 +382,9 @@
 
   <div class="page" id="page-clicker">
     <div class="clicker-container">
-      <div class="clicker-balance">🪙 <span id="clickerBalance">0</span></div>
+      <div class="clicker-balance"><img class="coin-img coin-big" src="coin.png" alt="coin" onerror="this.outerHTML='🪙'"><span id="clickerBalance">0</span></div>
       <div class="clicker-label">Твой баланс монет</div>
-      <div class="coin-btn" id="coinBtn" onclick="window.clickCoin(event)">🪙</div>
+      <div class="coin-btn" id="coinBtn" onclick="window.clickCoin(event)"><img src="coin.png" alt="coin" onerror="this.outerHTML='🪙'"></div>
     </div>
   </div>
 
@@ -455,21 +459,21 @@
           <div class="po-title">На неделю</div>
           <div class="po-desc">Премиум на 7 дней</div>
         </div>
-        <div class="po-price">🪙 1 000 000</div>
+        <div class="po-price"><img class="coin-img coin-inline" src="coin.png" alt="coin" onerror="this.outerHTML='🪙'"> 1 000 000</div>
       </div>
       <div class="premium-option" onclick="window.buyPremium('month')">
         <div>
           <div class="po-title">На месяц</div>
           <div class="po-desc">Премиум на 30 дней</div>
         </div>
-        <div class="po-price">🪙 10 000 000</div>
+        <div class="po-price"><img class="coin-img coin-inline" src="coin.png" alt="coin" onerror="this.outerHTML='🪙'"> 10 000 000</div>
       </div>
       <div class="premium-option forever" onclick="window.buyPremium('forever')">
         <div>
           <div class="po-title">Навсегда</div>
           <div class="po-desc">Премиум навсегда</div>
         </div>
-        <div class="po-price">🪙 100 000 000</div>
+        <div class="po-price"><img class="coin-img coin-inline" src="coin.png" alt="coin" onerror="this.outerHTML='🪙'"> 100 000 000</div>
       </div>
     </div>
     <button class="modal-close" onclick="window.closePremiumModal()">Закрыть</button>
@@ -485,7 +489,6 @@
       <input type="text" id="promoInput" placeholder="ВВЕДИ ПРОМОКОД" maxlength="32">
       <button onclick="window.applyPromo()">Активировать</button>
     </div>
-    <div class="promo-note">Доступен промокод <b>XVGY_YHFG_1032B</b> — премиум на 3 дня.</div>
     <button class="modal-close" onclick="window.closePromoModal()">Закрыть</button>
   </div>
 </div>
@@ -615,7 +618,6 @@ const CASES = [
   { id: 11, name: '💎 Премиум: Кейс Королей', price: 300000, img: '💎', premiumOnly: true, items: [ { id: 804, chance: 30 }, { id: 405, chance: 30 }, { id: 311, chance: 20 }, { id: 901, chance: 20 } ] },
 ];
 
-// Промокоды
 const PROMOCODES = {
   'XVGY_YHFG_1032B': { premiumDays: 3 }
 };
@@ -806,7 +808,7 @@ function applyPromo() {
   renderShop();
   renderCases();
   updateChance();
-  showToast('Промокод активирован! Премиум на 3 дня.');
+  showToast('Промокод активирован!');
 }
 
 /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
@@ -864,7 +866,14 @@ async function addDropToFeed(skinItem) {
 }
 
 /* ===== ИГРА ===== */
-function updateCoinsUI() { document.getElementById('headerCoins').textContent = coins; document.getElementById('clickerBalance').textContent = coins; }
+function coinHTML(size = 18) {
+  return `<img class="coin-img" style="width:${size}px;height:${size}px" src="coin.png" alt="coin" onerror="this.outerHTML='🪙'">`;
+}
+
+function updateCoinsUI() {
+  document.getElementById('headerCoins').textContent = coins;
+  document.getElementById('clickerBalance').textContent = coins;
+}
 
 function clickCoin(event) {
   const gain = isPremiumActive() ? 2 : 1;
@@ -899,7 +908,7 @@ function renderInventory() {
     }
   }
   const total = inventory.reduce((sum, item) => sum + item.price, 0);
-  document.getElementById('invTotal').textContent = total.toLocaleString('ru-RU') + ' 🪙';
+  document.getElementById('invTotal').innerHTML = total.toLocaleString('ru-RU') + ' ' + coinHTML(16);
   document.getElementById('invCount').textContent = `Скинов: ${inventory.length} / ${INVENTORY_SLOTS}`;
   updateSellButton();
 }
@@ -910,7 +919,7 @@ function updateSellButton() {
   if (selectedInvId && inventory.find(i => i.id === selectedInvId)) {
     const item = inventory.find(i => i.id === selectedInvId);
     const sellPrice = Math.floor(item.price * SELL_RATE);
-    btn.textContent = `Продать ${item.skin} за ${sellPrice.toLocaleString('ru-RU')} 🪙`;
+    btn.innerHTML = `Продать ${item.skin} за ${sellPrice.toLocaleString('ru-RU')} ${coinHTML(16)}`;
     btn.classList.add('visible');
   } else {
     btn.classList.remove('visible');
@@ -936,7 +945,19 @@ function sellSelected() {
   showToast(`Продан ${item.weapon} | ${item.skin} за ${sellPrice.toLocaleString('ru-RU')} 🪙`);
 }
 
-function renderTargets() { const grid = document.getElementById('targetGrid'); grid.innerHTML = ''; const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)); targets.forEach(item => { const card = document.createElement('div'); card.className = `target-card ${selectedTargetId === item.id ? 'selected' : ''}`; card.onclick = () => selectTarget(item.id); const priceStr = item.price >= 1000 ? (item.price / 1000).toFixed(1) + 'K' : item.price; card.innerHTML = `<div class="tc-header">${item.weapon}</div><div class="tc-img">${item.img}</div><div class="tc-name">${item.skin}</div><div class="tc-price"><span class="coin">🪙</span> ${priceStr}</div>`; grid.appendChild(card); }); }
+function renderTargets() {
+  const grid = document.getElementById('targetGrid');
+  grid.innerHTML = '';
+  const targets = DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin));
+  targets.forEach(item => {
+    const card = document.createElement('div');
+    card.className = `target-card ${selectedTargetId === item.id ? 'selected' : ''}`;
+    card.onclick = () => selectTarget(item.id);
+    const priceStr = item.price >= 1000 ? (item.price / 1000).toFixed(1) + 'K' : item.price;
+    card.innerHTML = `<div class="tc-header">${item.weapon}</div><div class="tc-img">${item.img}</div><div class="tc-name">${item.skin}</div><div class="tc-price">${coinHTML(14)} ${priceStr}</div>`;
+    grid.appendChild(card);
+  });
+}
 function selectTarget(id) { if (isUpgrading) return; selectedTargetId = (selectedTargetId === id) ? null : id; renderTargets(); updateChance(); }
 function quickTarget(mult) { if (!selectedInvId) return showToast('Выберите скин из инвентаря', true); const invItem = inventory.find(i => i.id === selectedInvId); const desiredPrice = invItem.price * mult; let closest = null, minDiff = Infinity; DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => { const diff = Math.abs(t.price - desiredPrice); if (diff < minDiff) { minDiff = diff; closest = t; } }); if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); } }
 function quickChance(percent) { if (!selectedInvId) return showToast('Выберите скин из инвентаря', true); const invItem = inventory.find(i => i.id === selectedInvId); const desiredPrice = (invItem.price * 80) / percent; let closest = null, minDiff = Infinity; DB_SKINS.filter(s => !inventory.find(i => i.weapon === s.weapon && i.skin === s.skin)).forEach(t => { const diff = Math.abs(t.price - desiredPrice); if (diff < minDiff) { minDiff = diff; closest = t; } }); if (closest) { selectedTargetId = closest.id; renderTargets(); updateChance(); } }
@@ -957,7 +978,18 @@ function updateChance() {
 }
 function drawGreenZone(chance) { const greenZone = document.getElementById('greenZone'); const circumference = 534.07; const dashLength = (chance / 100) * circumference; greenZone.style.strokeDasharray = `${dashLength} ${circumference}`; }
 
-function renderShop() { const grid = document.getElementById('shopGrid'); grid.innerHTML = ''; DB_SKINS.forEach(item => { const card = document.createElement('div'); card.className = 'shop-card'; const priceStr = item.price.toLocaleString('ru-RU'); const canAfford = coins >= item.price; card.innerHTML = `<div class="shop-img">${item.img}</div><div class="shop-name">${item.weapon} | ${item.skin}</div><div class="shop-price">🪙 ${priceStr}</div><button class="buy-btn" onclick="window.buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Купить' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  grid.innerHTML = '';
+  DB_SKINS.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'shop-card';
+    const priceStr = item.price.toLocaleString('ru-RU');
+    const canAfford = coins >= item.price;
+    card.innerHTML = `<div class="shop-img">${item.img}</div><div class="shop-name">${item.weapon} | ${item.skin}</div><div class="shop-price">${coinHTML(18)} ${priceStr}</div><button class="buy-btn" onclick="window.buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Купить' : 'Не хватает монет'}</button>`;
+    grid.appendChild(card);
+  });
+}
 function buySkin(id) { const item = DB_SKINS.find(s => s.id === id); if (!item) return; if (coins < item.price) return showToast('Недостаточно монет!', true); if (inventory.length >= INVENTORY_SLOTS) return showToast('Инвентарь полон!', true); coins -= item.price; updateCoinsUI(); inventory.push({ ...item, id: Date.now() + Math.random() }); showToast(`Куплен ${item.weapon} | ${item.skin}!`); renderInventory(); renderShop(); saveGame(); }
 
 function renderCases() {
@@ -967,7 +999,7 @@ function renderCases() {
     if (c.premiumOnly && !isPremiumActive()) {
       const card = document.createElement('div');
       card.className = 'case-card premium-only';
-      card.innerHTML = `<div class="case-premium-tag">PREMIUM</div><div class="case-icon">${c.img}</div><div class="case-name">${c.name}</div><div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div><button class="case-btn" disabled>Нужен премиум</button>`;
+      card.innerHTML = `<div class="case-premium-tag">PREMIUM</div><div class="case-icon">${c.img}</div><div class="case-name">${c.name}</div><div class="case-price">${coinHTML(18)} ${c.price.toLocaleString('ru-RU')}</div><button class="case-btn" disabled>Нужен премиум</button>`;
       grid.appendChild(card);
       return;
     }
@@ -975,7 +1007,7 @@ function renderCases() {
     card.className = 'case-card' + (c.premiumOnly ? ' premium-only' : '');
     card.onclick = () => openCasePreview(c.id);
     const canAfford = coins >= c.price;
-    card.innerHTML = `${c.premiumOnly ? '<div class="case-premium-tag">PREMIUM</div>' : ''}<div class="case-icon">${c.img}</div><div class="case-name">${c.name}</div><div class="case-price">🪙 ${c.price.toLocaleString('ru-RU')}</div><button class="case-btn" onclick="event.stopPropagation(); openCasePreview(${c.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Выбрать' : 'Не хватает монет'}</button>`;
+    card.innerHTML = `${c.premiumOnly ? '<div class="case-premium-tag">PREMIUM</div>' : ''}<div class="case-icon">${c.img}</div><div class="case-name">${c.name}</div><div class="case-price">${coinHTML(18)} ${c.price.toLocaleString('ru-RU')}</div><button class="case-btn" onclick="event.stopPropagation(); openCasePreview(${c.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Выбрать' : 'Не хватает монет'}</button>`;
     grid.appendChild(card);
   });
 }
@@ -986,7 +1018,7 @@ function openCasePreview(caseId) {
   if (caseData.premiumOnly && !isPremiumActive()) { showToast('Нужен премиум!', true); return; }
   document.getElementById('previewIcon').textContent = caseData.img;
   document.getElementById('previewName').textContent = caseData.name;
-  document.getElementById('previewPrice').textContent = `Цена: ${caseData.price.toLocaleString('ru-RU')} 🪙`;
+  document.getElementById('previewPrice').innerHTML = `Цена: ${caseData.price.toLocaleString('ru-RU')} ${coinHTML(16)}`;
   const itemsGrid = document.getElementById('caseItemsGrid');
   itemsGrid.innerHTML = '';
   caseData.items.forEach(itemData => {
@@ -994,7 +1026,7 @@ function openCasePreview(caseId) {
     if (!skin) return;
     const card = document.createElement('div');
     card.className = 'case-item-card';
-    card.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.weapon} | ${skin.skin}</div><div class="price">${skin.price.toLocaleString('ru-RU')} 🪙</div><div class="chance">Шанс: ${itemData.chance}%</div>`;
+    card.innerHTML = `<div class="img">${skin.img}</div><div class="name">${skin.weapon} | ${skin.skin}</div><div class="price">${coinHTML(14)} ${skin.price.toLocaleString('ru-RU')}</div><div class="chance">Шанс: ${itemData.chance}%</div>`;
     itemsGrid.appendChild(card);
   });
   const btnOpen = document.getElementById('btnOpenCase');
@@ -1047,7 +1079,7 @@ function runCaseAnimation(caseData) {
     document.getElementById('caseResult').classList.add('active');
     document.getElementById('crImg').textContent = winSkin.img;
     document.getElementById('crName').textContent = `${winSkin.weapon} | ${winSkin.skin}`;
-    document.getElementById('crPrice').textContent = winSkin.price.toLocaleString('ru-RU') + ' 🪙';
+    document.getElementById('crPrice').innerHTML = `${winSkin.price.toLocaleString('ru-RU')} ${coinHTML(18)}`;
     inventory.push({ ...winSkin, id: Date.now() });
     renderInventory();
     saveGame();
@@ -1101,7 +1133,7 @@ function showResult(isWin, invItem, targetItem) {
     icon.textContent = '🎉';
     title.textContent = 'ПОБЕДА!';
     skin.textContent = `${targetItem.weapon} | ${targetItem.skin}`;
-    price.textContent = targetItem.price.toLocaleString('ru-RU') + ' 🪙';
+    price.innerHTML = `${targetItem.price.toLocaleString('ru-RU')} ${coinHTML(20)}`;
     inventory = inventory.filter(i => i.id !== invItem.id);
     inventory.push({ ...targetItem, id: Date.now() });
     addDropToFeed(targetItem);
