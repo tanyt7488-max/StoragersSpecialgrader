@@ -42,7 +42,7 @@
   header { background: #0a0a0c; border-bottom: 1px solid var(--border); height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
   .header-left { display: flex; align-items: center; gap: 32px; }
   .logo-wrap { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-  .logo-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); box-shadow: 0 0 12px rgba(255,107,0,0.5); flex-shrink: 0; }
+  .logo-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); box-shadow: 0 0 14px rgba(255,107,0,0.6); flex-shrink: 0; background: #222; }
   .logo { font-size: 24px; font-weight: 900; font-style: italic; letter-spacing: -1px; }
   .nav-tabs { display: flex; gap: 24px; height: 100%; }
   .nav-tabs button { background: none; border: none; color: var(--text-muted); font-size: 14px; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; position: relative; transition: color 0.2s; height: 100%; display: flex; align-items: center; }
@@ -275,7 +275,7 @@
   <header>
     <div class="header-left">
       <div class="logo-wrap" onclick="window.switchPage('upgrader')">
-        <img class="logo-avatar" src="big_varya.jpg" alt="Big Варя">
+        <img class="logo-avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUTEhMWFhUVFRUVFRUVFRUVFRUVFRUWFhUVFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMsNygtLisBCgoKDg0OGhAQGi0fHyUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAAEAAQMBIgACEQEDEQH/xAAXAAADAQAAAAAAAAAAAAAAAAAAAQID/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8A0wD/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAEFAqf/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAEDAQE/Aaf/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oACAECAQE/Aaf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAY/Aqf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/9oACAEBAAE/IV//2Q==" alt="Big Варя">
         <div class="logo rainbow-text">Big Варя</div>
       </div>
       <div class="nav-tabs">
@@ -611,7 +611,6 @@ const CASES = [
   { id: 7, name: 'Кейс Глеба', price: 9000, img: '🧊', items: [ { id: 701, chance: 40 }, { id: 702, chance: 30 }, { id: 703, chance: 20 }, { id: 704, chance: 10 } ] },
   { id: 8, name: 'Кейс Квартета', price: 40000, img: '🔥', items: [ { id: 801, chance: 30 }, { id: 802, chance: 30 }, { id: 803, chance: 30 }, { id: 804, chance: 10 } ] },
   { id: 9, name: 'Кейс Мамы Вари', price: 200000, img: '👑', items: [ { id: 901, chance: 5 }, { id: 804, chance: 25 }, { id: 713, chance: 35 }, { id: 213, chance: 35 } ] },
-  // Премиум-кейсы
   { id: 10, name: '💎 Премиум: Кейс Вари', price: 100000, img: '💎', premiumOnly: true, items: [ { id: 211, chance: 40 }, { id: 213, chance: 30 }, { id: 210, chance: 20 }, { id: 209, chance: 10 } ] },
   { id: 11, name: '💎 Премиум: Кейс Королей', price: 300000, img: '💎', premiumOnly: true, items: [ { id: 804, chance: 30 }, { id: 405, chance: 30 }, { id: 311, chance: 20 }, { id: 901, chance: 20 } ] },
 ];
@@ -739,6 +738,8 @@ function buyPremium(type) {
   saveGame();
   closePremiumModal();
   updatePremiumBadge();
+  renderCases();
+  updateChance();
   showToast(`Премиум активирован: ${type === 'week' ? 'на неделю' : type === 'month' ? 'на месяц' : 'навсегда'}!`);
 }
 
@@ -762,6 +763,8 @@ setInterval(() => {
     premiumUntil = 0;
     saveGame();
     updatePremiumBadge();
+    renderCases();
+    updateChance();
     showToast('Премиум истёк');
   }
 }, 60000);
@@ -941,14 +944,14 @@ function updateChance() {
   const invItem = inventory.find(i => i.id === selectedInvId);
   const targetItem = DB_SKINS.find(t => t.id === selectedTargetId);
   let chance = (invItem.price / targetItem.price) * 80;
-  if (isPremiumActive()) chance *= 1.1; // +10% к шансу для премиума
+  if (isPremiumActive()) chance *= 1.1;
   chance = Math.max(1, Math.min(95, chance));
   chanceText.textContent = chance.toFixed(1) + '%';
   if (chance < 20) chanceText.style.color = '#ef4444'; else if (chance < 50) chanceText.style.color = '#f59e0b'; else chanceText.style.color = '#22c55e';
   btn.classList.add('active');
   drawGreenZone(chance);
 }
-function drawGreenZone(chance) { const greenZone = document.getElementById('greenZone'); const circumference = 534.07; const dashLength = (chance / 100) * circumference; greenZone.style.dasharray = `${dashLength} ${circumference}`; }
+function drawGreenZone(chance) { const greenZone = document.getElementById('greenZone'); const circumference = 534.07; const dashLength = (chance / 100) * circumference; greenZone.style.strokeDasharray = `${dashLength} ${circumference}`; }
 
 function renderShop() { const grid = document.getElementById('shopGrid'); grid.innerHTML = ''; DB_SKINS.forEach(item => { const card = document.createElement('div'); card.className = 'shop-card'; const priceStr = item.price.toLocaleString('ru-RU'); const canAfford = coins >= item.price; card.innerHTML = `<div class="shop-img">${item.img}</div><div class="shop-name">${item.weapon} | ${item.skin}</div><div class="shop-price">🪙 ${priceStr}</div><button class="buy-btn" onclick="window.buySkin(${item.id})" ${!canAfford ? 'disabled' : ''}>${canAfford ? 'Купить' : 'Не хватает монет'}</button>`; grid.appendChild(card); }); }
 function buySkin(id) { const item = DB_SKINS.find(s => s.id === id); if (!item) return; if (coins < item.price) return showToast('Недостаточно монет!', true); if (inventory.length >= INVENTORY_SLOTS) return showToast('Инвентарь полон!', true); coins -= item.price; updateCoinsUI(); inventory.push({ ...item, id: Date.now() + Math.random() }); showToast(`Куплен ${item.weapon} | ${item.skin}!`); renderInventory(); renderShop(); saveGame(); }
